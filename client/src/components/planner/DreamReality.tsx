@@ -1,0 +1,163 @@
+import { useMemo, useState } from "react";
+import { Plus, Search, Trash2 } from "lucide-react";
+import {
+  applyScenario, checkProgramme, fmt, naTags, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
+  type ProgrammeCheck, type Student,
+} from "@/lib/pathway/engine";
+import { ELECTIVE_OPTIONS, FIELD_LABEL, SUBJECT_LABEL, UNI_LABEL, UNI_ORDER, uniName, type SubjectKey } from "@/lib/pathway/subjects";
+import { Card, ExtLink, FishSays, Seg, StepTitle, VerdictPill } from "./ui";
+
+function ScoreBar({ c }: { c: ProgrammeCheck }) {
+  const { score } = c;
+  if (c.p.m == null || c.p.l == null) return null;
+  const p = { ...c.p, m: c.p.m, l: c.p.l };
+  const hi = Math.max(p.q ?? p.m, score ?? 0, p.m) * 1.06;
+  const lo = Math.min(p.l, score ?? p.l) * 0.9;
+  const pos = (v: number) => `${Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100))}%`;
+  return (
+    <div className="relative mt-3 h-9">
+      <div className="absolute inset-x-0 top-3 h-2 rounded-full bg-[#E0EFF6]" />
+      <div className="absolute top-3 h-2 rounded-full bg-[#F4D48A]" style={{ left: pos(p.l), width: `calc(${pos(p.m)} - ${pos(p.l)})` }} />
+      <div className="absolute top-3 h-2 rounded-r-full bg-[#BFD9C3]" style={{ left: pos(p.m), right: 0 }} />
+      {([["LQ", p.l], ["M", p.m], ...(p.q ? [["UQ", p.q]] : [])] as [string, number][]).map(([k, v]) => (
+        <span key={k} className="absolute top-0 -translate-x-1/2 text-center font-mono text-[9px] text-[#6B7C88]" style={{ left: pos(v) }}>
+          <i className="mx-auto mt-[11px] block h-3 w-px bg-[#6B7C88]" />{k}
+        </span>
+      ))}
+      {score !== null && <span className="absolute top-[7px] size-4 -translate-x-1/2 rounded-full border-2 border-white bg-[#0E6188] shadow" style={{ left: pos(score) }} title={`你：${fmt(score)}`} />}
+    </div>
+  );
+}
+
+export function ProgrammeCard({ c, rainy, onRemove }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void }) {
+  const { p } = c;
+  return (
+    <Card className="!p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] font-bold tracking-wide text-[#1680B0]">{uniName(p)} · {p.c}{p.ss ? " · SSSDP" : ""}</p>
+          <h3 className="mt-0.5 font-bold leading-snug text-[#0E6188]">{p.z || p.t}</h3>
+          {p.z && <p className="text-[12px] text-[#6B7C88]">{p.t}</p>}
+        </div>
+        {onRemove && <button type="button" onClick={onRemove} aria-label="移除" className="rounded-lg p-1.5 text-[#8A989D] hover:bg-[#FFF0E9] hover:text-[#A24527]"><Trash2 className="size-4" /></button>}
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <VerdictPill v={c.verdict} label={c.verdict === "blocked" ? `✕ ${c.reason}` : VERDICT_LABEL[c.verdict]} />
+        <span className="text-[11px] text-[#6B7C88]">Rainy Day：</span>
+        <VerdictPill v={rainy.verdict} label={VERDICT_LABEL[rainy.verdict]} />
+      </div>
+      <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+        {[["你嘅分", c.score], ["LQ", p.l], ["Median", p.m], ["UQ", p.q]].map(([k, v]) => (
+          <div key={k as string} className={`rounded-xl py-2 ${k === "你嘅分" ? "bg-[#0E6188] text-white" : "bg-[#EAF5FA] text-[#0E6188]"}`}>
+            <p className="text-[10px] opacity-75">{k}</p>
+            <p className="font-mono text-base font-bold">{fmt(v as number | null)}</p>
+          </div>
+        ))}
+      </div>
+      <ScoreBar c={c} />
+      <div className="mt-2 space-y-1.5 text-[13px] leading-6 text-[#506878]">
+        {c.score !== null && c.verdict !== "nodata" && (
+          <p>{c.gapMedian > 0 ? <>距離 Median 仲差 <b className="text-[#A24527]">{fmt(c.gapMedian)}</b> 分</> : <>高過 Median <b className="text-[#2F5B3E]">{fmt(-c.gapMedian)}</b> 分</>}
+            {c.used.length > 0 && <> · 計分用咗：{c.used.map((s) => SUBJECT_LABEL[s]).join("、")}</>}</p>
+        )}
+        {naTags(p).map((n) => (
+          <p key={n.label} className="rounded-xl bg-[#EAF5FA] px-3 py-2 text-[12px] leading-5 text-[#1E4A5F]"><b className="text-[#0E6188]">🎤 {n.label}</b>{n.detail && <>：{n.detail}</>}<span className="text-[#8A989D]">（上年安排）</span></p>
+        ))}
+        {c.upgrade && c.gapMedian > 0 && <p>📈 最抵追：<b>{SUBJECT_LABEL[c.upgrade.s]}</b> 升一級 = +{fmt(c.upgrade.gain)} 分</p>}
+        {p.k !== "exact" && <p className="text-[12px] text-[#8A6A2A]">⚠ 估算：{p.n ?? "計分方法未完全公開"}</p>}
+        {p.k === "exact" && p.n && <p className="text-[12px] text-[#6B7C88]">ℹ {p.n}</p>}
+        <p className="text-[11px] text-[#8A989D]">{p.m != null ? `${p.y} 年收生數據` : "新課程／未有往年分數"} · 計分資料參考 <ExtLink href="https://jupascal.com">JUPASCal</ExtLink>，請同大學官網再對一次</p>
+      </div>
+    </Card>
+  );
+}
+
+export default function DreamReality({ st, list, setList, embedded, defaultField }: { st: Student; list: string[]; setList: (l: string[]) => void; embedded?: boolean; defaultField?: string }) {
+  const [q, setQ] = useState("");
+  const [uni, setUni] = useState("ALL");
+  const [mode, setMode] = useState<"search" | "suggest">("search");
+  const [field, setField] = useState(defaultField ?? "ALL");
+  const [subj, setSubj] = useState<SubjectKey | "">("");
+  const rainySt = applyScenario(st, "rainy");
+
+  const results = useMemo(() => {
+    const kw = q.trim().toLowerCase();
+    let ps = PROGRAMMES.filter((p) => (uni === "ALL" || p.u === uni) && (field === "ALL" || p.fd?.includes(field)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    if (mode === "suggest") {
+      return ps.map((p) => checkProgramme(p, st)).filter((c) => c.verdict === "sunny" || c.verdict === "edge")
+        .sort((a, b) => (a.verdict === b.verdict ? a.gapMedian - b.gapMedian : a.verdict === "sunny" ? -1 : 1)).slice(0, 40);
+    }
+    return ps.slice(0, 60).map((p) => checkProgramme(p, st));
+  }, [q, uni, mode, st, field, subj]);
+
+  const mine = list.map((c) => PROGRAMME_MAP.get(c)).filter(Boolean).map((p) => ({ c: checkProgramme(p!, st), r: checkProgramme(p!, rainySt) }));
+  const add = (code: string) => !list.includes(code) && list.length < 20 && setList([...list, code]);
+
+  return (
+    <div>
+      {!embedded && <StepTitle no="03" kicker="DREAM VS REALITY" title="你嘅 Dream Programme 差幾多分？" sub={<>每個課程用返佢自己嘅計分方法（加權、指定科目）計，再同收生 LQ／Median／UQ 比。Fish 建議：<b>用 Median 睇，唔好用 LQ</b>，LQ 每年郁得好大，會俾假希望。</>} />}
+
+      <Card className="mb-4">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Seg value={mode} onChange={setMode} options={[{ v: "search", label: "搵課程" }, { v: "suggest", label: "幫我搵：我夠分嘅課程" }]} />
+        </div>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8A989D]" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="課程名（中／英）或 JUPAS Code，例如 護理 / Nursing / JS3648"
+            className="h-11 w-full rounded-xl border border-[#0E6188]/15 bg-white pl-9 pr-3 text-sm text-[#0E6188] outline-none focus:border-[#1680B0] focus:ring-4 focus:ring-[#1680B0]/10" />
+        </div>
+        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+          {["ALL", ...UNI_ORDER].map((u) => (
+            <button key={u} type="button" onClick={() => setUni(u)}
+              className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${uni === u ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#0E6188]/15 bg-white text-[#0E6188]"}`}>
+              {u === "ALL" ? "全部" : UNI_LABEL[u]}
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
+          {["ALL", ...Object.keys(FIELD_LABEL)].map((f) => (
+            <button key={f} type="button" onClick={() => setField(f)}
+              className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${field === f ? "border-[#1680B0] bg-[#DCEEF6] text-[#1D4E89]" : "border-[#1680B0]/15 bg-white text-[#4E6674]"}`}>
+              {f === "ALL" ? "所有範疇" : FIELD_LABEL[f]}
+            </button>
+          ))}
+        </div>
+        <label className="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold text-[#4E6674]">
+          同呢科有關（入學要求／計分加重）：
+          <select value={subj} onChange={(e) => setSubj(e.target.value as SubjectKey | "")} className="h-9 rounded-lg border border-[#1680B0]/20 bg-white px-2 text-sm text-[#1D4E89]">
+            <option value="">不限</option>
+            {(["M1M2", ...ELECTIVE_OPTIONS, "CHI", "ENG", "MATH"] as SubjectKey[]).map((k) => <option key={k} value={k}>{SUBJECT_LABEL[k]}</option>)}
+          </select>
+          <span className="font-normal text-[#8A989D]">{results.length}{mode === "search" && results.length === 60 ? "+" : ""} 個課程</span>
+        </label>
+        <ul className="mt-3 max-h-[420px] divide-y divide-[#0E6188]/8 overflow-y-auto">
+          {results.map((c) => (
+            <li key={c.p.c} className="flex items-center gap-3 py-2.5">
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-[10px] text-[#1680B0]">{uniName(c.p)} · {c.p.c}</p>
+                <p className="truncate text-sm font-semibold text-[#0F2D3B]">{c.p.z || c.p.t}</p>
+                {c.p.z && <p className="truncate text-[11px] text-[#506878]">{c.p.t}</p>}
+                <p className="text-[11px] text-[#6B7C88]">你 {fmt(c.score)} · Median {fmt(c.p.m)}{c.p.k !== "exact" ? " · 估算" : ""}{subj && subjectLink(c.p, subj) ? ` · ${SUBJECT_LABEL[subj]}${subjectLink(c.p, subj) === "req" ? "：入學要求" : "：計分加重"}` : ""}{naTags(c.p).length ? ` · 🎤 ${naTags(c.p).map((n) => n.label).join("／")}` : ""}</p>
+              </div>
+              <VerdictPill v={c.verdict} label={VERDICT_LABEL[c.verdict].split(" ")[0]} />
+              <button type="button" disabled={list.includes(c.p.c)} onClick={() => add(c.p.c)} aria-label="加入"
+                className="rounded-lg border border-[#0E6188]/15 p-1.5 text-[#0E6188] hover:bg-[#E0EFF6] disabled:opacity-30"><Plus className="size-4" /></button>
+            </li>
+          ))}
+          {results.length === 0 && <li className="py-6 text-center text-sm text-[#6B7C88]">{mode === "suggest" ? "以而家嘅成績未搵到夠 LQ 嘅課程——去 Step 5 睇睇副學位／SSSDP／其他路。" : "搵唔到，試吓其他關鍵字。"}</li>}
+        </ul>
+      </Card>
+
+      {!embedded && (<>
+      <h3 className="mb-2 font-serif text-xl font-semibold text-[#0E6188]">我嘅清單（{list.length}/20）</h3>
+      {mine.length === 0 && <Card><p className="text-sm text-[#6B7C88]">撳上面嘅「＋」加入你心儀嘅課程，最多 20 個（即係 JUPAS 20 個 choice）。</p></Card>}
+      <div className="grid gap-3 lg:grid-cols-2">
+        {mine.map(({ c, r }) => <ProgrammeCard key={c.p.c} c={c} rainy={r} onRemove={() => setList(list.filter((x) => x !== c.p.c))} />)}
+      </div>
+      <div className="mt-4">
+        <FishSays>Sunny Day 唔代表可以鬆懈；Rainy Day 都唔代表冇得救。睇清楚「最抵追」嗰科——好多時候一科升一級，已經可以由 LQ 跳上 Median。但如果全部科都想衝，壓力會好大，揀一兩科主攻就夠。</FishSays>
+      </div>
+      </>)}
+    </div>
+  );
+}

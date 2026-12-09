@@ -1,0 +1,646 @@
+{
+  "dataset": {
+    "id": "hk-postsecondary-admissions-2027-28",
+    "title": "Hong Kong JUPAS and E-APP admissions information",
+    "academic_year": "2027-28",
+    "cycle": "2027",
+    "language": "en-HK",
+    "last_verified": "2026-12-09",
+    "timezone": "Asia/Hong_Kong",
+    "scope": [
+      "JUPAS application and admissions procedures",
+      "JUPAS participating institutions and programme-choice rules",
+      "E-APP application and admissions procedures",
+      "2027-28 key dates and fees available from official sources"
+    ],
+    "maintenance": {
+      "update_frequency": "annual",
+      "update_before": "application_opening",
+      "update_after": [
+        "official deadline changes",
+        "programme catalogue changes",
+        "HKDSE results release",
+        "JUPAS offer and reconsideration announcements"
+      ],
+      "date_fields_are_subject_to_change": true
+    }
+  },
+  "jupas": {
+    "system_name": "Joint University Programmes Admissions System",
+    "system_name_zh_hant": "大學聯合招生辦法",
+    "website": "https://www.jupas.edu.hk/en/",
+    "purpose": "Centralised admissions system for eligible applicants seeking admission to programmes offered by JUPAS participating institutions and participating SSSDP institutions.",
+    "purpose_zh_hant": "讓合資格申請人透過中央招生程序申請大學聯招院校及參與 SSSDP 院校的課程。",
+    "participating_institution_count": 9,
+    "institution_categories": [
+      "UGC-funded institutions",
+      "self-financing institution"
+    ],
+    "participating_institutions": [
+      {
+        "name_en": "City University of Hong Kong",
+        "name_zh_hant": "香港城市大學",
+        "slug": "cityuhk",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "Hong Kong Baptist University",
+        "name_zh_hant": "香港浸會大學",
+        "slug": "hkbu",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "Lingnan University",
+        "name_zh_hant": "嶺南大學",
+        "slug": "lingnanu",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "The Chinese University of Hong Kong",
+        "name_zh_hant": "香港中文大學",
+        "slug": "cuhk",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "The Education University of Hong Kong",
+        "name_zh_hant": "香港教育大學",
+        "slug": "eduhk",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "The Hong Kong Polytechnic University",
+        "name_zh_hant": "香港理工大學",
+        "slug": "polyu",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "The Hong Kong University of Science and Technology",
+        "name_zh_hant": "香港科技大學",
+        "slug": "hkust",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "The University of Hong Kong",
+        "name_zh_hant": "香港大學",
+        "slug": "hku",
+        "funding_category": "UGC-funded"
+      },
+      {
+        "name_en": "Hong Kong Metropolitan University",
+        "name_zh_hant": "香港都會大學",
+        "slug": "hkmu",
+        "funding_category": "Self-financing"
+      }
+    ],
+    "eligibility": {
+      "must_meet_all": [
+        "Not currently enrolled in a full-time bachelor's degree programme available under JUPAS.",
+        "Have obtained HKDSE results and/or be registered to sit the HKDSE Examination for the relevant JUPAS cycle.",
+        "Meet the identity-document requirements under an accepted applicant category."
+      ],
+      "accepted_identity_categories": [
+        "CATI-1: Hong Kong Permanent Identity Card",
+        "CATI-2: Immigration Department document showing right to land or right of abode in Hong Kong",
+        "CATI-3: Hong Kong Identity Card plus One-way Permit for entry to Hong Kong",
+        "CATI-5: Hong Kong Identity Card plus qualifying dependant visa or entry permit and residency requirement",
+        "CATI-9: Hong Kong Identity Card plus visa label for unconditional stay"
+      ],
+      "residency_rule_2027": {
+        "type": "transitional one-year residency requirement",
+        "school_route": "Enrolled no later than 15 September 2026 as a full-time student in an EDB-recognised Hong Kong school for the one-year period ending 31 May 2027.",
+        "travel_record_route": "Statement of Travel Records covering 1 June 2026 to 31 May 2027, with no more than 90 days of absence during the period."
+      },
+      "concurrent_application_rule": "Applicants must not apply concurrently via both JUPAS and non-JUPAS for any programme available under JUPAS in the same academic year."
+    },
+    "applicant_types": [
+      {
+        "type": "school applicant",
+        "description": "Current student of an HKDSE Examination participating school, including a person who may sit the relevant HKDSE as a private candidate."
+      },
+      {
+        "type": "non-school applicant",
+        "description": "Applicant who is not currently a student of an HKDSE Examination participating school."
+      }
+    ],
+    "application_periods": [
+      {
+        "id": "standard_application",
+        "name": "Standard application period",
+        "start": "2026-10-07T09:00:00+08:00",
+        "end": "2026-12-02T17:00:00+08:00",
+        "fee_hkd": 500,
+        "late_submission_allowed": false
+      },
+      {
+        "id": "late_application",
+        "name": "Late application period",
+        "start": "2026-12-04T09:00:00+08:00",
+        "end": "2027-01-13T17:00:00+08:00",
+        "fee_hkd": 1000,
+        "fee_breakdown_hkd": {
+          "standard_application_fee": 500,
+          "late_charge": 500
+        }
+      }
+    ],
+    "fees": {
+      "programme_choice_amendment_fee_hkd": 100,
+      "programme_choice_amendment_fee_period": {
+        "start": "2026-12-04T09:00:00+08:00",
+        "end": "2027-05-26T17:00:00+08:00"
+      },
+      "one_time_resubmission_fee_hkd": 250,
+      "acceptance_fee_hkd": 5000,
+      "application_reactivation_fee_hkd": 350,
+      "refund_policy": "Fees paid are non-refundable and non-transferable to another admissions year or another application."
+    },
+    "application_steps": [
+      "Create a JUPAS account.",
+      "Activate the account and apply for admission.",
+      "Pay the application fee.",
+      "Submit programme choices.",
+      "Confirm HKDSE Examination years.",
+      "Submit applicable optional information and supporting documents by their deadlines."
+    ],
+    "optional_information_deadlines": [
+      {
+        "item": "Disability Information",
+        "deadline": "2026-12-02T17:00:00+08:00"
+      },
+      {
+        "item": "Other Experiences and Achievements in Competitions / Activities (OEA)",
+        "deadline": "2027-01-20T17:00:00+08:00"
+      },
+      {
+        "item": "Reference Report for non-school applicants",
+        "deadline": "2027-03-17T17:00:00+08:00"
+      },
+      {
+        "item": "Alternative Qualifications in Chinese Language",
+        "deadline": "2027-04-21T17:00:00+08:00"
+      },
+      {
+        "item": "Music Qualifications",
+        "deadline": "2027-04-21T17:00:00+08:00"
+      },
+      {
+        "item": "Other Academic Results (Language Subjects)",
+        "deadline": "2027-04-21T17:00:00+08:00"
+      },
+      {
+        "item": "Prior Education",
+        "deadline": "2027-04-21T17:00:00+08:00"
+      },
+      {
+        "item": "Student Learning Profile (SLP)",
+        "deadline": "2027-05-26T17:00:00+08:00"
+      }
+    ],
+    "programme_choices": {
+      "minimum": 1,
+      "maximum": 20,
+      "must_be_ranked": true,
+      "only_confirmed_choices_are_considered": true,
+      "choice_bands": {
+        "A": "1-3",
+        "B": "4-6",
+        "C": "7-10",
+        "D": "11-15",
+        "E": "16-20"
+      },
+      "standard_period": {
+        "start": "2026-10-07",
+        "end": "2026-12-02T17:00:00+08:00",
+        "allowed_actions": [
+          "select",
+          "add",
+          "replace",
+          "delete",
+          "rearrange"
+        ],
+        "fee_hkd": 0
+      },
+      "pre_results_update_period": {
+        "start": "2026-12-04T09:00:00+08:00",
+        "end": "2027-05-26T17:00:00+08:00",
+        "allowed_actions": [
+          "add",
+          "replace",
+          "delete",
+          "rearrange"
+        ],
+        "fee_hkd_per_submission": 100
+      },
+      "post_results_modification_period": {
+        "start": "2027-07-14T15:00:00+08:00",
+        "end": "2027-07-16T15:00:00+08:00",
+        "free_modifications": 1,
+        "maximum_programmes_added_or_replaced": 5,
+        "allowed_actions": [
+          "add",
+          "replace",
+          "delete",
+          "rearrange"
+        ],
+        "maximum_total_choices": 20
+      },
+      "one_time_resubmission": {
+        "deadline": "2027-07-16T15:00:00+08:00",
+        "fee_hkd": 250,
+        "additional_modification_after_resubmission": false
+      }
+    },
+    "key_dates": [
+      {
+        "id": "confirm_hkdse_years",
+        "event": "Confirm HKDSE Examination years",
+        "deadline": "2027-06-16T17:00:00+08:00"
+      },
+      {
+        "id": "slp",
+        "event": "Student Learning Profile deadline",
+        "deadline": "2027-05-26T17:00:00+08:00"
+      },
+      {
+        "id": "post_results_modification",
+        "event": "Free post-results programme-choice modification",
+        "start": "2027-07-14T15:00:00+08:00",
+        "end": "2027-07-16T15:00:00+08:00"
+      },
+      {
+        "id": "hkdse_results",
+        "event": "2027 HKDSE Examination results release",
+        "date": "2027-07-14"
+      },
+      {
+        "id": "main_round_offer",
+        "event": "Main Round offer results",
+        "date": "2027-08-04T09:00:00+08:00"
+      },
+      {
+        "id": "main_round_acceptance",
+        "event": "Main Round acceptance-fee and registration deadline",
+        "deadline": "2027-08-05T17:00:00+08:00",
+        "acceptance_fee_hkd": 5000
+      },
+      {
+        "id": "reconsideration_offer",
+        "event": "Offer results after reconsideration",
+        "date": "2027-08-19T09:00:00+08:00"
+      },
+      {
+        "id": "reconsideration_acceptance",
+        "event": "Acceptance deadline for offer after reconsideration",
+        "deadline": "2027-08-19T17:00:00+08:00"
+      }
+    ],
+    "selection_and_matching": {
+      "decision_owner": "Each programme and institution sets its own selection criteria, assesses eligible applicants, determines suitability, and compiles its Merit Order List.",
+      "possible_selection_factors": [
+        "HKDSE Examination results",
+        "interview or assessment performance",
+        "banding of programme choices",
+        "results of other applicants",
+        "number of applicants selecting the programme",
+        "other information in the JUPAS application",
+        "school-provided information for school applicants"
+      ],
+      "iteration_process": "The JUPAS algorithm matches confirmed programme-choice order with programme Merit Order Lists and gives an applicant one offer for the highest-priority programme for which the applicant meets the required rating.",
+      "offer_count": 1,
+      "offer_priority": "highest possible priority on the confirmed programme-choice list",
+      "minimum_requirements_are_guarantee": false
+    },
+    "offer_stages": [
+      {
+        "stage": "main_round",
+        "announcement": "2027-08-04T09:00:00+08:00",
+        "acceptance_fee_deadline": "2027-08-05T17:00:00+08:00",
+        "acceptance_fee_hkd": 5000,
+        "offer_rule": "One best and only offer under JUPAS for the same academic year.",
+        "clearing_round_eligibility_after_offer": false
+      },
+      {
+        "stage": "reconsideration",
+        "announcement": "2027-08-19T09:00:00+08:00",
+        "acceptance_deadline": "2027-08-19T17:00:00+08:00",
+        "eligibility_trigger": "Upgraded HKDSE subject levels or grades after HKEAA rechecking and remarking.",
+        "offer_rule": "A reconsideration offer replaces the original Main Round offer immediately and cannot be restored."
+      }
+    ],
+    "admissions_scores": {
+      "available_years_on_official_page": [
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019,
+        2018,
+        2017,
+        2016,
+        2015,
+        2014,
+        2013,
+        2012
+      ],
+      "applicability": "Local JUPAS applicants only.",
+      "data_owner": "The respective JUPAS participating institutions provide the information.",
+      "interpretation": "Admissions scores are reference information and do not guarantee admission. Check the relevant institution website for additional details."
+    }
+  },
+  "eapp": {
+    "system_name": "Electronic Advance Application System for Post-secondary Programmes",
+    "system_name_zh_hant": "專上課程電子預先報名平台",
+    "website": "https://www.eapp.gov.hk/en/",
+    "application_portal": "https://app.eapp.gov.hk/?lang=en-HK",
+    "purpose": "One-stop online application system developed by the Education Bureau for current HKDSE candidates to apply in advance for full-time locally-accredited sub-degree and undergraduate programmes not covered by JUPAS.",
+    "purpose_zh_hant": "教育局為應屆香港中學文憑試考生提供的一站式網上申請系統，讓考生預先申請不包括在 JUPAS 內的全日制經本地評審副學位及學士學位課程。",
+    "academic_year": "2027-28",
+    "current_cycle_application_count_claim": "The official E-APP homepage states that current HKDSE candidates may apply to more than 460 sub-degree and undergraduate programmes.",
+    "programme_scope": [
+      "full-time locally-accredited Higher Diploma programmes",
+      "full-time locally-accredited Associate Degree programmes",
+      "full-time locally-accredited undergraduate programmes",
+      "sub-degree programmes under SSSDP",
+      "most eligible programmes under NMTSS"
+    ],
+    "not_covered": "Programmes covered by JUPAS are not covered by E-APP.",
+    "benefits": [
+      "Apply to many non-JUPAS full-time locally-accredited programmes through one online application before HKDSE results are released.",
+      "Potentially receive conditional offers before HKDSE results are released.",
+      "E-APP passes current HKDSE results from HKEAA directly to institutions after results release."
+    ],
+    "application_rounds": [
+      {
+        "id": "main_round",
+        "start": "2026-12-03T10:00:00+08:00",
+        "end": "2027-05-18T23:59:00+08:00"
+      },
+      {
+        "id": "second_round",
+        "start": "2027-05-21T10:00:00+08:00",
+        "end": "2027-07-06T23:59:00+08:00"
+      }
+    ],
+    "processing_note": "In general, institutions first process applications received in the main round.",
+    "application_steps": [
+      {
+        "step": 1,
+        "name": "Create account",
+        "actions": [
+          "Log in to the E-APP portal.",
+          "Confirm eligibility and read important notes.",
+          "Fill in personal particulars.",
+          "Verify the account."
+        ],
+        "manual_account_creation": "https://app.eapp.gov.hk/?path=manualAccCreate&lang=eng"
+      },
+      {
+        "step": 2,
+        "name": "Fill in personal information",
+        "fields": [
+          "school examination result",
+          "Other Experiences and Achievements in Competitions / Activities (OEA), if any",
+          "Student Learning Profile, if any",
+          "previous public examination results, if any",
+          "user preference"
+        ]
+      },
+      {
+        "step": 3,
+        "name": "Submit programme application",
+        "actions": [
+          "Select programmes.",
+          "Set programme choices by institution.",
+          "Submit the application.",
+          "Receive confirmation emails from E-APP.",
+          "Pay the application fee."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "Check latest application status",
+        "possible_updates": [
+          "interview arrangement",
+          "conditional offer",
+          "other institution application-status updates"
+        ],
+        "notification_channels": [
+          "email",
+          "SMS"
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Claim offer and pay enrolment deposit or registration fee, if applicable",
+        "result_day_flow": "On HKDSE results day, E-APP passes current HKDSE results directly to institutions. Applicants do not need to submit the results separately to E-APP or the institutions.",
+        "next_action": "Follow the institution's instructions to claim the offer and pay any applicable enrolment deposit or registration fee."
+      }
+    ],
+    "participating_institution_count_note": "The 2 December 2026 EDB notice says around 27 post-secondary institutions and subsidiaries will participate in the 2027-28 round.",
+    "participating_institutions": [
+      "Gratia Christian College",
+      "HKBU College of International Education",
+      "HKCT Institute of Higher Education",
+      "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+      "Hong Kong Adventist College",
+      "Hong Kong Baptist University - HKBU School of Continuing Education",
+      "Hong Kong Chu Hai College",
+      "Hong Kong College of Technology",
+      "Hong Kong Institute of Technology",
+      "Hong Kong Metropolitan University - Li Ka Shing School of Professional and Continuing Education",
+      "Hong Kong Nang Yan College of Higher Education",
+      "Hong Kong Shue Yan University",
+      "Lingnan Institute of Further Education",
+      "Saint Francis University",
+      "The Chinese University of Hong Kong - School of Continuing and Professional Studies",
+      "The Hang Seng University of Hong Kong",
+      "The Hong Kong Polytechnic University - Hong Kong Community College",
+      "The Hong Kong Polytechnic University - School of Professional Education and Executive Development",
+      "The University of Hong Kong - HKU School of Professional and Continuing Education",
+      "The University of Hong Kong - HKU SPACE Community College",
+      "Tung Wah College",
+      "UOW College Hong Kong",
+      "Vocational Training Council - Hong Kong Institute of Vocational Education (IVE) / Hong Kong Design Institute (HKDI) / Hong Kong Institute of Information Technology (HKIIT)",
+      "Vocational Training Council - Technological and Higher Education Institute of Hong Kong (THEi)",
+      "Yew Chung College of Early Childhood Education"
+    ],
+    "programme_search_facets": {
+      "study_levels": [
+        "Higher Diploma",
+        "Associate Degree",
+        "Bachelor's Degree"
+      ],
+      "areas_of_study": [
+        "Architecture and Town Planning",
+        "Arts, Design and Performing Arts",
+        "Business and Management",
+        "Computer Science and Information Technology",
+        "Education",
+        "Engineering and Technology",
+        "Humanities",
+        "Languages and Related Studies",
+        "Law",
+        "Mass Media and Communications, Journalism and Public Relations",
+        "Medicine, Dentistry and Health Sciences",
+        "Sciences",
+        "Services",
+        "Social Sciences"
+      ],
+      "example_keywords": [
+        "Logistics",
+        "Nursing",
+        "Computing",
+        "Design",
+        "Engineering",
+        "Financial Technology",
+        "Tourism",
+        "Early Childhood Education",
+        "Social Work",
+        "Sport"
+      ]
+    },
+    "information_sources_for_programme_records": [
+      "E-APP programme search",
+      "Concourse for Self-financing Post-secondary Education",
+      "institution official programme pages"
+    ],
+    "programme_data_available_through_concourse": [
+      "tuition fees",
+      "entry requirements",
+      "accreditation and recognition by relevant professional bodies",
+      "estimated intake places",
+      "application and admission arrangements",
+      "past admission scores",
+      "graduate statistics"
+    ],
+    "school_features": [
+      "Secondary-school teachers may upload School Reference Reports.",
+      "Schools may keep track of students' application status and progress."
+    ],
+    "contacts": {
+      "service_hours": {
+        "weekdays": "09:00-12:30 and 14:00-17:30",
+        "weekends_and_public_holidays": "No service"
+      },
+      "phone": "+852 3104 2560",
+      "email_policy": "Do not send sensitive personal data by email."
+    }
+  },
+  "comparison": {
+    "jupas": {
+      "main_user_group": "Eligible applicants applying to JUPAS-covered programmes.",
+      "application_style": "Central application with ranked programme choices and algorithmic matching.",
+      "programme_choice_limit": 20,
+      "offer_model": "Normally one highest-priority offer."
+    },
+    "eapp": {
+      "main_user_group": "Current HKDSE candidates applying to eligible non-JUPAS programmes.",
+      "application_style": "One online application passed to selected participating institutions; each institution processes its own application.",
+      "programme_choice_limit": null,
+      "offer_model": "Institutions may issue conditional offers and applicants follow each institution's offer and fee instructions."
+    },
+    "important_difference": "A programme covered by JUPAS should not be applied for concurrently through JUPAS and non-JUPAS in the same academic year."
+  },
+  "sources": [
+    {
+      "id": "jupas_key_dates",
+      "title": "JUPAS 2027 Application Key Dates and Deadlines",
+      "url": "https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/application-key-dates-and-deadlines/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_fees",
+      "title": "JUPAS 2027 Application Period and Fee",
+      "url": "https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/application-period-and-fee/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_eligibility",
+      "title": "JUPAS Eligibility Requirements",
+      "url": "https://www.jupas.edu.hk/en/eligibility/eligibility-requirements/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_institutions",
+      "title": "About JUPAS Participating Institutions",
+      "url": "https://www.jupas.edu.hk/en/about-jupas-participating-institutions/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_choices",
+      "title": "Selection, Updating and Modification of Programme Choices",
+      "url": "https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/selection-updating-and-modification-of-programme-choices/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_iteration",
+      "title": "JUPAS Iteration Process",
+      "url": "https://www.jupas.edu.hk/en/application-procedures/post-hkdse-exam-results-announcement/iteration-process/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_main_offer",
+      "title": "JUPAS Main Round Offer",
+      "url": "https://www.jupas.edu.hk/en/application-procedures/post-hkdse-exam-results-announcement/main-round-offer",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "jupas_scores",
+      "title": "Admissions Scores of the 9 JUPAS Participating Institutions",
+      "url": "https://www.jupas.edu.hk/en/page/detail/3667/",
+      "publisher": "JUPAS",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "eapp_home",
+      "title": "E-APP Home and 2027-28 Application Notice",
+      "url": "https://www.eapp.gov.hk/en/",
+      "publisher": "Education Bureau / E-APP",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "eapp_overview",
+      "title": "E-APP Overview",
+      "url": "https://www.eapp.gov.hk/en/about/overview",
+      "publisher": "Education Bureau / E-APP",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "eapp_procedures",
+      "title": "E-APP Application Procedures",
+      "url": "https://www.eapp.gov.hk/en/about/application-procedures/",
+      "publisher": "Education Bureau / E-APP",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "eapp_key_dates",
+      "title": "E-APP Key Dates for 2027-28",
+      "url": "https://www.eapp.gov.hk/en/about/key-dates/",
+      "publisher": "Education Bureau / E-APP",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "eapp_whats_new",
+      "title": "E-APP What's New",
+      "url": "https://www.eapp.gov.hk/en/whats-new/",
+      "publisher": "Education Bureau / E-APP",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "id": "eapp_contacts",
+      "title": "E-APP Contacts",
+      "url": "https://www.eapp.gov.hk/en/about/contact-us",
+      "publisher": "Education Bureau / E-APP",
+      "retrieved": "2026-12-09"
+    }
+  ]
+}

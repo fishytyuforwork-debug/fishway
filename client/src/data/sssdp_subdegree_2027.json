@@ -1,0 +1,255 @@
+{
+"source": "EDB press release 19/11/2026 — SSSDP sub-degree programmes for 2027/28 cohort",
+"url": "https://www.info.gov.hk/gia/general/202611/19/P2026111900217.htm",
+"subsidy": {
+"lab": 40730,
+"nonlab": 23390
+},
+"programmes": [
+{
+"id": "SD01",
+"i": "HKCT Institute of Higher Education",
+"t": "Higher Diploma in Applied Artificial Intelligence",
+"places": 10,
+"area": "it"
+},
+{
+"id": "SD02",
+"i": "HKCT Institute of Higher Education",
+"t": "Higher Diploma in Computer Studies (Mobile Applications and Game Development)",
+"places": 35,
+"area": "it"
+},
+{
+"id": "SD03",
+"i": "HKCT Institute of Higher Education",
+"t": "Higher Diploma in Creative Design and Media (Moving Image / Visual Communication)",
+"places": 35,
+"area": "design"
+},
+{
+"id": "SD04",
+"i": "HKCT Institute of Higher Education",
+"t": "Higher Diploma in Cybersecurity (Testing and Compliance)",
+"places": 20,
+"area": "it"
+},
+{
+"id": "SD05",
+"i": "HKCT Institute of Higher Education",
+"t": "Higher Diploma in Fitness, Coaching and Sports Management",
+"places": 55,
+"area": "sport"
+},
+{
+"id": "SD06",
+"i": "HKCT Institute of Higher Education",
+"t": "Higher Diploma in Tourism Management (Airline and Airport Operations / Culinary / Hospitality)",
+"places": 50,
+"area": "tourism"
+},
+{
+"id": "SD07",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Applied Intelligent Technologies",
+"places": 50,
+"area": "it"
+},
+{
+"id": "SD08",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Community Nutrition",
+"places": 15,
+"area": "health"
+},
+{
+"id": "SD09",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Food Health and Business Management",
+"places": 20,
+"area": "testing"
+},
+{
+"id": "SD10",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Food Science and Safety",
+"places": 25,
+"area": "testing"
+},
+{
+"id": "SD11",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Health and Social Care",
+"places": 40,
+"area": "health"
+},
+{
+"id": "SD12",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Hotel Management",
+"places": 55,
+"area": "tourism"
+},
+{
+"id": "SD13",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in IT and Data Analytics",
+"places": 15,
+"area": "it"
+},
+{
+"id": "SD14",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Medical and Health Products Management",
+"places": 65,
+"area": "health"
+},
+{
+"id": "SD15",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Sport and Recreation Management",
+"places": 130,
+"area": "sport"
+},
+{
+"id": "SD16",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Sport Coaching and Sport Performance",
+"places": 185,
+"area": "sport"
+},
+{
+"id": "SD17",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Tourism and Events Management",
+"places": 40,
+"area": "tourism"
+},
+{
+"id": "SD18",
+"i": "HKU SPACE Po Leung Kuk Stanley Ho Community College",
+"t": "Higher Diploma in Tourism and Hospitality Management",
+"places": 70,
+"area": "tourism"
+},
+{
+"id": "SD19",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Creative Culture and Arts Practice",
+"places": 45,
+"area": "design"
+},
+{
+"id": "SD20",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Civil Engineering and Sustainable Development",
+"places": 40,
+"area": "eng"
+},
+{
+"id": "SD21",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Health and Molecular Testing",
+"places": 20,
+"area": "testing"
+},
+{
+"id": "SD22",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Health Care",
+"places": 400,
+"area": "health"
+},
+{
+"id": "SD23",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Nursing Studies (Mental Health Care)",
+"places": 56,
+"area": "health"
+},
+{
+"id": "SD24",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Resort and Theme Park Management",
+"places": 30,
+"area": "tourism"
+},
+{
+"id": "SD25",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Tourism and Airline Studies",
+"places": 25,
+"area": "tourism"
+},
+{
+"id": "SD26",
+"i": "Hong Kong Metropolitan University (Li Ka Shing School of Professional and Continuing Education)",
+"t": "Higher Diploma in Tourism and Hospitality Studies",
+"places": 20,
+"area": "tourism"
+},
+{
+"id": "SD27",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Artificial Intelligence and Information and Communication Technology",
+"places": 90,
+"area": "it"
+},
+{
+"id": "SD28",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Design",
+"places": 35,
+"area": "design"
+},
+{
+"id": "SD29",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Enrolled Nursing (General)",
+"places": 35,
+"area": "health"
+},
+{
+"id": "SD30",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Film and Media Production",
+"places": 30,
+"area": "design"
+},
+{
+"id": "SD31",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Health Care",
+"places": 180,
+"area": "health"
+},
+{
+"id": "SD32",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Hospitality Management",
+"places": 25,
+"area": "tourism"
+},
+{
+"id": "SD33",
+"i": "Saint Francis University",
+"t": "Higher Diploma in Pharmaceutical Dispensing",
+"places": 120,
+"area": "health"
+},
+{
+"id": "SD34",
+"i": "Tung Wah College",
+"t": "Higher Diploma in Health Science",
+"places": 50,
+"area": "health"
+},
+{
+"id": "SD35",
+"i": "Tung Wah College",
+"t": "Higher Diploma in Nursing",
+"places": 80,
+"area": "health"
+}
+]
+}

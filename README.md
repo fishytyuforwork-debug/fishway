@@ -11,7 +11,7 @@ pnpm dev          # http://localhost:3000
 ## 上 Vercel
 1. 推上 GitHub（`.gitignore` 已經排除 node_modules／dist）。
 2. Vercel → New Project → 揀個 repo。設定已經寫咗喺 `vercel.json`（build：`pnpm run build:static`，output：`dist/public`），唔使改。
-3. 第一次 install 會更新 `pnpm-lock.yaml`（已經拎走咗 Manus 嘅 plugin），之後可以將新 lockfile commit 返。
+3. 冇附 `pnpm-lock.yaml`：第一次 `pnpm install` 會自動整一個新嘅，之後可以 commit 返入 repo。
 
 ## 更新分數
 睇 `scripts/jupas-data/README.md`。最快：將新一年嘅分數寫入 `client/src/data/scores_2026_overrides.json`，再行 `convert_jupascal.py`。

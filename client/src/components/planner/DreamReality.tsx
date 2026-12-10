@@ -87,7 +87,9 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
 
   const results = useMemo(() => {
     const kw = q.trim().toLowerCase();
-    let ps = PROGRAMMES.filter((p) => (uni === "ALL" || p.u === uni) && (field === "ALL" || p.fd?.includes(field)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    // 打咗課程名／Code 就搵晒所有範疇，唔好俾預設興趣範疇收埋課程
+    const fld = kw ? "ALL" : field;
+    let ps = PROGRAMMES.filter((p) => (uni === "ALL" || p.u === uni) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
     if (mode === "suggest") {
       return ps.map((p) => checkProgramme(p, st)).filter((c) => c.verdict === "sunny" || c.verdict === "edge")
         .sort((a, b) => (a.verdict === b.verdict ? a.gapMedian - b.gapMedian : a.verdict === "sunny" ? -1 : 1)).slice(0, 40);
@@ -119,6 +121,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
             </button>
           ))}
         </div>
+        {q.trim() && field !== "ALL" && <p className="mt-2 text-[12px] text-[#4E6674]">搜尋緊所有範疇（打咗字就唔會用「{FIELD_LABEL[field]}」篩選）</p>}
         <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
           {["ALL", ...Object.keys(FIELD_LABEL)].map((f) => (
             <button key={f} type="button" onClick={() => setField(f)}

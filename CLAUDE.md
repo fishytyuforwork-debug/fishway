@@ -42,14 +42,13 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
   - pdf.ts: PDF save and import.
   - share.ts: `#plan=` share links.
   - brand.ts.
-- `client/src/data/`:
-  - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ and interview info. Built from JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`).
-  - `scores_2026_overrides.json`: 2026 scores for HKU, HKMU and PolyU. The other universities still use 2025 scores.
-  - `admissions_2027.json`: 2027 JUPAS and E-APP dates and rules.
-  - `eapp_programmes.json`: 448 E-APP programmes: the E-APP catalogue plus VTC (112) and UOW sub-degrees (22) from `raw/eapp_gapfill_vtc_uow_2027_28.json`. UOW Year-1 bachelors are not included yet.
-  - `sssdp_subdegree_2027.json`: 35 SSSDP-funded higher diplomas.
-  - `retake.json`: HKU/CUHK rules for retakers using combined results (2026 arrangement, from JUPASCal `retake_2026.json`). Built by `convert_retake.py`. It's shown when the profile year is 重讀／自修 (`Student.retake`); the scores themselves don't include the deduction.
-- `scripts/jupas-data/`: converters and raw source files. The README has the yearly update steps.
+- `client/src/data/`: **generated, don't hand-edit.** Rebuild with `pnpm data:update` (`scripts/jupas-data/update_all.py`) from `scripts/jupas-data/raw/`.
+  - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ, interview info. From JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`) plus `raw/scores_overrides.json` (latest published scores: HKU, HKMU, PolyU 2026; others 2025).
+  - `admissions.json`: JUPAS/E-APP dates and rules (copy of `raw/jupas_eapp.json`). The 放榜 tab and deadlines read everything from here.
+  - `eapp_programmes.json`: 448 E-APP programmes (catalogue + VTC/UOW gap-fill).
+  - `sssdp_subdegree.json`: SSSDP sub-degrees. `retake.json`: HKU/CUHK retaker rules (JUPASCal retake file; years normalised).
+  - `data_status.json`: cycle, update date, latest score year per university (footer shows it).
+- `scripts/jupas-data/`: converters, `update_all.py` and `raw/` (fixed file names). Fish's yearly guide: `docs/YEARLY_UPDATE.md`.
 
 ## Scoring rules worth knowing
 - Verdicts: sunny 較有把握 (≥ median), edge 較為進取 (LQ–median), rainy 風險較高 (≥92% of LQ), danger 危險, blocked 未達要求 (requirements not met), nodata 未有往年分數 (no past scores).
@@ -61,4 +60,4 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 Ocean #1680B0, deep #0E6188, cyan #3FC1D6, navy #0A2C3A, text #0F2D3B, page background #F3F9FC. Assets are in `client/public/brand/`.
 
 ## Data the owner maintains
-Fish updates the data himself every year. When he sends new JSON or PDFs, convert them with the scripts in `scripts/jupas-data/`; don't hand-edit the big JSON files. SSSDP sub-degrees are applied for through E-APP or the institutions, **not** JUPAS.
+Fish updates the data himself every year (`docs/YEARLY_UPDATE.md`): he replaces files in `scripts/jupas-data/raw/`, runs `pnpm data:update`, and opens a `data/…` PR with the script's summary pasted in. When he sends new JSON or PDFs, put them into `raw/` in the same format and run the script; don't hand-edit the generated JSON. SSSDP sub-degrees are applied for through E-APP or the institutions, **not** JUPAS.

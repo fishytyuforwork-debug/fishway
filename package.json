@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
-    "build:static": "vite build"
+    "build:static": "vite build",
+    "data:update": "python3 scripts/jupas-data/update_all.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

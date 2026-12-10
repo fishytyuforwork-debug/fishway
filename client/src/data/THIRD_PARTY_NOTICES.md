@@ -1,6 +1,6 @@
 # Third-party data
 
-`programmes.json` is converted from `data/processed/JUPAS_2026_Unified_Data.json` in
+`programmes.json` is converted from `data/processed/JUPAS_<year>_Unified_Data.json` (copied to `scripts/jupas-data/raw/jupascal_unified.json`) in
 JUPASCal (https://github.com/JUPASCal/JUPASCal.github.io), used under the MIT License:
 
 MIT License
@@ -27,5 +27,7 @@ SOFTWARE.
 
 Changes: subject names mapped to short keys; HKUST formula steps re-expressed as slot
 lists; PolyU Median/LQ replaced with PolyU's 2026 published figures (matching its 2026
-weightings); notes added in Cantonese. `admissions_2027.json` and
-`sssdp_subdegree_2027.json` come from official JUPAS / E-APP / EDB sources.
+weightings); notes added in Cantonese. `admissions.json` and
+`sssdp_subdegree.json` come from official JUPAS / E-APP / EDB sources.
+
+`retake.json` is converted from JUPASCal `data/raw/retake_<year>.json`, and interview notes use JUPASCal `interview_translations.json` (same MIT licence).

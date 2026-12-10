@@ -13,6 +13,7 @@ import EAppTab, { type EAppChoice } from "@/components/planner/EAppTab";
 import PlanB from "@/components/planner/PlanB";
 import ResultsDay from "@/components/planner/ResultsDay";
 import { RESULTS_DAY, RESULTS_EVENTS } from "@/lib/pathway/dates";
+import DS from "@/data/data_status.json";
 import Welcome, { EMPTY_PROFILE, type Profile } from "@/components/planner/Welcome";
 import { FishwayLogo, FishwayMark } from "@/components/planner/Logo";
 import { FishSays } from "@/components/planner/ui";
@@ -150,7 +151,7 @@ export default function Planner() {
             list={s.list} setList={(l) => up("list", l)} eapp={s.eapp} interests={s.profile.fields} done={s.rdDone ?? []} setDone={(d) => up("rdDone", d)} onGo={go} />}
           {tab === "guide" && <PlanB st={st} onGo={go} />}
 
-          <p className="mt-8 text-[11px] leading-5 text-[#8A989D]">資料參考：<a href="https://jupascal.com" target="_blank" rel="noreferrer" className="underline">JUPASCal</a>、FishEnglish《擇路手記》及《DSE 放榜急救包》、<a href="https://www.jupas.edu.hk" target="_blank" rel="noreferrer" className="underline">JUPAS</a>／<a href="https://www.cspe.edu.hk" target="_blank" rel="noreferrer" className="underline">Concourse</a>。分數只作參考，唔代表取錄機會。</p>
+          <p className="mt-8 text-[11px] leading-5 text-[#8A989D]">資料參考：<a href="https://jupascal.com" target="_blank" rel="noreferrer" className="underline">JUPASCal</a>、FishEnglish《擇路手記》及《DSE 放榜急救包》、<a href="https://www.jupas.edu.hk" target="_blank" rel="noreferrer" className="underline">JUPAS</a>／<a href="https://www.cspe.edu.hk" target="_blank" rel="noreferrer" className="underline">Concourse</a>。分數只作參考，唔代表取錄機會。<br />資料年度：{DS.academic_year}（{DS.updated.slice(0, 7).replace("-", " 年 ")} 月更新）</p>
           {!inClaudeArtifact() && <button type="button" onClick={() => { setTab("home"); setShowInstall(true); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="mt-2 text-[11px] font-bold text-[#1680B0] underline print:hidden">📱 點樣加到主畫面？</button>}
         </main>
       </div>

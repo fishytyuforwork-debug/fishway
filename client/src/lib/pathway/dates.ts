@@ -1,4 +1,4 @@
-import A from "@/data/admissions_2027.json";
+import A from "@/data/admissions.json";
 
 export type Deadline = { date: Date; label: string; tag: "JUPAS" | "E-APP" | "DSE" };
 

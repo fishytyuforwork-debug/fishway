@@ -1,0 +1,1192 @@
+{
+ "dataset": {
+  "title": "E-APP gap fill: VTC IVE/HKDI/HKIIT and UOW College Hong Kong",
+  "retrieved": "2026-12-10",
+  "note": "VTC: full-time S6-entry Higher Diplomas from the VTC admission site (112, matches the E-APP catalogue count). UOW: full-time Associate Degrees and Higher Diplomas from uowchk.edu.hk programme lists; UOW Year-1 bachelor programmes not yet included."
+ },
+ "institutions": [
+  {
+   "institution": "Vocational Training Council - IVE / HKDI / HKIIT",
+   "url": "https://www.vtc.edu.hk/admission/en/higher-diploma/?tab=s6",
+   "general_requirement": "HKDSE 五科第 2 級（包括中文及英文）；個別課程有額外要求，以 VTC 入學網頁為準",
+   "programmes": [
+    {
+     "code": "BA114037",
+     "name_en": "Higher Diploma in Real Estate and Property Management",
+     "name_zh_hant": "房地產及物業管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114037J",
+     "name_en": "Higher Diploma in Real Estate and Property Management (Cantonese)",
+     "name_zh_hant": "房地產及物業管理高級文憑（廣東話授課）",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114037K",
+     "name_en": "Higher Diploma in Real Estate and Property Management (Putonghua)",
+     "name_zh_hant": "房地產及物業管理高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114044",
+     "name_en": "Higher Diploma in Human Resources and Talent Analytics",
+     "name_zh_hant": "人力資源管理及人才分析高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Kwun Tong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114048",
+     "name_en": "Higher Diploma in Banking and Financial Analysis",
+     "name_zh_hant": "銀行及財務分析高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Haking Wong / Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114051",
+     "name_en": "Higher Diploma in Artiste and Cultural Management",
+     "name_zh_hant": "演藝及文化管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "IVE (Kwun Tong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114054",
+     "name_en": "Higher Diploma in Management for Disciplined Services",
+     "name_zh_hant": "紀律服務管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114055K",
+     "name_en": "Higher Diploma in Business with E-Commerce (Putonghua)",
+     "name_zh_hant": "電子商務高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Haking Wong / Kwun Tong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114056",
+     "name_en": "Higher Diploma in Aviation and Logistics",
+     "name_zh_hant": "航空及物流高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114056K",
+     "name_en": "Higher Diploma in Aviation and Logistics (Putonghua)",
+     "name_zh_hant": "航空及物流高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114057",
+     "name_en": "Higher Diploma in Aviation Inflight and Passenger Services",
+     "name_zh_hant": "航空機艙及客運服務高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114058K",
+     "name_en": "Higher Diploma in Aviation Services and Transport Studies (Putonghua)",
+     "name_zh_hant": "航空服務及運輸學高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114059",
+     "name_en": "Higher Diploma in Business Administration and Management",
+     "name_zh_hant": "工商管理學高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Haking Wong / Kwun Tong / Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114062",
+     "name_en": "Higher Diploma in Professional Accountancy",
+     "name_zh_hant": "專業會計學高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Haking Wong / Kwun Tong / Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114064",
+     "name_en": "Higher Diploma in Retail and E-Commerce Management",
+     "name_zh_hant": "零售及電子商貿管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "bus",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114065",
+     "name_en": "Higher Diploma in Marketing and Media Communications",
+     "name_zh_hant": "市場學及媒體傳播高級文憑",
+     "level": "Higher Diploma",
+     "area": "media",
+     "campus": "IVE (Haking Wong / Kwun Tong / Sha Tin / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114066",
+     "name_en": "Higher Diploma in Public Relations and Brand Media",
+     "name_zh_hant": "公關及品牌媒體高級文憑",
+     "level": "Higher Diploma",
+     "area": "media",
+     "campus": "IVE (Kwun Tong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114107",
+     "name_en": "Higher Diploma in Airport Operations Management",
+     "name_zh_hant": "機場營運管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "BA114107K",
+     "name_en": "Higher Diploma in Airport Operations Management (Putonghua)",
+     "name_zh_hant": "機場營運管理高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "CE114301",
+     "name_en": "Higher Diploma in Child Care and Education",
+     "name_zh_hant": "幼兒教育高級文憑",
+     "level": "Higher Diploma",
+     "area": "edu",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "CE114303",
+     "name_en": "Higher Diploma in Social Work",
+     "name_zh_hant": "社會工作高級文憑",
+     "level": "Higher Diploma",
+     "area": "soc",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "CE114305",
+     "name_en": "Higher Diploma in Special Child Care and Inclusive Education",
+     "name_zh_hant": "特殊幼兒照顧及融合教育高級文憑",
+     "level": "Higher Diploma",
+     "area": "edu",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "CE114308",
+     "name_en": "Higher Diploma in Play-based Learning",
+     "name_zh_hant": "遊戲為本學習高級文憑",
+     "level": "Higher Diploma",
+     "area": "edu",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "CE114309",
+     "name_en": "Higher Diploma in Health and Social Care",
+     "name_zh_hant": "健康及社會護理高級文憑",
+     "level": "Higher Diploma",
+     "area": "soc",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "CE114310",
+     "name_en": "Higher Diploma in Social Services for Silver Market",
+     "name_zh_hant": "銀髮市場社會服務高級文憑",
+     "level": "Higher Diploma",
+     "area": "soc",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE110512",
+     "name_en": "Higher Diploma in Architecture, Interior and Landscape Design (Subject Group)",
+     "name_zh_hant": "建築、室內及園境設計高級文憑（科目組）",
+     "level": "Higher Diploma",
+     "area": "arch",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE110512K",
+     "name_en": "Higher Diploma in Architecture, Interior and Landscape Design (Subject Group) (Putonghua) (Landscape Architecture only)",
+     "name_zh_hant": "建築、室內及園境設計高級文憑（科目組）（普通話授課，只設園境建築）",
+     "level": "Higher Diploma",
+     "area": "arch",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE110513",
+     "name_en": "Higher Diploma in Product, Furniture and Jewellery Design (Subject Group)",
+     "name_zh_hant": "產品、傢俱及珠寶設計高級文憑（科目組）",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114101",
+     "name_en": "Higher Diploma in Advertising Design",
+     "name_zh_hant": "廣告設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114105",
+     "name_en": "Higher Diploma in Visual Arts and Culture",
+     "name_zh_hant": "視覺藝術與文化高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114110",
+     "name_en": "Higher Diploma in Animation and Visual Effects",
+     "name_zh_hant": "動畫及視覺特效高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114111",
+     "name_en": "Higher Diploma in Film, Television and Photography",
+     "name_zh_hant": "電影電視及攝影高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114112",
+     "name_en": "Higher Diploma in Illustration",
+     "name_zh_hant": "插畫設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114113",
+     "name_en": "Higher Diploma in User Experience Design",
+     "name_zh_hant": "用戶體驗設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114116",
+     "name_en": "Higher Diploma in Visual Communication Design",
+     "name_zh_hant": "視覺傳意設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114202",
+     "name_en": "Higher Diploma in Music Production",
+     "name_zh_hant": "音樂製作高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114203",
+     "name_en": "Higher Diploma in Digital Media Production",
+     "name_zh_hant": "數碼媒體製作高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114303",
+     "name_en": "Higher Diploma in Fashion Image Design",
+     "name_zh_hant": "時裝形象設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114305",
+     "name_en": "Higher Diploma in Fashion Media Design",
+     "name_zh_hant": "時裝媒體設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114306",
+     "name_en": "Higher Diploma in Costume Design for Performance",
+     "name_zh_hant": "演藝造型設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114308",
+     "name_en": "Higher Diploma in Fashion Design",
+     "name_zh_hant": "時裝設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114309",
+     "name_en": "Higher Diploma in Digital Fashion Branding and Buying",
+     "name_zh_hant": "數碼時裝品牌策劃及採購高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "DE114511",
+     "name_en": "Higher Diploma in Design for Event, Exhibition and Performance",
+     "name_zh_hant": "活動、展覽及表演場景設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "art",
+     "campus": "HKDI",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114101",
+     "name_en": "Higher Diploma in Civil Engineering",
+     "name_zh_hant": "土木工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Morrison Hill / Tuen Mun / Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114105",
+     "name_en": "Higher Diploma in Building Studies",
+     "name_zh_hant": "建造管理學高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Kwai Chung / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114111",
+     "name_en": "Higher Diploma in Surveying",
+     "name_zh_hant": "測量學高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Morrison Hill / Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114128",
+     "name_en": "Higher Diploma in Architectural Studies",
+     "name_zh_hant": "建築學高級文憑",
+     "level": "Higher Diploma",
+     "area": "arch",
+     "campus": "IVE (Tuen Mun / Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114142",
+     "name_en": "Higher Diploma in Architectural Technology and Design",
+     "name_zh_hant": "建築科技及設計高級文憑",
+     "level": "Higher Diploma",
+     "area": "arch",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114142K",
+     "name_en": "Higher Diploma in Architectural Technology and Design (Putonghua)",
+     "name_zh_hant": "建築科技及設計高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "arch",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114143",
+     "name_en": "Higher Diploma in Geospatial Science and Land Surveying",
+     "name_zh_hant": "地理空間科學及土地測量高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114401",
+     "name_en": "Higher Diploma in Electrical Engineering",
+     "name_zh_hant": "電機工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Haking Wong / Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114403",
+     "name_en": "Higher Diploma in Computer and Electronic Engineering",
+     "name_zh_hant": "電腦及電子工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Haking Wong / Sha Tin / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114405",
+     "name_en": "Higher Diploma in Computer and Data Engineering",
+     "name_zh_hant": "電腦及數據工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114701",
+     "name_en": "Higher Diploma in Mechanical Engineering",
+     "name_zh_hant": "機械工程學高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Lee Wai Lee / Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114702",
+     "name_en": "Higher Diploma in Building Services Engineering",
+     "name_zh_hant": "屋宇裝備工程學高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Morrison Hill / Sha Tin / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114704",
+     "name_en": "Higher Diploma in Aircraft Maintenance Engineering",
+     "name_zh_hant": "飛機維修工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114705",
+     "name_en": "Higher Diploma in Automotive Engineering",
+     "name_zh_hant": "汽車工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114712",
+     "name_en": "Higher Diploma in Maritime Studies",
+     "name_zh_hant": "海事科技高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "Maritime Services Training Institute",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114728",
+     "name_en": "Higher Diploma in Artificial Intelligence and Robotics",
+     "name_zh_hant": "人工智能及機械人學高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Lee Wai Lee)",
+     "duration": "2 years"
+    },
+    {
+     "code": "EG114738",
+     "name_en": "Higher Diploma in Aviation Systems and Operations",
+     "name_zh_hant": "航空系統及營運高級文憑",
+     "level": "Higher Diploma",
+     "area": "eng",
+     "campus": "IVE (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS110114",
+     "name_en": "Higher Diploma in Sustainability and Environmental Management (Subject Group)",
+     "name_zh_hant": "可持續發展及環境管理高級文憑（科目組）",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114103",
+     "name_en": "Higher Diploma in Analytical Science",
+     "name_zh_hant": "化驗科學高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114104",
+     "name_en": "Higher Diploma in Biotechnology",
+     "name_zh_hant": "生物科技高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114109",
+     "name_en": "Higher Diploma in Conservation and Tree Management",
+     "name_zh_hant": "保育及樹木管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114109J",
+     "name_en": "Higher Diploma in Conservation and Tree Management (Cantonese)",
+     "name_zh_hant": "保育及樹木管理高級文憑（廣東話授課）",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114111",
+     "name_en": "Higher Diploma in Occupational Safety and Emergency Operations",
+     "name_zh_hant": "職業安全及緊急應變高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114113",
+     "name_en": "Higher Diploma in Pet Care and Wellness",
+     "name_zh_hant": "寵物護理及保健高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114202",
+     "name_en": "Higher Diploma in Pharmaceutical Science",
+     "name_zh_hant": "藥劑科學高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114204",
+     "name_en": "Higher Diploma in Health Studies",
+     "name_zh_hant": "醫療保健高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Kwai Chung)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114205",
+     "name_en": "Higher Diploma in Biomedical Science",
+     "name_zh_hant": "生物醫學高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114206",
+     "name_en": "Higher Diploma in Rehabilitation Services",
+     "name_zh_hant": "復康服務高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Kwai Chung)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114206J",
+     "name_en": "Higher Diploma in Rehabilitation Services (Cantonese)",
+     "name_zh_hant": "復康服務高級文憑（廣東話授課）",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Kwai Chung)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114208",
+     "name_en": "Higher Diploma in Applied Nutritional Studies",
+     "name_zh_hant": "應用營養學高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Kwai Chung)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114210",
+     "name_en": "Higher Diploma in Medical Centre Operations",
+     "name_zh_hant": "醫務中心營運高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Kwai Chung)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114211",
+     "name_en": "Higher Diploma in Beauty and Personal Care Products",
+     "name_zh_hant": "個人護理及美容產品學高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114213",
+     "name_en": "Higher Diploma in Food Technology and Safety",
+     "name_zh_hant": "食品科技及安全高級文憑",
+     "level": "Higher Diploma",
+     "area": "sci",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114216",
+     "name_en": "Higher Diploma in Dispensing Studies",
+     "name_zh_hant": "配藥學高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114217",
+     "name_en": "Higher Diploma in Fitness and Exercise Nutrition",
+     "name_zh_hant": "體適能及運動營養學高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114218",
+     "name_en": "Higher Diploma in General Nursing for Enrolled Nurse",
+     "name_zh_hant": "普通科登記護士高級文憑",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Kwai Chung)",
+     "duration": "2 years"
+    },
+    {
+     "code": "AS114219J",
+     "name_en": "Higher Diploma in Chinese Medicine Professional and Operation (Cantonese)",
+     "name_zh_hant": "中醫藥專業及營運高級文憑（廣東話授課）",
+     "level": "Higher Diploma",
+     "area": "health",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114061",
+     "name_en": "Higher Diploma in Event Marketing and Business Promotion",
+     "name_zh_hant": "活動及商業推廣市場學高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114061K",
+     "name_en": "Higher Diploma in Event Marketing and Business Promotion (Putonghua)",
+     "name_zh_hant": "活動及商業推廣市場學高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114105",
+     "name_en": "Higher Diploma in Sports Coaching",
+     "name_zh_hant": "運動教練學高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114112",
+     "name_en": "Higher Diploma in Tourism and Mega Event Management",
+     "name_zh_hant": "旅遊及盛事管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114113",
+     "name_en": "Higher Diploma in Leisure and Recreation Management",
+     "name_zh_hant": "康體文娛管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114114",
+     "name_en": "Higher Diploma in Sports Management",
+     "name_zh_hant": "運動管理學高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114118",
+     "name_en": "Higher Diploma in International Hospitality and Tourism Management",
+     "name_zh_hant": "國際款待業管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114118K",
+     "name_en": "Higher Diploma in International Hospitality and Tourism Management (Putonghua)",
+     "name_zh_hant": "國際款待業管理高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114119",
+     "name_en": "Higher Diploma in Global Hotel Management",
+     "name_zh_hant": "環球酒店管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Chai Wan / Haking Wong)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114120",
+     "name_en": "Higher Diploma in Sports Performance with Applied Technology and Media",
+     "name_zh_hant": "運動表現應用科技及媒體高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114281",
+     "name_en": "Higher Diploma in International Wine and Beverage Management",
+     "name_zh_hant": "國際葡萄酒及飲品管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "International Culinary Institute",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114300",
+     "name_en": "Higher Diploma in Baking and Pastry Arts",
+     "name_zh_hant": "西式包餅及糖藝高級文憑",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "International Culinary Institute",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114360",
+     "name_en": "Higher Diploma in Culinary Arts (International Cuisine / Classic European Cuisine Stream)",
+     "name_zh_hant": "廚藝高級文憑（國際廚藝／經典歐陸廚藝分流）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "International Culinary Institute / Chinese Culinary Institute",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114360J",
+     "name_en": "Higher Diploma in Culinary Arts (Cantonese) (Chinese Cuisine Stream only)",
+     "name_zh_hant": "廚藝高級文憑（廣東話授課，只設中華廚藝分流）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "International Culinary Institute / Chinese Culinary Institute",
+     "duration": "2 years"
+    },
+    {
+     "code": "HT114360K",
+     "name_en": "Higher Diploma in Culinary Arts (Putonghua) (International Cuisine Stream only)",
+     "name_zh_hant": "廚藝高級文憑（普通話授課，只設國際廚藝分流）",
+     "level": "Higher Diploma",
+     "area": "serv",
+     "campus": "International Culinary Institute / Chinese Culinary Institute",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114103",
+     "name_en": "Higher Diploma in Telecommunications and Networking",
+     "name_zh_hant": "電訊及網絡科技高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114105",
+     "name_en": "Higher Diploma in Software Engineering",
+     "name_zh_hant": "軟件工程高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi); HKIIT at IVE (Lee Wai Lee / Sha Tin / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114105K",
+     "name_en": "Higher Diploma in Software Engineering (Putonghua)",
+     "name_zh_hant": "軟件工程高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114107",
+     "name_en": "Higher Diploma in Game Software Development",
+     "name_zh_hant": "遊戲軟件開發高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi); HKIIT at IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114115",
+     "name_en": "Higher Diploma in Cloud and Data Centre Administration",
+     "name_zh_hant": "雲端系統及數據中心管理高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Lee Wai Lee)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114118",
+     "name_en": "Higher Diploma in AI and Mobile Applications Development",
+     "name_zh_hant": "人工智能及手機軟件開發高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Sha Tin / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114122",
+     "name_en": "Higher Diploma in Cybersecurity",
+     "name_zh_hant": "網絡安全高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi); HKIIT at IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114122J",
+     "name_en": "Higher Diploma in Cybersecurity (Cantonese)",
+     "name_zh_hant": "網絡安全高級文憑（廣東話授課）",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114124",
+     "name_en": "Higher Diploma in AI and Smart Technology",
+     "name_zh_hant": "人工智能及智能科技高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi); HKIIT at IVE (Chai Wan)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114126",
+     "name_en": "Higher Diploma in Data Science and AI",
+     "name_zh_hant": "數據科學及人工智能高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114127",
+     "name_en": "Higher Diploma in Applied AI",
+     "name_zh_hant": "應用人工智能高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114206",
+     "name_en": "Higher Diploma in Games and Animation",
+     "name_zh_hant": "遊戲及動畫高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Lee Wai Lee / Sha Tin / Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114206K",
+     "name_en": "Higher Diploma in Games and Animation (Putonghua)",
+     "name_zh_hant": "遊戲及動畫高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Lee Wai Lee)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114214",
+     "name_en": "Higher Diploma in Digital Media Technology",
+     "name_zh_hant": "數碼媒體科技高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT (Tsing Yi); HKIIT at IVE (Chai Wan / Lee Wai Lee / Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114214K",
+     "name_en": "Higher Diploma in Digital Media Technology (Putonghua)",
+     "name_zh_hant": "數碼媒體科技高級文憑（普通話授課）",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Sha Tin)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114216",
+     "name_en": "Higher Diploma in Mega Event Entertainment Technology",
+     "name_zh_hant": "盛事娛樂科技高級文憑",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Tuen Mun)",
+     "duration": "2 years"
+    },
+    {
+     "code": "IT114216J",
+     "name_en": "Higher Diploma in Mega Event Entertainment Technology (Cantonese)",
+     "name_zh_hant": "盛事娛樂科技高級文憑（廣東話授課）",
+     "level": "Higher Diploma",
+     "area": "it",
+     "campus": "HKIIT at IVE (Tuen Mun)",
+     "duration": "2 years"
+    }
+   ]
+  },
+  {
+   "institution": "UOW College Hong Kong",
+   "url": "https://www.uowchk.edu.hk/study-at-uowchk/find-programmes/programmes-by-entry-level/associate-degrees/",
+   "tuition_note": "副學士／高級文憑約 HK$1,900–2,040 每學分 × 63 學分（兩年合共約 HK$119,700–128,520，視乎課程）",
+   "programmes": [
+    {
+     "name_en": "Associate of Arts in Applied Chinese Studies",
+     "level": "Associate Degree",
+     "area": "lang",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Arts in Bilingual Communication Studies (Japanese and Chinese)",
+     "level": "Associate Degree",
+     "area": "lang",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Arts in Bilingual Communication Studies (Korean and Chinese)",
+     "level": "Associate Degree",
+     "area": "lang",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Arts in English for Professional Communication",
+     "level": "Associate Degree",
+     "area": "lang",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Business Administration in Accountancy",
+     "level": "Associate Degree",
+     "area": "bus",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Business Administration in Financial Services",
+     "level": "Associate Degree",
+     "area": "bus",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Business Administration in General Management",
+     "level": "Associate Degree",
+     "area": "bus",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Business Administration in Marketing",
+     "level": "Associate Degree",
+     "area": "bus",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Arts in Visual Design",
+     "level": "Associate Degree",
+     "area": "art",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Engineering",
+     "level": "Associate Degree",
+     "area": "eng",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Airport Operations and Aviation Logistics",
+     "level": "Associate Degree",
+     "area": "serv",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Artificial Intelligence Systems Development",
+     "level": "Associate Degree",
+     "area": "it",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Aviation and Pilot Studies",
+     "level": "Associate Degree",
+     "area": "serv",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Creative and Interactive Media Production",
+     "level": "Associate Degree",
+     "area": "art",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Cloud Systems Administration",
+     "level": "Associate Degree",
+     "area": "it",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Information Systems Development",
+     "level": "Associate Degree",
+     "area": "it",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Network and Systems Administration",
+     "level": "Associate Degree",
+     "area": "it",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Science in Environment and Sustainable Development",
+     "level": "Associate Degree",
+     "area": "sci",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Social Science in Applied Psychology",
+     "level": "Associate Degree",
+     "area": "soc",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Associate of Social Science",
+     "level": "Associate Degree",
+     "area": "soc",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Higher Diploma in Creative Media Production",
+     "level": "Higher Diploma",
+     "area": "art",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    },
+    {
+     "name_en": "Higher Diploma in Social Work",
+     "level": "Higher Diploma",
+     "area": "soc",
+     "duration": "2 years",
+     "campus": "Tai Wai"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.vtc.edu.hk/admission/en/higher-diploma/?tab=s6",
+  "https://www.vtc.edu.hk/admission/tc/higher-diploma/?tab=s6",
+  "https://www.uowchk.edu.hk/study-at-uowchk/find-programmes/programmes-by-entry-level/associate-degrees/",
+  "https://uowchk.edu.hk/study-at-uowchk/find-programmes/programmes-by-entry-level/higher-diplomas",
+  "https://uowchk.edu.hk/study-at-uowchk/how-to-apply"
+ ]
+}

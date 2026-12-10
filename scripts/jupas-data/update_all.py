@@ -30,6 +30,7 @@ RAW_FILES = {
     "interview_translations.json": "JUPASCal：data/processed/interview_translations.json",
     "cuhk_weights.json": "中大新一年計分比重（冇改就用返舊）",
     "scores_overrides.json": "各大學最新公布嘅收生分數（你自己加）",
+    "cityu_2027.json": "城大新一年計分方法＋用新方法重計嘅參考分數（城大 JUPAS 計分機資料）",
     "sssdp_subdegree.json": "教育局 SSSDP 副學位名單（新聞稿）",
     "eapp_programmes.json": "E-APP 課程目錄",
     "eapp_gapfill.json": "目錄冇嘅院校（VTC、UOW），由院校官網整理",
@@ -73,7 +74,7 @@ def main() -> None:
     shutil.copyfile(os.path.join(RAW, "sssdp_subdegree.json"), os.path.join(DATA, "sssdp_subdegree.json"))
     print("    sssdp_subdegree.json ← sssdp_subdegree.json")
     run("convert_jupascal.py", os.path.join(RAW, "jupascal_unified.json"), os.path.join(DATA, "programmes.json"),
-        os.path.join(RAW, "cuhk_weights.json"), os.path.join(RAW, "scores_overrides.json"))
+        os.path.join(RAW, "cuhk_weights.json"), os.path.join(RAW, "scores_overrides.json"), os.path.join(RAW, "cityu_2027.json"))
     run("convert_eapp.py", os.path.join(RAW, "eapp_programmes.json"), os.path.join(DATA, "sssdp_subdegree.json"),
         os.path.join(DATA, "eapp_programmes.json"), os.path.join(RAW, "eapp_gapfill.json"))
     run("convert_retake.py", os.path.join(RAW, "retake.json"), os.path.join(DATA, "retake.json"))

@@ -11,6 +11,7 @@
 | 9–10 月（JUPAS 開報名前） | `jupas_eapp.json` | 你自己整嘅 JUPAS／E-APP 日期 JSON（格式跟舊嗰個） |
 | 9–10 月 | `jupascal_unified.json`、`interview_translations.json` | JUPASCal GitHub：`data/processed/JUPAS_<年>_Unified_Data.json` 同 `interview_translations.json` |
 | 9–10 月（中大公布新計法時） | `cuhk_weights.json` | 中大新一年計分比重；冇改就唔使理 |
+| 11 月（城大公布新一年計分方法時） | `cityu_2027.json` | 城大計分方法＋用新方法重計嘅上年分數（見下面）。下年改名唔使，直接換內容 |
 | 7–11 月（各大學陸續公布） | `scores_overrides.json` | 大學公布嘅上年收生分數，逐個課程加（格式見下面） |
 | 11 月 | `sssdp_subdegree.json` | 教育局 SSSDP 副學位新聞稿 |
 | 12 月（E-APP 開始） | `eapp_programmes.json` | E-APP 課程目錄 |
@@ -23,7 +24,17 @@
 ```json
 { "JS6456": { "q": 46, "m": 45, "l": 44, "y": 2027, "src": "HKU 2027 JUPAS Admissions Scores" } }
 ```
-`q`＝UQ、`m`＝Median、`l`＝LQ、`y`＝年份、`src`＝來源。呢度嘅分數會蓋過 JUPASCal 嘅。
+`q`＝UQ、`m`＝Median、`l`＝LQ、`y`＝年份、`src`＝來源。呢度嘅分數會蓋過 JUPASCal 嘅（亦會蓋過 `cityu_2027.json` 嘅參考分數）。
+
+### `cityu_2027.json`（城大）
+城大每年會將上年收生分數用**新一年**計分方法重新計，所以公式同分數要一齊換。資料嚟自城大官網 JUPAS 計分機（`cityu.edu.hk/admo/_static_json/_api_json/get-dse-calc-info/…`），每個課程一格：
+```json
+{ "JS1211": { "mode": "best5", "include": [], "include_one_of": [],
+  "weights": [ { "w": 1.5, "best_one_only": false, "subjects": ["English Language"] },
+               { "w": 1.5, "best_one_only": true, "subjects": ["Mathematics (Compulsory Part)", "M1 (Calculus and Statistics)", "M2 (Algebra and Calculus)"] } ],
+  "ref_2026": { "formula": "Best 5 subjects", "median": 32.5, "lq": 31.5 } } }
+```
+`mode`：`best5` 或 `best3plus2`（中英數＋兩科選修）；`include`＝一定要計嘅科；`include_one_of`＝最少計其中一科；`best_one_only`＝呢組只有最好嗰科有加權。叫 Claude 幫你由城大計分機重新拎就得。
 
 ## 行指令
 

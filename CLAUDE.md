@@ -45,7 +45,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
   - slp.ts: SLP／自述 content from Fish's booklet《SLP の全方位攻略》: dimensions, misconceptions, cliché list, adjectives → fields, lexicon, sentence starters, 9 sample essays. Edit wording here.
   - brand.ts.
 - `client/src/data/`: **generated, don't hand-edit.** Rebuild with `pnpm data:update` (`scripts/jupas-data/update_all.py`) from `scripts/jupas-data/raw/`.
-  - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ, interview info. From JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`) plus `raw/scores_overrides.json` (latest published scores: HKU, HKMU, PolyU, HKUST, CUHK, EdUHK 2026; CityU, HKBU, LingU 2025. CityU 2026 figures are re-scored with its new 2027 formulas, so they need the 2027 formulas first; HKBU only publishes means; CUHK JS4501/JS4502 use their own scale).
+  - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ, interview info. From JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`) plus `raw/scores_overrides.json` (latest published scores: HKU, HKMU, PolyU, HKUST, CUHK, EdUHK, CityU 2026; HKBU, LingU 2025. HKBU only publishes means; CUHK JS4501/JS4502 use their own scale). CityU formulas + 2026 reference scores come from `raw/cityu_2027.json` (CityU's own calculator data; CityU re-scores last year's intake with the new formulas), applied in `convert_jupascal.py`.
   - `admissions.json`: JUPAS/E-APP dates and rules (copy of `raw/jupas_eapp.json`). The 放榜 tab and deadlines read everything from here.
   - `eapp_programmes.json`: 448 E-APP programmes (catalogue + VTC/UOW gap-fill).
   - `sssdp_subdegree.json`: SSSDP sub-degrees. `retake.json`: HKU/CUHK retaker rules (JUPASCal retake file; years normalised).

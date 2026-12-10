@@ -3,6 +3,36 @@ import { Card, ExtLink, FishSays, PageTitle } from "./ui";
 import PathwayMap from "./PathwayMap";
 import type { Student } from "@/lib/pathway/engine";
 import A from "@/data/admissions.json";
+import CalDownload from "./CalDownload";
+import { MAINLAND_DATES, MAINLAND_LATER, MAINLAND_SCHOOLS, MAINLAND_YEAR, TAIWAN_DATES, TAIWAN_LATER, type RouteDate } from "@/lib/pathway/routes";
+
+/** 重要日子 + 加入日曆 */
+function KeyDates({ title, items, later, file, cal }: { title: string; items: RouteDate[]; later: string; file: string; cal: string }) {
+  const now = Date.now();
+  const left = items.filter((x) => +(x.end ?? x.start) >= now);
+  return (
+    <div className="mt-4 rounded-xl border border-[#E3EAEF] bg-[#F5F9FC] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-[15px] font-black text-[#0F2D3B]">{title}</h4>
+        <CalDownload events={left} file={file} calName={cal} label="加入日曆" />
+      </div>
+      <ul className="mt-2 divide-y divide-[#E3EAEF]">
+        {items.map((x) => {
+          const past = +(x.end ?? x.start) < now;
+          return (
+            <li key={x.id} className={`py-2 ${past ? "opacity-50" : ""}`}>
+              <p className="text-[12px] font-bold text-[#1680B0]">{x.when}{past ? "（已過）" : ""}</p>
+              <p className="text-[14px] font-bold text-[#0F2D3B]">{x.title}</p>
+              <p className="text-[12px] leading-5 text-[#4E6674]">{x.note}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-2 text-[12px] leading-5 text-[#4E6674]">之後：{later}</p>
+      <p className="mt-1 text-[11px] text-[#8A989D]">來源：{[...new Set(items.map((x) => x.src))].join("、")}。日期以官方最新公布為準。</p>
+    </div>
+  );
+}
 
 const d = (iso: string) => { const [y, m, dd] = iso.slice(0, 10).split("-"); return `${+dd}/${+m}/${y}`; };
 const t = (iso: string) => iso.length > 10 ? ` ${iso.slice(11, 16)}` : "";
@@ -15,10 +45,10 @@ const TIMELINE: { k: string; v: string }[] = [
   { k: d(J.application_periods[0].start) + " 起", v: `JUPAS 正常報名期（至 ${d(J.application_periods[0].end)}，HK$${J.application_periods[0].fee_hkd}）。` },
   { k: d(er1.start), v: `E-APP 首輪開始（至 ${d(er1.end)}）。院校通常先處理首輪申請，一開就報一兩個課程，早報早面試。` },
   { k: d(late.start), v: `JUPAS 逾期報名開始（至 ${d(late.end)}，HK$${late.fee_hkd}）；同日起改 choice 每次 HK$${pre.fee_hkd_per_submission}。` },
-  { k: "12 月", v: "內地「文憑試收生計劃」網上報名。" },
+  { k: "1/12 – 31/12", v: "內地「文憑試收生計劃」網上報名（升學指南 › 內地有齊日子）。" },
   { k: d(oea.deadline), v: "JUPAS OEA（其他經驗及成就）截止。" },
   { k: d(er1.end), v: `E-APP 首輪截止；次輪 ${d(er2.start)} 至 ${d(er2.end)}。` },
-  { k: "5 月中", v: "內地升學志願截止 + 上載 SLP。" },
+  { k: "14/6", v: "內地升學：上載 SLP 截止。" },
   { k: d(pre.end), v: "JUPAS SLP 截止，亦係放榜前最後可以改 choice 嘅日子。" },
   { k: d(KD.confirm_hkdse_years.deadline), v: "JUPAS 確認 DSE 考試年份截止。" },
   { k: d(KD.hkdse_results.date), v: `DSE 放榜。免費改選：${d(post.start)}${t(post.start)} 至 ${d(post.end)}${t(post.end)}，一次免費，最多新增／替換 ${post.maximum_programmes_added_or_replaced} 個課程；之後可付 HK$${J.programme_choices.one_time_resubmission.fee_hkd} 再改一次。` },
@@ -85,12 +115,13 @@ export default function PlanB({ st, onGo }: { st: Student; onGo: (t: string) => 
       {tab === "mainland" && (
         <Card>
           <h3 className="mb-2 font-bold text-[#0E6188]">內地高校招收 DSE 學生計劃</h3>
-          <Row k="規模" v="2026/27 學年有 165 所內地高校參與，包括清華、北大、復旦、交大、浙大、中山、暨大等。" />
+          <Row k="規模" v={`${MAINLAND_YEAR} 學年有 ${MAINLAND_SCHOOLS} 所內地高校參與，包括清華、北大、復旦、交大、浙大、中山、暨大等。`} />
           <Row k="硬性資格" v="香港身份證 + 回鄉證／港澳居民居住證（缺一不可）；必須係應屆 DSE 考生（大部分唔收兩年成績合併）。" />
           <Row k="最低門檻" v="一般 332A（中3 英3 數2 公民達標）；藝術／體育 221A；校長推薦（每校最多 8 人）三科核心總分 ≥ 8、每科 ≥ 2。" />
           <Row k="梯隊" v="清北復交浙等通常 443A 以上；暨大、華僑、武大、廈大約 333A–432A（暨大、華僑名額最多）；深大、廣大、華南理工等大灣區院校 332A 已有唔錯選擇。" />
           <Row k="志願" v="最多 4 間大學 × 每間 4 個專業，「分數優先、志願順序」，最後會被 1 間大學 1 個專業錄取。" />
-          <Row k="流程" v={<>12 月網上報名（<ExtLink href="https://www.eeagd.edu.cn/hkmsks/">eeagd.edu.cn/hkmsks</ExtLink>）→ 5 月中志願截止 + 上載 SLP → 7 月下旬投檔錄取。</>} />
+          <Row k="流程" v={<>12 月網上報名（廣東省教育考試院 <ExtLink href="https://eea.gd.gov.cn">eea.gd.gov.cn</ExtLink>）→ 1 月確認資格同交費 → 6 月中前上載 SLP → 7 月下旬公布錄取。</>} />
+          <KeyDates title={`${MAINLAND_YEAR} 重要日子`} items={MAINLAND_DATES} later={MAINLAND_LATER} file="Fishway-內地升學.ics" cal="魚路 Fishway 內地升學" />
           <p className="mt-3 text-sm leading-6 text-[#506878]">舊生分享：內地同學好 Friendly 但個個學霸；有必修體育堂；宿舍環境同北方乾燥天氣要時間適應。</p>
         </Card>
       )}
@@ -103,7 +134,8 @@ export default function PlanB({ st, onGo }: { st: Student; onGo: (t: string) => 
           <Row k="趨勢" v="優待政策有調整，整體入學分數要求上升，競爭比以前大。" />
           <Row k="選校" v="優先揀名次較高嘅國立大學，回港就業時學歷認受性會高啲。" />
           <Row k="要留意" v="自由度極高，缺乏自律容易延遲畢業（延畢）；台大等學術要求嚴，成績長期不達標可能退學。僑生在學期間保證有宿舍。" />
-          <p className="mt-3 text-sm"><ExtLink href="https://www.facebook.com/twEdu.HK/">台灣海外聯招會－香港 Facebook</ExtLink></p>
+          <KeyDates title="2027 年秋季入學重要日子" items={TAIWAN_DATES} later={TAIWAN_LATER} file="Fishway-台灣升學.ics" cal="魚路 Fishway 台灣升學" />
+          <p className="mt-3 text-sm"><ExtLink href="https://cmn-hant.overseas.ncnu.edu.tw/further-study-area/national-area/hong-kong-area/">海外聯招會香港專區</ExtLink> · <ExtLink href="https://www.facebook.com/twEdu.HK/">台灣海外聯招會－香港 Facebook</ExtLink></p>
         </Card>
       )}
 

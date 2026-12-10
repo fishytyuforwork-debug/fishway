@@ -13,6 +13,7 @@ import EAppTab, { type EAppChoice } from "@/components/planner/EAppTab";
 import PlanB from "@/components/planner/PlanB";
 import Schedule from "@/components/planner/Schedule";
 import SLPTab from "@/components/planner/SLPTab";
+import WhatIf from "@/components/planner/WhatIf";
 import { EMPTY_PS, type PSPlan } from "@/components/planner/PSPlanner";
 import type { Interview } from "@/components/planner/Interviews";
 import { RESULTS_DAY, RESULTS_EVENTS } from "@/lib/pathway/dates";
@@ -35,7 +36,7 @@ const KEY = "fish-pathway-planner-v1";
 /** 手機底部直接顯示嘅 tab；其他喺「更多」 */
 const MOBILE_MAIN: Tab[] = ["home", "jupas", "eapp", "schedule"];
 
-type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[]; ps: PSPlan };
+type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[]; ps: PSPlan; wi?: Grades[] };
 const DEFAULT: State = {
   grades: { CHI: "3", ENG: "4", MATH: "4", ECON: "4", BAFS: "3" },
   csd: true, drops: {}, source: "mock", list: [], happy: [], eapp: [], profile: EMPTY_PROFILE, registered: false, onboarded: false, rdDone: [], ivs: [], ps: EMPTY_PS,
@@ -154,6 +155,7 @@ export default function Planner() {
               <GradeInput grades={s.grades} csd={s.csd} source={s.source} drops={s.drops} onGrades={(g) => up("grades", g)} onCsd={(v) => up("csd", v)} onSource={(v) => up("source", v)} onDrops={(d) => up("drops", d)} />
               <button type="button" onClick={() => { up("onboarded", true); setTab("home"); }}
                 className="mt-5 w-full rounded-full bg-[#0E6188] py-3.5 text-[15px] font-bold text-white hover:bg-[#0A4E6E]">{s.onboarded ? "更新我嘅儀表板 →" : "完成，睇我嘅儀表板 →"}</button>
+              {s.onboarded && <WhatIf st={st} list={s.list} happy={s.happy} sets={s.wi ?? []} setSets={(w) => up("wi", w)} onGo={go} />}
             </>
           )}
           {tab === "jupas" && <JupasTab st={st} interests={s.profile.fields} list={s.list} setList={(l) => up("list", l)} happy={s.happy} setHappy={(h) => up("happy", h)} />}

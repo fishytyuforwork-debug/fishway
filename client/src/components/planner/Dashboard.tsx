@@ -6,7 +6,8 @@ import { checkProgramme, fmt, naTags, retakeNote, PROGRAMMES, VERDICT_LABEL, typ
 import { FIELD_LABEL } from "@/lib/pathway/subjects";
 import type { Profile } from "./Welcome";
 import { uniName } from "@/lib/pathway/subjects";
-import { fmtDate } from "@/lib/pathway/dates";
+import { deadlineEvents, fmtDate } from "@/lib/pathway/dates";
+import CalDownload from "./CalDownload";
 import { canvasesToPdf, inClaudeArtifact, saveFile } from "@/lib/pathway/pdf";
 import { bandLabel } from "./BandPlanner";
 import { STATUS, type EAppChoice } from "./EAppTab";
@@ -191,6 +192,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
                 </li>
               ))}
             </ul>
+            <div className="mt-3 print:hidden"><CalDownload events={deadlineEvents()} file="Fishway-全部死線.ics" calName="魚路 Fishway 升學死線" label="全部死線加入日曆" outline /></div>
           </Panel>
 
           <Panel title="可以行嘅路" action="詳細" onAction={() => onGo("guide")}>

@@ -6,9 +6,9 @@ const utc = (d: Date) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
 /** alarms：ISO 8601 時距，例如 "-P1D"（前一日）、"-PT2H"（兩個鐘前） */
-export function buildIcs(events: CalEvent[]): string {
+export function buildIcs(events: CalEvent[], calName = "魚路 Fishway 放榜提醒"): string {
   const now = utc(new Date());
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FishEnglish//Fishway//ZH-HK", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:魚路 Fishway 放榜提醒"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FishEnglish//Fishway//ZH-HK", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${esc(calName)}`];
   for (const e of events) {
     const end = e.end ?? new Date(+e.start + 30 * 60000);
     lines.push("BEGIN:VEVENT", `UID:${e.id}@fishway`, `DTSTAMP:${now}`, `DTSTART:${utc(e.start)}`, `DTEND:${utc(end)}`, `SUMMARY:${esc(e.title)}`);

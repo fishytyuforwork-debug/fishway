@@ -4,7 +4,7 @@ import SD from "@/data/sssdp_subdegree.json";
 import EP from "@/data/eapp_programmes.json";
 import { pathways, type Student } from "@/lib/pathway/engine";
 import { EAPP_INSTITUTIONS, EAPP_MAIN_END, fmtDate } from "@/lib/pathway/dates";
-import { Card, ExtLink, FishSays, Seg } from "./ui";
+import { Card, ExtLink, FishSays, Seg, PageTitle } from "./ui";
 
 export type EAppStatus = "plan" | "applied" | "interview" | "offer" | "deposit";
 export type EAppChoice = { id: string; inst: string; title: string; status: EAppStatus; sssdp?: boolean };
@@ -72,11 +72,8 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
   return (
     <div className="space-y-4">
+      <PageTitle crumb="魚路 › E-APP" title="E-APP 副學位／自資課程" sub="一個 account 報 JUPAS 以外嘅 460+ 個課程。冇數量限制，每間院校報名費約 $150–250。" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-serif text-[26px] font-semibold text-[#0E6188]">E-APP 副學位／自資課程</h1>
-          <p className="text-sm text-[#506878]">一個 account 報 JUPAS 以外嘅 460+ 個課程。冇數量限制，每間院校報名費約 $150–250。</p>
-        </div>
         <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅選擇 ${list.length}` }, { v: "browse", label: "瀏覽課程" }]} />
       </div>
 

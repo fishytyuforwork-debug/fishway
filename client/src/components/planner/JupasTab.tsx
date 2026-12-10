@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Student } from "@/lib/pathway/engine";
 import BandPlanner, { bandChecks, bandSummary } from "./BandPlanner";
 import DreamReality from "./DreamReality";
-import { Card, Seg } from "./ui";
+import { Card, Seg, PageTitle } from "./ui";
 import ImportPdf from "./ImportPdf";
 import { FileUp } from "lucide-react";
 
@@ -15,14 +15,11 @@ export default function JupasTab({ st, interests, list, setList, happy, setHappy
   const [imp, setImp] = useState(false);
   return (
     <div className="space-y-4">
+      <PageTitle crumb="魚路 › JUPAS" title="JUPAS：Dream vs Reality" sub="每個課程用佢自己嘅計分方法計，同收生 Median 比（唔好用 LQ，會俾假希望）。" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-serif text-[26px] font-semibold text-[#0E6188]">JUPAS：Dream vs Reality</h1>
-          <p className="text-sm text-[#506878]">每個課程用佢自己嘅計分方法計，同收生 Median 比（唔好用 LQ，會俾假希望）。</p>
-        </div>
         <div className="flex flex-wrap items-center gap-2">
           <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅 20 個 choice（${list.length}）` }, { v: "find", label: "搵課程" }]} />
-          <button type="button" onClick={() => setImp(true)} className="inline-flex items-center gap-1.5 rounded-xl border border-[#0E6188]/20 bg-white px-3 py-2 text-xs font-bold text-[#0E6188] hover:border-[#1680B0]"><FileUp className="size-4" />匯入 PDF</button>
+          <button type="button" onClick={() => setImp(true)} className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E2E9] bg-white px-4 py-2 text-[13px] font-bold text-[#0E6188] hover:border-[#0E6188]"><FileUp className="size-4" />匯入 PDF</button>
         </div>
       </div>
       {imp && <ImportPdf list={list} setList={(l) => { setList(l); setView("mine"); }} onClose={() => setImp(false)} />}

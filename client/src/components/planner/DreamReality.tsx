@@ -154,7 +154,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
       </Card>
 
       {!embedded && (<>
-      <h3 className="mb-2 font-serif text-xl font-semibold text-[#0E6188]">我嘅清單（{list.length}/20）</h3>
+      <h3 className="mb-2 text-xl font-black tracking-tight text-[#0F2D3B]">我嘅清單（{list.length}/20）</h3>
       {mine.length === 0 && <Card><p className="text-sm text-[#6B7C88]">撳上面嘅「＋」加入你心儀嘅課程，最多 20 個（即係 JUPAS 20 個 choice）。</p></Card>}
       <div className="grid gap-3 lg:grid-cols-2">
         {mine.map(({ c, r }) => <ProgrammeCard key={c.p.c} c={c} rainy={r} retake={st.retake} onRemove={() => setList(list.filter((x) => x !== c.p.c))} />)}

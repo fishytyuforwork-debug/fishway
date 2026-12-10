@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Card, ExtLink, FishSays } from "./ui";
+import { Card, ExtLink, FishSays, PageTitle } from "./ui";
 import PathwayMap from "./PathwayMap";
 import type { Student } from "@/lib/pathway/engine";
 import A from "@/data/admissions.json";
@@ -43,8 +43,7 @@ export default function PlanB({ st, onGo }: { st: Student; onGo: (t: string) => 
   const [tab, setTab] = useState<Tab>("map");
   return (
     <div>
-      <h1 className="mb-1 font-serif text-[26px] font-semibold text-[#0E6188]">升學指南</h1>
-      <p className="mb-4 text-sm text-[#506878]">早啲了解（邊間院校、邊個課程、要幾多 GPA），總好過放榜嗰日先臨急臨忙。</p>
+      <PageTitle crumb="魚路 › 升學指南" title="升學指南" sub="早啲了解（邊間院校、邊個課程、要幾多 GPA），總好過放榜嗰日先臨急臨忙。" />
       <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
         {TABS.map((t) => (
           <button key={t.v} type="button" onClick={() => setTab(t.v)}

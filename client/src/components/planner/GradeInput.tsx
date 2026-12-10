@@ -2,7 +2,7 @@ import { Plus, X } from "lucide-react";
 import type { Level, SubjectKey } from "@/lib/pathway/subjects";
 import { ELECTIVE_OPTIONS, LEVELS, SUBJECT_LABEL } from "@/lib/pathway/subjects";
 import { best5Raw, type Grades } from "@/lib/pathway/engine";
-import { Card, FishSays, GradeChips, Seg } from "./ui";
+import { Card, FishSays, GradeChips, Seg, PageTitle } from "./ui";
 
 export type Source = "mock" | "school" | "f5" | "dse";
 type Drops = Partial<Record<SubjectKey, 1 | 2>>;
@@ -47,8 +47,7 @@ export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd
 
   return (
     <div>
-      <h1 className="mb-1 font-serif text-[26px] font-semibold text-[#0E6188]">我嘅成績</h1>
-      <p className="mb-4 text-sm text-[#506878]">用 Mock／校內考試／F5 成績都得，最緊要誠實。放榜後入返真實成績再計一次。</p>
+      <PageTitle crumb="魚路 › 成績" title="我嘅成績" sub="用 Mock／校內考試／F5 成績都得，最緊要誠實。放榜後入返真實成績再計一次。" />
       <div className="mb-3"><GradeChips grades={grades} csd={csd} /></div>
       <Card>
         <div className="mb-5 flex flex-wrap items-center gap-3">

@@ -88,7 +88,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
         ) : null;
         return (
           <div key={b.b} className="mb-3">
-            <p className="mb-1.5 flex items-baseline gap-2"><b className="font-serif text-lg text-[#0E6188]">Band {b.b}</b><span className="text-[11px] text-[#6B7C88]">{b.hint}</span></p>
+            <p className="mb-1.5 flex items-baseline gap-2"><b className="text-lg font-black text-[#0F2D3B]">Band {b.b}</b><span className="text-[11px] text-[#6B7C88]">{b.hint}</span></p>
             <div className="space-y-2">
               {items.map((c, k) => {
                 const i = b.from + k;

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ChevronRight, Copy, FileDown, Link2, PenLine, Printer } from "lucide-react";
 import { planFromText, shareUrl, type SharePlan } from "@/lib/pathway/share";
+import { IV_MODE, nextInterviews, whenText, type Interview } from "./Interviews";
 import { checkProgramme, fmt, naTags, retakeNote, PROGRAMMES, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { FIELD_LABEL } from "@/lib/pathway/subjects";
 import type { Profile } from "./Welcome";
@@ -18,9 +19,9 @@ const DOT: Record<string, string> = { open: "bg-[#5E9A6D]", maybe: "bg-[#E0A93B]
 
 function Panel({ title, action, onAction, children }: { title: string; action?: string; onAction?: () => void; children: ReactNode }) {
   return (
-    <section className="min-w-0 rounded-[20px] border border-[#0E6188]/10 bg-white p-4 sm:p-5">
+    <section className="min-w-0 rounded-2xl border border-[#E3EAEF] bg-white p-4 sm:p-5">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-[15px] font-bold text-[#0E6188]">{title.startsWith("Fish Sir") && <Mascot size={28} />}{title}</h2>
+        <h2 className="flex items-center gap-2 text-[17px] font-black tracking-tight text-[#0F2D3B]">{title.startsWith("Fish Sir") && <Mascot size={28} />}{title}</h2>
         {action && <button type="button" onClick={onAction} className="inline-flex items-center text-xs font-bold text-[#1680B0]">{action}<ChevronRight className="size-3.5" /></button>}
       </div>
       {children}
@@ -28,9 +29,9 @@ function Panel({ title, action, onAction, children }: { title: string; action?: 
   );
 }
 
-export default function Dashboard({ st, name, profile, source, list, happy, eapp, onGo, onEditProfile, onOpenPlan, viewing }: {
+export default function Dashboard({ st, name, profile, source, list, happy, eapp, ivs = [], onGo, onEditProfile, onOpenPlan, viewing }: {
   st: Student; name: string; profile: Profile; source: string; list: string[]; happy: string[]; eapp: EAppChoice[]; onGo: (t: string) => void; onEditProfile: () => void;
-  onOpenPlan: (p: SharePlan) => void; viewing: boolean;
+  onOpenPlan: (p: SharePlan) => void; viewing: boolean; ivs?: Interview[];
 }) {
   const [copied, setCopied] = useState(false);
   const [linkMsg, setLinkMsg] = useState("");
@@ -39,6 +40,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
     v: 1, n: name, y: profile.year || undefined, s: profile.school || undefined, f: profile.fields, o: profile.goals,
     g: st.grades, c: st.csd, d: st.drops, l: list, h: happy, src: source,
     e: eapp.map((e) => ({ i: e.inst, t: e.title, st: e.status, ...(e.sssdp ? { s: 1 as const } : {}) })),
+    iv: ivs.map((x) => ({ t: x.title, i: x.inst, d: x.date, tm: x.time, m: x.mode, p: x.place })),
   };
   const shareLink = async () => {
     const url = shareUrl(plan);
@@ -80,40 +82,32 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
   const copy = async () => { try { await navigator.clipboard.writeText(share); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ } };
 
   return (
-    <div className="space-y-3">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#1680B0] to-[#0E6188] p-5 text-white sm:p-6">
-        <i className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full bg-white/10" />
-        <i className="pointer-events-none absolute bottom-6 right-40 size-14 rounded-full bg-white/10" />
-        <i className="pointer-events-none absolute -bottom-12 left-1/3 size-32 rounded-full bg-white/[0.07]" />
-        <div className="relative flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Mascot size={52} className="hidden sm:block" />
-            <div>
-            <p className="text-xs text-white/70">{[yearLabel, profile.school, SRC[source]].filter(Boolean).join(" · ")}</p>
-            <h1 className="mt-1 font-serif text-[26px] font-semibold leading-tight">{name ? `${name} 嘅升學儀表板` : "我嘅升學儀表板"}</h1>
-            </div>
-          </div>
-          <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
-            <button type="button" onClick={onEditProfile} className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold">改資料</button>
-            <button type="button" onClick={() => onGo("grades")} className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold"><PenLine className="size-3.5" /> 改成績</button>
+    <div className="space-y-4">
+      {/* Hero：編輯式大標題 */}
+      <header className="pb-2">
+        <p className="mb-2 text-[13px] text-[#5B6F7C]">{["魚路", yearLabel, profile.school, SRC[source]].filter(Boolean).join(" › ")}</p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h1 className="text-[30px] font-black leading-[1.15] tracking-tight text-[#0F2D3B] sm:text-[40px]">{name ? `${name} 嘅升學儀表板` : "我嘅升學儀表板"}</h1>
+          <div className="flex gap-2">
+            <button type="button" onClick={onEditProfile} className="rounded-full border border-[#D7E2E9] bg-white px-4 py-2 text-[13px] font-bold text-[#0E6188] hover:border-[#0E6188]">改資料</button>
+            <button type="button" onClick={() => onGo("grades")} className="inline-flex items-center gap-1 rounded-full bg-[#0E6188] px-4 py-2 text-[13px] font-bold text-white hover:bg-[#0A4E6E]"><PenLine className="size-3.5" /> 改成績</button>
           </div>
         </div>
-        <div className="relative mt-3"><GradeChips grades={st.grades} csd={st.csd} onClick={() => onGo("grades")} /></div>
-        <div className="relative mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {[
-            ["預期 Best 5", model.best5, "grades"],
-            [`Rainy Day（${model.rainyText}）`, model.rainy5, "grades"],
-            ["JUPAS 夠 Median", `${sunny}/${list.length}`, "jupas"],
-            ["E-APP 選擇", eapp.length, "eapp"],
-          ].map(([k, v, go]) => (
-            <button key={k as string} type="button" onClick={() => onGo(go as string)} className="rounded-2xl bg-white/15 p-3 text-left backdrop-blur-sm">
-              <p className="text-[11px] text-white/65">{k}</p>
-              <p className="mt-0.5 font-mono text-[28px] font-bold leading-none">{v}</p>
-            </button>
-          ))}
-        </div>
-      </section>
+        <div className="mt-4"><GradeChips grades={st.grades} csd={st.csd} onClick={() => onGo("grades")} /></div>
+      </header>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        {[
+          ["預期 Best 5", model.best5, "grades"],
+          [`Rainy Day（${model.rainyText}）`, model.rainy5, "grades"],
+          ["JUPAS 夠 Median", `${sunny}/${list.length}`, "jupas"],
+          ["E-APP 選擇", eapp.length, "eapp"],
+        ].map(([k, v, go]) => (
+          <button key={k as string} type="button" onClick={() => onGo(go as string)} className="min-w-0 rounded-2xl border border-[#E3EAEF] bg-white p-4 text-left transition hover:border-[#0E6188]/40">
+            <p className="truncate text-[12px] font-bold text-[#5B6F7C]">{k}</p>
+            <p className="mt-1 text-[32px] font-black leading-none tracking-tight text-[#0E6188]">{v}</p>
+          </button>
+        ))}
+      </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-3">
@@ -175,11 +169,24 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
         </div>
 
         <div className="min-w-0 space-y-3">
+          <Panel title="我嘅面試" action={ivs.length ? "全部" : "加面試"} onAction={() => onGo("interviews")}>
+            {(() => { const nx = nextInterviews(ivs).slice(0, 2); return nx.length ? (
+              <ul className="space-y-2">
+                {nx.map((iv) => { const d = Math.round((new Date(`${iv.date}T00:00:00+08:00`).getTime() - new Date(new Date().toDateString()).getTime()) / 86400000); return (
+                  <li key={iv.id} className="flex items-center gap-3">
+                    <div className="w-14 shrink-0 rounded-xl bg-[#0E6188] py-1.5 text-center text-white"><p className="text-lg font-black leading-none">{d <= 0 ? "今" : d}</p><p className="text-[10px] text-white/75">{d <= 0 ? "日" : "日後"}</p></div>
+                    <div className="min-w-0"><p className="truncate text-sm font-bold leading-snug text-[#0F2D3B]">{iv.title}</p><p className="truncate text-[12px] text-[#6B7C88]">{whenText(iv)} · {IV_MODE[iv.mode]}{iv.place ? ` · ${iv.place}` : ""}</p></div>
+                  </li>
+                ); })}
+              </ul>
+            ) : <p className="text-sm leading-6 text-[#6B7C88]">收到面試通知就入日期、時間同地點，魚路會倒數同提你準備。</p>; })()}
+          </Panel>
+
           <Panel title="就快到嘅死線">
             <ul className="space-y-2">
               {dl.map((d) => (
                 <li key={d.label} className="flex items-center gap-3">
-                  <div className="w-14 shrink-0 rounded-xl bg-[#EAF5FA] py-1.5 text-center"><p className="font-mono text-lg font-bold leading-none text-[#0E6188]">{d.days}</p><p className="text-[10px] text-[#6B7C88]">日</p></div>
+                  <div className="w-14 shrink-0 rounded-xl bg-[#EEF5F9] py-1.5 text-center"><p className="text-lg font-black leading-none text-[#0E6188]">{d.days}</p><p className="text-[10px] text-[#6B7C88]">日</p></div>
                   <div className="min-w-0"><p className="text-sm font-semibold leading-snug text-[#0F2D3B]">{d.label}</p><p className="text-[11px] text-[#6B7C88]">{d.tag} · {fmtDate(d.date)}</p></div>
                 </li>
               ))}

@@ -8,6 +8,18 @@ JUPAS × E-APP pathway dashboard for HKDSE F5–F6 students and their parents, b
 - The mascot (Fish Sir) gives tips through `<FishSays>`. Use it sparingly.
 - Footer wording is fixed: 「資料參考：JUPASCal、FishEnglish《擇路手記》及《DSE 放榜急救包》、JUPAS／Concourse。分數只作參考，唔代表取錄機會。」
 
+## How we work: every change is a PR
+Same as Stanza. **Never push to `main` directly**: Vercel deploys `main` to the live site (https://fishway-rho.vercel.app).
+1. Branch from `main`: `feat/…`, `fix/…`, `data/…` (yearly data updates) or `chore/…`.
+2. Commit, push and open a PR to `main` using `.github/pull_request_template.md`. Keep the sections:
+   - **What**: plain-language bullets describing what students and parents will see.
+   - **Data / wording**: which data files, scores, dates or fixed wording changed.
+   - **Before deploy**: anything Fish must do first.
+   - **Tests**.
+   Put screenshots (phone 390px and desktop) in `docs/screenshots/<feature>/` and link them.
+3. Wait for both checks to go green: CI (`pnpm run build:static`) and the Vercel preview. Open the preview and check the console has no errors.
+4. Merge only when Fish says to, or when he asked for the change to go live. The PR history is the changelog.
+
 ## Stack
 React 19 + Vite 7 + Tailwind v4 + wouter + lucide-react, pnpm. Static site; `server/` is a leftover Express server that Vercel doesn't use.
 

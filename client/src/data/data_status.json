@@ -1,17 +1,17 @@
 {
  "cycle": 2027,
  "academic_year": "2027-28",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "programmes": 422,
  "eapp_programmes": 448,
  "score_years": {
-  "CUHK": 2025,
+  "CUHK": 2026,
   "CityU": 2025,
-  "EdUHK": 2025,
+  "EdUHK": 2026,
   "HKBU": 2025,
   "HKMU": 2026,
   "HKU": 2026,
-  "HKUST": 2025,
+  "HKUST": 2026,
   "LingU": 2025,
   "PolyU": 2026,
   "SSSDP": 2026

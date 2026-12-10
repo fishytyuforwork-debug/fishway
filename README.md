@@ -13,6 +13,9 @@ pnpm dev          # http://localhost:3000
 2. Vercel → New Project → 揀個 repo。設定已經寫咗喺 `vercel.json`（build：`pnpm run build:static`，output：`dist/public`），唔使改。
 3. 冇附 `pnpm-lock.yaml`：第一次 `pnpm install` 會自動整一個新嘅，之後可以 commit 返入 repo。
 
+## 改嘢嘅流程
+每個改動開一個 branch，再開 PR 去 `main`（範本：`.github/pull_request_template.md`）。GitHub 會自動 build 一次（CI），Vercel 會整一個 preview 網址。兩個都綠色先 merge，merge 咗就自動上 https://fishway-rho.vercel.app。PR 紀錄就係更新紀錄。
+
 ## 更新分數
 睇 `scripts/jupas-data/README.md`。最快：將新一年嘅分數寫入 `client/src/data/scores_2026_overrides.json`，再行 `convert_jupascal.py`。
 

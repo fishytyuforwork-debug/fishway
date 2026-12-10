@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
-import { CalendarCheck, Compass, GraduationCap, LayoutDashboard, PenLine, RotateCcw, School } from "lucide-react";
+import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, PenLine, RotateCcw, School } from "lucide-react";
 import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
@@ -12,6 +12,8 @@ import JupasTab from "@/components/planner/JupasTab";
 import EAppTab, { type EAppChoice } from "@/components/planner/EAppTab";
 import PlanB from "@/components/planner/PlanB";
 import Schedule from "@/components/planner/Schedule";
+import SLPTab from "@/components/planner/SLPTab";
+import { EMPTY_PS, type PSPlan } from "@/components/planner/PSPlanner";
 import type { Interview } from "@/components/planner/Interviews";
 import { RESULTS_DAY, RESULTS_EVENTS } from "@/lib/pathway/dates";
 import DS from "@/data/data_status.json";
@@ -19,21 +21,22 @@ import Welcome, { EMPTY_PROFILE, type Profile } from "@/components/planner/Welco
 import { FishwayMark } from "@/components/planner/Logo";
 import { FishSays } from "@/components/planner/ui";
 
-type Tab = "home" | "grades" | "jupas" | "eapp" | "schedule" | "guide";
-const TABS: { v: Tab; label: string; Icon: (p: { className?: string }) => ReactElement }[] = [
+type Tab = "home" | "grades" | "jupas" | "eapp" | "schedule" | "slp" | "guide";
+const TABS: { v: Tab; label: string; short?: string; Icon: (p: { className?: string }) => ReactElement }[] = [
   { v: "home", label: "儀表板", Icon: LayoutDashboard },
   { v: "grades", label: "成績", Icon: PenLine },
   { v: "jupas", label: "JUPAS", Icon: GraduationCap },
   { v: "eapp", label: "E-APP", Icon: School },
   { v: "schedule", label: "日程", Icon: CalendarCheck },
-  { v: "guide", label: "升學指南", Icon: Compass },
+  { v: "slp", label: "自述", Icon: FileText },
+  { v: "guide", label: "升學指南", short: "指南", Icon: Compass },
 ];
 const KEY = "fish-pathway-planner-v1";
 
-type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[] };
+type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[]; ps: PSPlan };
 const DEFAULT: State = {
   grades: { CHI: "3", ENG: "4", MATH: "4", ECON: "4", BAFS: "3" },
-  csd: true, drops: {}, source: "mock", list: [], happy: [], eapp: [], profile: EMPTY_PROFILE, registered: false, onboarded: false, rdDone: [], ivs: [],
+  csd: true, drops: {}, source: "mock", list: [], happy: [], eapp: [], profile: EMPTY_PROFILE, registered: false, onboarded: false, rdDone: [], ivs: [], ps: EMPTY_PS,
 };
 function load(): State {
   try {
@@ -105,7 +108,7 @@ export default function Planner() {
             <FishwayMark size={30} id="hd" />
             <span className="text-[18px] font-black tracking-tight text-[#0E6188] lg:text-[20px]">魚路 Fishway</span>
           </button>
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-6 lg:flex">
             {TABS.map(({ v, label }) => (
               <button key={v} type="button" onClick={() => setTab(v)}
                 className={`relative py-2 text-[15px] font-bold transition ${tab === v ? "text-[#0E6188]" : "text-[#3A4A55] hover:text-[#0E6188]"}`}>
@@ -137,7 +140,7 @@ export default function Planner() {
           {tab === "home" && resultsSeason && (
             <button type="button" onClick={() => { setSchedView("results"); setTab("schedule"); }} className="mb-5 flex w-full items-center gap-3 rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-[#F5F9FC] p-4 text-left print:hidden">
               <CalendarCheck className="size-6 shrink-0 text-[#0E6188]" />
-              <span className="min-w-0 flex-1"><b className="block text-[15px] text-[#0F2D3B]">放榜模式已經開咗</b><span className="text-[13px] text-[#4E6674]">入真成績、睇三大選擇、跟死線做嘢 →</span></span>
+              <span className="min-w-0 flex-1"><b className="block text-[15px] text-[#0F2D3B]">D-Day 模式已經開咗</b><span className="text-[13px] text-[#4E6674]">入真成績、睇三大選擇、跟死線做嘢 →</span></span>
             </button>
           )}
           {tab === "home" && !viewing && (showInstall ? <InstallHint force onClose={() => setShowInstall(false)} /> : <InstallHint />)}
@@ -154,6 +157,7 @@ export default function Planner() {
           {tab === "schedule" && <Schedule key={schedView} initial={schedView} ivs={s.ivs ?? []} setIvs={(l) => up("ivs", l)}
             results={{ st, actual: s.actual, setActual: (g) => up("actual", g), onUseActual: () => { if (s.actual) { up("grades", { ...s.actual }); up("source", "dse"); } },
               list: s.list, setList: (l) => up("list", l), eapp: s.eapp, interests: s.profile.fields, done: s.rdDone ?? [], setDone: (d) => up("rdDone", d), onGo: go }} />}
+          {tab === "slp" && <SLPTab ps={{ ...EMPTY_PS, ...(s.ps ?? {}) }} setPs={(p) => up("ps", p)} list={s.list} fields={s.profile.fields} />}
           {tab === "guide" && <PlanB st={st} onGo={go} />}
 
         </main>
@@ -175,10 +179,10 @@ export default function Planner() {
       </div>
 
       {/* Mobile bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-[#E3EAEF] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
-        {TABS.map(({ v, label, Icon }) => (
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-7 border-t border-[#E3EAEF] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
+        {TABS.map(({ v, label, short, Icon }) => (
           <button key={v} type="button" onClick={() => setTab(v)} className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[10px] font-bold ${tab === v ? "text-[#0E6188]" : "text-[#8A989D]"}`}>
-            <Icon className="size-5" />{label}
+            <Icon className="size-5" />{short ?? label}
             <i className={`mt-0.5 h-0.5 w-5 rounded-full ${tab === v ? "bg-[#1680B0]" : "bg-transparent"}`} />
           </button>
         ))}

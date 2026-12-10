@@ -33,7 +33,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 
 ## Layout
 - `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.
-- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), Schedule.tsx (日程 tab: segments 面試 = Interviews.tsx, 放榜 = ResultsDay.tsx), Interviews.tsx (interview planner: date/time/mode/place, countdown, prep checklist, .ics), ResultsDay.tsx (real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
+- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), Schedule.tsx (日程 tab: segments 面試 = Interviews.tsx, D-Day = ResultsDay.tsx; students see results day as "D-Day", official event names stay 「DSE 放榜」), SLPTab.tsx (自述 tab: 全攻略／計劃／範例／詞庫) + PSPlanner.tsx (6-step personal statement planner), Interviews.tsx (interview planner: date/time/mode/place, countdown, prep checklist, .ics), ResultsDay.tsx (real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
 - `client/src/lib/pathway/`:
   - engine.ts: scoring, verdicts, Sunny/Rainy scenarios, interview tags.
   - subjects.ts: labels.
@@ -41,6 +41,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
   - ics.ts: builds `.ics` calendar files with reminders.
   - pdf.ts: PDF save and import.
   - share.ts: `#plan=` share links.
+  - slp.ts: SLP／自述 content from Fish's booklet《SLP の全方位攻略》: dimensions, misconceptions, cliché list, adjectives → fields, lexicon, sentence starters, 9 sample essays. Edit wording here.
   - brand.ts.
 - `client/src/data/`: **generated, don't hand-edit.** Rebuild with `pnpm data:update` (`scripts/jupas-data/update_all.py`) from `scripts/jupas-data/raw/`.
   - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ, interview info. From JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`) plus `raw/scores_overrides.json` (latest published scores: HKU, HKMU, PolyU 2026; others 2025).

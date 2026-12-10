@@ -4,6 +4,8 @@ import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
 import type { EAppStatus } from "@/components/planner/EAppTab";
+import InstallHint from "@/components/planner/InstallHint";
+import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
 import Dashboard from "@/components/planner/Dashboard";
 import JupasTab from "@/components/planner/JupasTab";
@@ -59,10 +61,12 @@ export default function Planner() {
   // 睇緊人哋嘅計劃時唔好蓋咗自己嘅資料
   useEffect(() => { if (viewing) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } }, [s, viewing]);
   const openPlan = (p: SharePlan) => { setViewing((v) => ({ name: p.n, own: v ? v.own : s })); setS(fromPlan(p)); setIncoming(null); clearHash(); setTab("home"); };
+  const [showInstall, setShowInstall] = useState(false);
+  const keepPlan = () => { setViewing(null); };
   const backToMine = () => { if (viewing) setS(viewing.own); setViewing(null); setTab("home"); };
   useEffect(() => { window.scrollTo({ top: 0 }); }, [tab]);
   const up = <K extends keyof State>(k: K, v: State[K]) => setS((o) => ({ ...o, [k]: v }));
-  const st: Student = useMemo(() => ({ grades: s.grades, csd: s.csd, drops: s.drops }), [s.grades, s.csd, s.drops]);
+  const st: Student = useMemo(() => ({ grades: s.grades, csd: s.csd, drops: s.drops, retake: s.profile.year === "repeat" }), [s.grades, s.csd, s.drops, s.profile.year]);
   const go = (t: string) => setTab(t as Tab);
 
   if (incoming) {
@@ -110,13 +114,17 @@ export default function Planner() {
           {viewing && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#F0C9A4] bg-[#FFF6EC] px-4 py-3 text-sm print:hidden">
               <p className="text-[#8A4B17]">👀 你而家睇緊 <b>{viewing.name || "同學"}</b> 分享嘅計劃（改動唔會儲存）</p>
-              <button type="button" onClick={backToMine} className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#0E6188] shadow-sm">返回我自己嘅 →</button>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => { if (confirm("用呢份計劃取代你自己嘅資料？")) keepPlan(); }} className="rounded-full bg-[#1680B0] px-3 py-1.5 text-xs font-bold text-white shadow-sm">用呢份做我自己嘅計劃</button>
+                <button type="button" onClick={backToMine} className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#0E6188] shadow-sm">返回我自己嘅 →</button>
+              </div>
             </div>
           )}
           {!s.onboarded && tab === "grades" && (
             <div className="mb-5"><FishSays>{name}，你好！先入你最近嘅成績（Mock／校內試都得），撳最底「完成」就會見到你嘅儀表板。</FishSays></div>
           )}
 
+          {tab === "home" && !viewing && (showInstall ? <InstallHint force onClose={() => setShowInstall(false)} /> : <InstallHint />)}
           {tab === "home" && <Dashboard st={st} name={name} profile={s.profile} source={s.source} list={s.list} happy={s.happy} eapp={s.eapp} onGo={go} onEditProfile={() => setEditProfile(true)} onOpenPlan={openPlan} viewing={!!viewing} />}
           {tab === "grades" && (
             <>
@@ -130,6 +138,7 @@ export default function Planner() {
           {tab === "guide" && <PlanB st={st} onGo={go} />}
 
           <p className="mt-8 text-[11px] leading-5 text-[#8A989D]">資料參考：<a href="https://jupascal.com" target="_blank" rel="noreferrer" className="underline">JUPASCal</a>、FishEnglish《擇路手記》及《DSE 放榜急救包》、<a href="https://www.jupas.edu.hk" target="_blank" rel="noreferrer" className="underline">JUPAS</a>／<a href="https://www.cspe.edu.hk" target="_blank" rel="noreferrer" className="underline">Concourse</a>。分數只作參考，唔代表取錄機會。</p>
+          {!inClaudeArtifact() && <button type="button" onClick={() => { setTab("home"); setShowInstall(true); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="mt-2 text-[11px] font-bold text-[#1680B0] underline print:hidden">📱 點樣加到主畫面？</button>}
         </main>
       </div>
 

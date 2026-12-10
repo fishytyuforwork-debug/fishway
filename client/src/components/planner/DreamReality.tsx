@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
-  applyScenario, checkProgramme, fmt, naTags, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
+  applyScenario, checkProgramme, fmt, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
   type ProgrammeCheck, type Student,
 } from "@/lib/pathway/engine";
 import { ELECTIVE_OPTIONS, FIELD_LABEL, SUBJECT_LABEL, UNI_LABEL, UNI_ORDER, uniName, type SubjectKey } from "@/lib/pathway/subjects";
@@ -29,8 +29,12 @@ function ScoreBar({ c }: { c: ProgrammeCheck }) {
   );
 }
 
-export function ProgrammeCard({ c, rainy, onRemove }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void }) {
+import RETAKE from "@/data/retake.json";
+const RT_YEAR = RETAKE.year;
+
+export function ProgrammeCard({ c, rainy, onRemove, retake }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void; retake?: boolean }) {
   const { p } = c;
+  const rt = retake ? retakeNote(p) : null;
   return (
     <Card className="!p-4">
       <div className="flex items-start justify-between gap-3">
@@ -60,6 +64,7 @@ export function ProgrammeCard({ c, rainy, onRemove }: { c: ProgrammeCheck; rainy
           <p>{c.gapMedian > 0 ? <>距離 Median 仲差 <b className="text-[#A24527]">{fmt(c.gapMedian)}</b> 分</> : <>高過 Median <b className="text-[#2F5B3E]">{fmt(-c.gapMedian)}</b> 分</>}
             {c.used.length > 0 && <> · 計分用咗：{c.used.map((s) => SUBJECT_LABEL[s]).join("、")}</>}</p>
         )}
+        {rt && <p className="rounded-xl bg-[#FBEBDD] px-3 py-2 text-[12px] leading-5 text-[#7A3E12]"><b>🔁 重考生注意</b>：{rt.detail}<span className="text-[#A0785A]">（{RT_YEAR} 年安排，以大學最新公布為準）</span></p>}
         {naTags(p).map((n) => (
           <p key={n.label} className="rounded-xl bg-[#EAF5FA] px-3 py-2 text-[12px] leading-5 text-[#1E4A5F]"><b className="text-[#0E6188]">🎤 {n.label}</b>{n.detail && <>：{n.detail}</>}<span className="text-[#8A989D]">（上年安排）</span></p>
         ))}
@@ -137,7 +142,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
                 <p className="font-mono text-[10px] text-[#1680B0]">{uniName(c.p)} · {c.p.c}</p>
                 <p className="truncate text-sm font-semibold text-[#0F2D3B]">{c.p.z || c.p.t}</p>
                 {c.p.z && <p className="truncate text-[11px] text-[#506878]">{c.p.t}</p>}
-                <p className="text-[11px] text-[#6B7C88]">你 {fmt(c.score)} · Median {fmt(c.p.m)}{c.p.k !== "exact" ? " · 估算" : ""}{subj && subjectLink(c.p, subj) ? ` · ${SUBJECT_LABEL[subj]}${subjectLink(c.p, subj) === "req" ? "：入學要求" : "：計分加重"}` : ""}{naTags(c.p).length ? ` · 🎤 ${naTags(c.p).map((n) => n.label).join("／")}` : ""}</p>
+                <p className="text-[11px] text-[#6B7C88]">你 {fmt(c.score)} · Median {fmt(c.p.m)}{c.p.k !== "exact" ? " · 估算" : ""}{subj && subjectLink(c.p, subj) ? ` · ${SUBJECT_LABEL[subj]}${subjectLink(c.p, subj) === "req" ? "：入學要求" : "：計分加重"}` : ""}{naTags(c.p).length ? ` · 🎤 ${naTags(c.p).map((n) => n.label).join("／")}` : ""}{st.retake && retakeNote(c.p) ? ` · 🔁 ${retakeNote(c.p)!.short}` : ""}</p>
               </div>
               <VerdictPill v={c.verdict} label={VERDICT_LABEL[c.verdict].split(" ")[0]} />
               <button type="button" disabled={list.includes(c.p.c)} onClick={() => add(c.p.c)} aria-label="加入"
@@ -152,7 +157,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
       <h3 className="mb-2 font-serif text-xl font-semibold text-[#0E6188]">我嘅清單（{list.length}/20）</h3>
       {mine.length === 0 && <Card><p className="text-sm text-[#6B7C88]">撳上面嘅「＋」加入你心儀嘅課程，最多 20 個（即係 JUPAS 20 個 choice）。</p></Card>}
       <div className="grid gap-3 lg:grid-cols-2">
-        {mine.map(({ c, r }) => <ProgrammeCard key={c.p.c} c={c} rainy={r} onRemove={() => setList(list.filter((x) => x !== c.p.c))} />)}
+        {mine.map(({ c, r }) => <ProgrammeCard key={c.p.c} c={c} rainy={r} retake={st.retake} onRemove={() => setList(list.filter((x) => x !== c.p.c))} />)}
       </div>
       <div className="mt-4">
         <FishSays>Sunny Day 唔代表可以鬆懈；Rainy Day 都唔代表冇得救。睇清楚「最抵追」嗰科——好多時候一科升一級，已經可以由 LQ 跳上 Median。但如果全部科都想衝，壓力會好大，揀一兩科主攻就夠。</FishSays>

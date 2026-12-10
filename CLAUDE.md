@@ -21,7 +21,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 
 ## Layout
 - `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.
-- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), ui.tsx, Logo.tsx.
+- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
 - `client/src/lib/pathway/`:
   - engine.ts: scoring, verdicts, Sunny/Rainy scenarios, interview tags.
   - subjects.ts: labels.
@@ -35,6 +35,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
   - `admissions_2027.json`: 2027 JUPAS and E-APP dates and rules.
   - `eapp_programmes.json`: 314 E-APP programmes. IVE/HKDI/HKIIT and UOW are missing.
   - `sssdp_subdegree_2027.json`: 35 SSSDP-funded higher diplomas.
+  - `retake.json`: HKU/CUHK rules for retakers using combined results (2026 arrangement, from JUPASCal `retake_2026.json`). Built by `convert_retake.py`. It's shown when the profile year is 重讀／自修 (`Student.retake`); the scores themselves don't include the deduction.
 - `scripts/jupas-data/`: converters and raw source files. The README has the yearly update steps.
 
 ## Scoring rules worth knowing

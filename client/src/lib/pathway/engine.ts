@@ -5,10 +5,12 @@
 import type { Level, SubjectKey } from "./subjects";
 import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
 import programmesRaw from "@/data/programmes.json";
+import RETAKE from "@/data/retake.json";
 
 export type Grades = Partial<Record<SubjectKey, Level>>;
 /** drops：學生自己估「可能跌幾多級」嘅科目；冇填就當每科跌一級 */
-export type Student = { grades: Grades; csd: boolean; drops?: Partial<Record<SubjectKey, 1 | 2>> };
+/** retake：重讀／自修生（用多過一屆成績） */
+export type Student = { grades: Grades; csd: boolean; drops?: Partial<Record<SubjectKey, 1 | 2>>; retake?: boolean };
 
 type Must = SubjectKey[] | { s: SubjectKey[]; k: number };
 export type Formula = {
@@ -241,6 +243,20 @@ export function rainyDesc(st: Student): string {
   const ks = Object.keys(d) as SubjectKey[];
   if (!ks.length) return "每科跌一級";
   return ks.map((k) => `${SUBJECT_SHORT[k]}跌${d[k]}級`).join("、");
+}
+
+/** 重考生：港大／中大用多屆成績嘅扣分安排（參考上年，見 data/retake.json） */
+export function retakeNote(p: Programme): { short: string; detail: string } | null {
+  if (p.u === "HKU") {
+    const how = (RETAKE.hku.prog as Record<string, string>)[p.c];
+    return { short: "港大：重考科扣 10%", detail: `港大重考生：${RETAKE.hku.rule}${how ? `；呢個課程${how}` : ""}。` };
+  }
+  if (p.u === "CUHK") {
+    const band = (RETAKE.cuhk.prog as Record<string, string>)[p.c];
+    if (band) return { short: `中大：夾分扣 ${band.replace(" or less", "或以下").replace(" to ", "至")}`, detail: `中大：用多過一屆成績，呢個課程嘅入學分數會調整（約 ${band.replace(" or less", "或以下").replace(" to ", "至")}）。中大會計最近三屆入面每科最好嘅成績。` };
+    return { short: "中大：夾分計最近三屆", detail: "中大會計最近三屆入面每科最好嘅成績；呢個課程上年冇列明扣分，但部分課程會調整，報之前睇清楚中大公布。" };
+  }
+  return null;
 }
 
 const NA_TYPE: Record<string, string> = { interview: "面試", portfolio: "作品集", audition: "試音／試演", "practical-test": "術科試", "aptitude-test": "能力測試" };

@@ -954,5 +954,835 @@
   "l": 17.0,
   "y": 2026,
   "src": "HKMU 2026 JUPAS Admission Scores (Scores_JUPAS.pdf)"
+ },
+ "JS5300": {
+  "m": 37.0,
+  "l": 36.9,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5311": {
+  "m": 38.23,
+  "l": 36.9,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5312": {
+  "m": 44.16,
+  "l": 43.31,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5313": {
+  "m": 53.23,
+  "l": 50.79,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5314": {
+  "m": 38.23,
+  "l": 37.04,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5315": {
+  "m": 35.05,
+  "l": 35.05,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5316": {
+  "m": 35.5,
+  "l": 35.4,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5317": {
+  "m": 35.05,
+  "l": 35.05,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5318": {
+  "m": 37.23,
+  "l": 35.82,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5101": {
+  "m": 38.44,
+  "l": 35.25,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5102": {
+  "m": 37.5,
+  "l": 35.63,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5103": {
+  "m": 36.75,
+  "l": 34.5,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5118": {
+  "m": 45.0,
+  "l": 43.88,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5181": {
+  "m": 40.13,
+  "l": 38.28,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5212": {
+  "m": 49.3,
+  "l": 48.3,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5220": {
+  "m": 49.0,
+  "l": 48.0,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5230": {
+  "m": 46.8,
+  "l": 45.88,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5240": {
+  "m": 55.65,
+  "l": 53.94,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5250": {
+  "m": 50.64,
+  "l": 48.88,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5260": {
+  "m": 45.0,
+  "l": 43.8,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5270": {
+  "m": 49.53,
+  "l": 47.35,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5282": {
+  "m": 54.24,
+  "l": 50.84,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5411": {
+  "m": 30.99,
+  "l": 30.3,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5412": {
+  "m": 36.0,
+  "l": 35.5,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5711": {
+  "m": 36.0,
+  "l": 35.28,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5812": {
+  "m": 33.53,
+  "l": 32.05,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5901": {
+  "m": 59.59,
+  "l": 57.77,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5331": {
+  "m": 47.25,
+  "l": 45.75,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5332": {
+  "m": 58.5,
+  "l": 57.38,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5811": {
+  "m": 39.28,
+  "l": 37.13,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5813": {
+  "m": 47.05,
+  "l": 44.85,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5814": {
+  "m": 47.25,
+  "l": 46.69,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS5822": {
+  "m": 41.25,
+  "l": 40.03,
+  "y": 2026,
+  "src": "HKUST 2027 admissions brochure: 2026 JUPAS admissions scores"
+ },
+ "JS4006": {
+  "q": 26.0,
+  "m": 25.0,
+  "l": 24.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4018": {
+  "q": 31.9,
+  "m": 30.4,
+  "l": 29.2,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4032": {
+  "q": 28.75,
+  "m": 28.0,
+  "l": 27.75,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4044": {
+  "q": 27.5,
+  "m": 26.0,
+  "l": 24.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4056": {
+  "q": 29.0,
+  "m": 27.5,
+  "l": 26.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4068": {
+  "q": 26.0,
+  "m": 24.5,
+  "l": 23.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4070": {
+  "q": 27.1,
+  "m": 25.9,
+  "l": 25.6,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4082": {
+  "q": 26.0,
+  "m": 24.5,
+  "l": 21.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4094": {
+  "q": 26.0,
+  "m": 24.5,
+  "l": 23.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4100": {
+  "q": 30.5,
+  "m": 30.0,
+  "l": 29.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4109": {
+  "q": 24.75,
+  "m": 24.5,
+  "l": 24.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4123": {
+  "q": 24.5,
+  "m": 23.5,
+  "l": 23.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4136": {
+  "q": 26.0,
+  "m": 25.75,
+  "l": 25.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4202": {
+  "q": 29.0,
+  "m": 27.5,
+  "l": 27.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4214": {
+  "q": 39.5,
+  "m": 38.0,
+  "l": 36.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4226": {
+  "q": 26.0,
+  "m": 26.0,
+  "l": 24.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4238": {
+  "q": 43.75,
+  "m": 42.5,
+  "l": 41.125,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4240": {
+  "q": 29.0,
+  "m": 27.5,
+  "l": 26.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4252": {
+  "q": 54.75,
+  "m": 53.25,
+  "l": 52.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4254": {
+  "q": 35.0,
+  "m": 33.5,
+  "l": 33.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4264": {
+  "q": 39.0,
+  "m": 37.5,
+  "l": 36.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4276": {
+  "q": 59.25,
+  "m": 57.75,
+  "l": 56.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4725": {
+  "q": 35.25,
+  "m": 35.25,
+  "l": 35.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4760": {
+  "q": 40.0,
+  "m": 38.5,
+  "l": 38.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4320": {
+  "q": 29.0,
+  "m": 26.0,
+  "l": 25.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4329": {
+  "q": 29.0,
+  "m": 27.5,
+  "l": 27.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4331": {
+  "q": 43.5,
+  "m": 42.0,
+  "l": 39.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4343": {
+  "q": 42.0,
+  "m": 42.0,
+  "l": 39.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4361": {
+  "q": 57.5,
+  "m": 57.5,
+  "l": 54.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4372": {
+  "q": 24.5,
+  "m": 23.5,
+  "l": 22.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4386": {
+  "q": 36.25,
+  "m": 34.0,
+  "l": 33.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4408": {
+  "q": 37.25,
+  "m": 36.625,
+  "l": 35.75,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4412": {
+  "q": 45.875,
+  "m": 43.25,
+  "l": 42.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4416": {
+  "q": 59.0,
+  "m": 57.5,
+  "l": 55.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4428": {
+  "q": 52.5,
+  "m": 49.75,
+  "l": 49.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4434": {
+  "q": 35.75,
+  "m": 34.25,
+  "l": 34.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4446": {
+  "q": 44.25,
+  "m": 43.0,
+  "l": 41.875,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4458": {
+  "q": 37.0,
+  "m": 36.25,
+  "l": 35.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4460": {
+  "q": 45.75,
+  "m": 43.5,
+  "l": 42.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4462": {
+  "q": 38.5,
+  "m": 35.5,
+  "l": 34.75,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4468": {
+  "q": 56.75,
+  "m": 53.125,
+  "l": 52.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4470": {
+  "q": 29.875,
+  "m": 29.125,
+  "l": 28.625,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4733": {
+  "q": 65.5,
+  "m": 60.5,
+  "l": 59.75,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4750": {
+  "q": 47.5,
+  "m": 42.75,
+  "l": 41.75,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4903": {
+  "q": 32.0,
+  "m": 29.0,
+  "l": 27.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4898": {
+  "q": 32.0,
+  "m": 27.5,
+  "l": 26.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4513": {
+  "q": 30.4,
+  "m": 28.9,
+  "l": 27.6,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4525": {
+  "q": 35.0,
+  "m": 33.5,
+  "l": 33.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4537": {
+  "q": 35.75,
+  "m": 34.25,
+  "l": 34.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4542": {
+  "q": 32.0,
+  "m": 32.0,
+  "l": 32.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4550": {
+  "q": 43.25,
+  "m": 42.5,
+  "l": 41.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4601": {
+  "q": 43.75,
+  "m": 41.5,
+  "l": 39.75,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4648": {
+  "q": 53.75,
+  "m": 49.25,
+  "l": 47.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4682": {
+  "q": 60.75,
+  "m": 57.75,
+  "l": 56.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4690": {
+  "q": 52.0,
+  "m": 46.75,
+  "l": 45.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4719": {
+  "q": 47.5,
+  "m": 46.0,
+  "l": 44.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4801": {
+  "q": 29.15,
+  "m": 28.1,
+  "l": 27.65,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4812": {
+  "q": 29.5,
+  "m": 28.0,
+  "l": 26.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4824": {
+  "q": 33.75,
+  "m": 32.75,
+  "l": 31.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4836": {
+  "q": 36.75,
+  "m": 33.75,
+  "l": 32.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4838": {
+  "q": 26.5,
+  "m": 26.0,
+  "l": 26.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4848": {
+  "q": 29.375,
+  "m": 28.25,
+  "l": 28.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4850": {
+  "q": 31.25,
+  "m": 29.75,
+  "l": 29.3,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4862": {
+  "q": 37.5,
+  "m": 34.0,
+  "l": 33.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4874": {
+  "q": 30.5,
+  "m": 29.0,
+  "l": 27.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4886": {
+  "q": 28.0,
+  "m": 27.25,
+  "l": 26.5,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4892": {
+  "q": 29.5,
+  "m": 28.5,
+  "l": 27.25,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS4893": {
+  "q": 27.5,
+  "m": 26.0,
+  "l": 25.0,
+  "y": 2026,
+  "src": "CUHK Admission Grades of JUPAS Applicants (2026 Entry)"
+ },
+ "JS8001": {
+  "m": 20.0,
+  "l": 20.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8002": {
+  "m": 23.0,
+  "l": 22.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8003": {
+  "m": 28.0,
+  "l": 27.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8004": {
+  "m": 24.5,
+  "l": 23.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8005": {
+  "m": 27.0,
+  "l": 27.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8006": {
+  "m": 24.5,
+  "l": 24.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8007": {
+  "m": 23.5,
+  "l": 23.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8008": {
+  "m": 28.0,
+  "l": 27.8,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8009": {
+  "m": 27.3,
+  "l": 26.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8010": {
+  "m": 23.0,
+  "l": 21.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8011": {
+  "m": 24.9,
+  "l": 24.7,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8012": {
+  "m": 26.0,
+  "l": 25.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8013": {
+  "m": 23.0,
+  "l": 22.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8651": {
+  "m": 21.0,
+  "l": 21.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8663": {
+  "m": 24.0,
+  "l": 23.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8674": {
+  "m": 25.0,
+  "l": 24.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8675": {
+  "m": 22.5,
+  "l": 22.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8685": {
+  "m": 21.5,
+  "l": 21.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8686": {
+  "m": 22.5,
+  "l": 22.4,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8687": {
+  "m": 28.0,
+  "l": 28.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8688": {
+  "m": 20.0,
+  "l": 20.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8702": {
+  "m": 25.6,
+  "l": 25.2,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8714": {
+  "m": 27.0,
+  "l": 26.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8726": {
+  "m": 29.5,
+  "l": 28.5,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8727": {
+  "m": 28.0,
+  "l": 27.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
+ },
+ "JS8507": {
+  "m": 18.0,
+  "l": 17.0,
+  "y": 2026,
+  "src": "EdUHK 2026 Admission Scores Reference for JUPAS Entrants (28 Oct 2026)"
  }
 }

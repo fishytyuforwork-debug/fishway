@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
-import { Compass, GraduationCap, LayoutDashboard, PenLine, RotateCcw, School } from "lucide-react";
+import { CalendarCheck, Compass, GraduationCap, LayoutDashboard, PenLine, RotateCcw, School } from "lucide-react";
 import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
@@ -11,24 +11,27 @@ import Dashboard from "@/components/planner/Dashboard";
 import JupasTab from "@/components/planner/JupasTab";
 import EAppTab, { type EAppChoice } from "@/components/planner/EAppTab";
 import PlanB from "@/components/planner/PlanB";
+import ResultsDay from "@/components/planner/ResultsDay";
+import { RESULTS_DAY, RESULTS_EVENTS } from "@/lib/pathway/dates";
 import Welcome, { EMPTY_PROFILE, type Profile } from "@/components/planner/Welcome";
 import { FishwayLogo, FishwayMark } from "@/components/planner/Logo";
 import { FishSays } from "@/components/planner/ui";
 
-type Tab = "home" | "grades" | "jupas" | "eapp" | "guide";
+type Tab = "home" | "grades" | "jupas" | "eapp" | "results" | "guide";
 const TABS: { v: Tab; label: string; Icon: (p: { className?: string }) => ReactElement }[] = [
   { v: "home", label: "儀表板", Icon: LayoutDashboard },
   { v: "grades", label: "成績", Icon: PenLine },
   { v: "jupas", label: "JUPAS", Icon: GraduationCap },
   { v: "eapp", label: "E-APP", Icon: School },
+  { v: "results", label: "放榜", Icon: CalendarCheck },
   { v: "guide", label: "升學指南", Icon: Compass },
 ];
 const KEY = "fish-pathway-planner-v1";
 
-type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean };
+type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[] };
 const DEFAULT: State = {
   grades: { CHI: "3", ENG: "4", MATH: "4", ECON: "4", BAFS: "3" },
-  csd: true, drops: {}, source: "mock", list: [], happy: [], eapp: [], profile: EMPTY_PROFILE, registered: false, onboarded: false,
+  csd: true, drops: {}, source: "mock", list: [], happy: [], eapp: [], profile: EMPTY_PROFILE, registered: false, onboarded: false, rdDone: [],
 };
 function load(): State {
   try {
@@ -62,6 +65,8 @@ export default function Planner() {
   useEffect(() => { if (viewing) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } }, [s, viewing]);
   const openPlan = (p: SharePlan) => { setViewing((v) => ({ name: p.n, own: v ? v.own : s })); setS(fromPlan(p)); setIncoming(null); clearHash(); setTab("home"); };
   const [showInstall, setShowInstall] = useState(false);
+  // 放榜前兩星期至重新遴選完：儀表板頂顯示放榜模式入口
+  const resultsSeason = useMemo(() => { const n = Date.now(); return n >= +RESULTS_DAY - 14 * 86400000 && n <= +RESULTS_EVENTS[RESULTS_EVENTS.length - 1].start + 86400000; }, []);
   const keepPlan = () => { setViewing(null); };
   const backToMine = () => { if (viewing) setS(viewing.own); setViewing(null); setTab("home"); };
   useEffect(() => { window.scrollTo({ top: 0 }); }, [tab]);
@@ -124,6 +129,12 @@ export default function Planner() {
             <div className="mb-5"><FishSays>{name}，你好！先入你最近嘅成績（Mock／校內試都得），撳最底「完成」就會見到你嘅儀表板。</FishSays></div>
           )}
 
+          {tab === "home" && resultsSeason && (
+            <button type="button" onClick={() => setTab("results")} className="mb-4 flex w-full items-center gap-3 rounded-2xl bg-[#0A2C3A] p-4 text-left text-white shadow print:hidden">
+              <CalendarCheck className="size-6 shrink-0 text-[#9FE6F2]" />
+              <span className="min-w-0 flex-1"><b className="block text-[15px]">放榜模式已經開咗</b><span className="text-[12px] text-white/75">入真成績、睇三大選擇、跟死線做嘢 →</span></span>
+            </button>
+          )}
           {tab === "home" && !viewing && (showInstall ? <InstallHint force onClose={() => setShowInstall(false)} /> : <InstallHint />)}
           {tab === "home" && <Dashboard st={st} name={name} profile={s.profile} source={s.source} list={s.list} happy={s.happy} eapp={s.eapp} onGo={go} onEditProfile={() => setEditProfile(true)} onOpenPlan={openPlan} viewing={!!viewing} />}
           {tab === "grades" && (
@@ -135,6 +146,8 @@ export default function Planner() {
           )}
           {tab === "jupas" && <JupasTab st={st} interests={s.profile.fields} list={s.list} setList={(l) => up("list", l)} happy={s.happy} setHappy={(h) => up("happy", h)} />}
           {tab === "eapp" && <EAppTab st={st} list={s.eapp} setList={(l) => up("eapp", l)} />}
+          {tab === "results" && <ResultsDay st={st} actual={s.actual} setActual={(g) => up("actual", g)} onUseActual={() => { if (s.actual) { up("grades", { ...s.actual }); up("source", "dse"); } }}
+            list={s.list} setList={(l) => up("list", l)} eapp={s.eapp} interests={s.profile.fields} done={s.rdDone ?? []} setDone={(d) => up("rdDone", d)} onGo={go} />}
           {tab === "guide" && <PlanB st={st} onGo={go} />}
 
           <p className="mt-8 text-[11px] leading-5 text-[#8A989D]">資料參考：<a href="https://jupascal.com" target="_blank" rel="noreferrer" className="underline">JUPASCal</a>、FishEnglish《擇路手記》及《DSE 放榜急救包》、<a href="https://www.jupas.edu.hk" target="_blank" rel="noreferrer" className="underline">JUPAS</a>／<a href="https://www.cspe.edu.hk" target="_blank" rel="noreferrer" className="underline">Concourse</a>。分數只作參考，唔代表取錄機會。</p>
@@ -143,7 +156,7 @@ export default function Planner() {
       </div>
 
       {/* Mobile bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#0E6188]/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-[#0E6188]/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
         {TABS.map(({ v, label, Icon }) => (
           <button key={v} type="button" onClick={() => setTab(v)} className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold ${tab === v ? "text-[#0E6188]" : "text-[#9AA7B0]"}`}>
             <Icon className="size-5" />{label}

@@ -30,6 +30,7 @@ export const PREP: { id: string; text: string; only?: IvMode[] }[] = [
   { id: "topics", text: "諗 2–3 個同呢個行業有關嘅時事或者經歷" },
   { id: "group", text: "練習小組討論：開場、回應人、總結", only: ["group"] },
   { id: "tech", text: "測試網絡、鏡頭、咪；搵個靜同光嘅位", only: ["online", "video"] },
+  { id: "slp", text: "重讀自己嘅自述（SLP）：面試官好多問題由呢度出" },
   { id: "docs", text: "準備身份證、准考證、作品集或者證書" },
   { id: "route", text: "查好路線，提早 30 分鐘到", only: ["face", "group"] },
   { id: "after", text: "面完即刻寫低問咗咩、自己答成點" },

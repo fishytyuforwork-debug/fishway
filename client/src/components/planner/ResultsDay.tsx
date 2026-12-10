@@ -78,7 +78,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
       id: e.id, title: `${e.tag === "DSE" ? "" : e.tag + "｜"}${e.title}`, start: e.start, end: e.end, note: e.note,
       alarms: e.id === "jupas-modify" ? ["-P1D", "-PT1H"] : ["-P1D", "-PT2H"],
     }));
-    const r = await saveFile(ids ? `Fishway-${ids[0]}.ics` : "Fishway-放榜提醒.ics", new TextEncoder().encode(buildIcs(ev)), "text/calendar");
+    const r = await saveFile(ids ? `Fishway-${ids[0]}.ics` : "Fishway-D-Day提醒.ics", new TextEncoder().encode(buildIcs(ev)), "text/calendar");
     setMsg(r === "saved" ? "已下載，打開個檔就加到日曆 ✓" : r === "declined" ? "" : "下載唔到，試吓用 Safari／Chrome 開");
     setTimeout(() => setMsg(""), 3500);
   };
@@ -204,7 +204,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
 
       {/* Step 3: deadlines */}
       <Card className="!p-4">
-        <p className="text-[17px] font-black text-[#0F2D3B]">③ 放榜死線</p>
+        <p className="text-[17px] font-black text-[#0F2D3B]">③ D-Day 死線</p>
         <ul className="mt-2 space-y-2">
           {RESULTS_EVENTS.map((e) => {
             const past = +(e.end ?? e.start) < +now;
@@ -222,7 +222,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
 
       {/* Checklist */}
       <Card className="!p-4">
-        <p className="text-[17px] font-black text-[#0F2D3B]">放榜日清單 <span className="text-[12px] font-semibold text-[#6B7C88]">{done.length}/{RD_CHECKS.length}</span></p>
+        <p className="text-[17px] font-black text-[#0F2D3B]">D-Day 清單 <span className="text-[12px] font-semibold text-[#6B7C88]">{done.length}/{RD_CHECKS.length}</span></p>
         <ul className="mt-2 space-y-1">
           {RD_CHECKS.map((c) => (
             <li key={c.id}>
@@ -235,7 +235,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
         </ul>
       </Card>
 
-      <FishSays>放榜唔係考試完結，係揀路開始。三條路都有人行得好好，最緊要係揀一條自己甘心行嘅。有咩唔肯定，send 條連結俾我一齊睇。</FishSays>
+      <FishSays>D-Day 唔係考試完結，係揀路開始。三條路都有人行得好好，最緊要係揀一條自己甘心行嘅。有咩唔肯定，send 條連結俾我一齊睇。</FishSays>
     </div>
   );
 }

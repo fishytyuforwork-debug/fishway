@@ -33,7 +33,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 
 ## Layout
 - `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.
-- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), Schedule.tsx (日程 tab: segments 面試 = Interviews.tsx, 放榜 = ResultsDay.tsx), Interviews.tsx (interview planner: date/time/mode/place, countdown, prep checklist, .ics), ResultsDay.tsx (real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
+- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), Schedule.tsx (日程 tab: segments 面試 = Interviews.tsx, D-Day = ResultsDay.tsx; students see results day as "D-Day", official event names stay 「DSE 放榜」), SLPTab.tsx (自述 tab: 全攻略／計劃／範例／詞庫) + PSPlanner.tsx (6-step personal statement planner), Interviews.tsx (interview planner: date/time/mode/place, countdown, prep checklist, .ics), ResultsDay.tsx (real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
 - `client/src/lib/pathway/`:
   - engine.ts: scoring, verdicts, Sunny/Rainy scenarios, interview tags.
   - subjects.ts: labels.
@@ -41,6 +41,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
   - ics.ts: builds `.ics` calendar files with reminders.
   - pdf.ts: PDF save and import.
   - share.ts: `#plan=` share links.
+  - slp.ts: SLP／自述 content from Fish's booklet《SLP の全方位攻略》: dimensions, misconceptions, cliché list, adjectives → fields, lexicon, sentence starters, 9 sample essays. Edit wording here.
   - brand.ts.
 - `client/src/data/`: **generated, don't hand-edit.** Rebuild with `pnpm data:update` (`scripts/jupas-data/update_all.py`) from `scripts/jupas-data/raw/`.
   - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ, interview info. From JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`) plus `raw/scores_overrides.json` (latest published scores: HKU, HKMU, PolyU 2026; others 2025).
@@ -65,7 +66,8 @@ Editorial look, modelled on the Non JUPAS 資訊頻道 site Fish liked: white pa
   - `Seg`: tinted track, white active tab.
   - `Notice` and `FishSays`: tinted panel with a 3px accent top border.
 - Buttons: solid pill `rounded-full bg-[#0E6188]`, or outline pill `border-[#D7E2E9]`.
-- Shell: sticky top header with text-link nav on desktop (active link plus a 3px underline), bottom tab bar on phones, full-width tinted footer band.
+- Shell: sticky top header with text-link nav on desktop (active link plus a 3px underline), and a full-width tinted footer band. On phones the bottom bar has **5 slots**: 儀表板, JUPAS, E-APP, 日程 (`MOBILE_MAIN` in `Planner.tsx`) plus 「更多」, a sheet with the other tabs, 加到主畫面 and 重新開始. When a 「更多」 tab is open, its name shows in the 5th slot. Keep the bar at 5; add new tabs to 「更多」.
+- Home-screen reminder (`InstallHint.tsx`): a bottom sheet that opens the **first time the link is opened on a phone** (also on the welcome screen). 「遲啲先」 snoozes it for 3 days; 「唔再提我」 hides it for good. It never shows on desktop, inside Claude, or when already opened from the home screen.
 - Assets are in `client/public/brand/`.
 
 ## Data the owner maintains

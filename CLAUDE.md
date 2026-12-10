@@ -66,7 +66,8 @@ Editorial look, modelled on the Non JUPAS 資訊頻道 site Fish liked: white pa
   - `Seg`: tinted track, white active tab.
   - `Notice` and `FishSays`: tinted panel with a 3px accent top border.
 - Buttons: solid pill `rounded-full bg-[#0E6188]`, or outline pill `border-[#D7E2E9]`.
-- Shell: sticky top header with text-link nav on desktop (active link plus a 3px underline), bottom tab bar on phones, full-width tinted footer band.
+- Shell: sticky top header with text-link nav on desktop (active link plus a 3px underline), and a full-width tinted footer band. On phones the bottom bar has **5 slots**: 儀表板, JUPAS, E-APP, 日程 (`MOBILE_MAIN` in `Planner.tsx`) plus 「更多」, a sheet with the other tabs, 加到主畫面 and 重新開始. When a 「更多」 tab is open, its name shows in the 5th slot. Keep the bar at 5; add new tabs to 「更多」.
+- Home-screen reminder (`InstallHint.tsx`): a bottom sheet that opens the **first time the link is opened on a phone** (also on the welcome screen). 「遲啲先」 snoozes it for 3 days; 「唔再提我」 hides it for good. It never shows on desktop, inside Claude, or when already opened from the home screen.
 - Assets are in `client/public/brand/`.
 
 ## Data the owner maintains

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
-import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, PenLine, RotateCcw, School } from "lucide-react";
+import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, LayoutGrid, PenLine, RotateCcw, School, Smartphone, X } from "lucide-react";
 import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
 import type { EAppStatus } from "@/components/planner/EAppTab";
-import InstallHint from "@/components/planner/InstallHint";
+import InstallHint, { canInstallHere, shouldAutoShowInstall } from "@/components/planner/InstallHint";
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
 import Dashboard from "@/components/planner/Dashboard";
@@ -32,6 +32,8 @@ const TABS: { v: Tab; label: string; short?: string; Icon: (p: { className?: str
   { v: "guide", label: "升學指南", short: "指南", Icon: Compass },
 ];
 const KEY = "fish-pathway-planner-v1";
+/** 手機底部直接顯示嘅 tab；其他喺「更多」 */
+const MOBILE_MAIN: Tab[] = ["home", "jupas", "eapp", "schedule"];
 
 type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[]; ps: PSPlan };
 const DEFAULT: State = {
@@ -70,7 +72,9 @@ export default function Planner() {
   // 睇緊人哋嘅計劃時唔好蓋咗自己嘅資料
   useEffect(() => { if (viewing) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } }, [s, viewing]);
   const openPlan = (p: SharePlan) => { setViewing((v) => ({ name: p.n, own: v ? v.own : s })); setS(fromPlan(p)); setIncoming(null); clearHash(); setTab("home"); };
-  const [showInstall, setShowInstall] = useState(false);
+  // 第一次喺手機開連結就彈出「加到主畫面」
+  const [showInstall, setShowInstall] = useState(() => shouldAutoShowInstall());
+  const [moreOpen, setMoreOpen] = useState(false);
   const [schedView, setSchedView] = useState<"iv" | "results">("iv");
   // 放榜前兩星期至重新遴選完：儀表板頂顯示放榜模式入口
   const resultsSeason = useMemo(() => { const n = Date.now(); return n >= +RESULTS_DAY - 14 * 86400000 && n <= +RESULTS_EVENTS[RESULTS_EVENTS.length - 1].start + 86400000; }, []);
@@ -81,6 +85,7 @@ export default function Planner() {
   const st: Student = useMemo(() => ({ grades: s.grades, csd: s.csd, drops: s.drops, retake: s.profile.year === "repeat" }), [s.grades, s.csd, s.drops, s.profile.year]);
   const go = (t: string) => { if (t === "results" || t === "interviews") { setSchedView(t === "results" ? "results" : "iv"); setTab("schedule"); } else setTab(t as Tab); };
 
+  const installSheet = <InstallHint open={showInstall && !incoming} onClose={() => setShowInstall(false)} registered={s.registered} />;
   if (incoming) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F3F9FC] p-5 text-[#0F2D3B]">
@@ -95,7 +100,7 @@ export default function Planner() {
     );
   }
   if (!s.registered || editProfile) {
-    return <Welcome initial={s.profile} editing={editProfile} onDone={(p) => { setS((o) => ({ ...o, profile: p, registered: true })); setEditProfile(false); if (!s.registered) setTab("grades"); }} />;
+    return <>{installSheet}<Welcome initial={s.profile} editing={editProfile} onDone={(p) => { setS((o) => ({ ...o, profile: p, registered: true })); setEditProfile(false); if (!s.registered) setTab("grades"); }} /></>;
   }
   const name = s.profile.name;
 
@@ -118,7 +123,7 @@ export default function Planner() {
             ))}
             <button type="button" onClick={() => { if (window.confirm("清除所有輸入？")) { setS(DEFAULT); setTab("grades"); } }} aria-label="重新開始" title="重新開始" className="text-[#8A989D] hover:text-[#0E6188]"><RotateCcw className="size-4" /></button>
           </nav>
-          <button type="button" onClick={() => { if (window.confirm("清除所有輸入？")) { setS(DEFAULT); setTab("grades"); } }} aria-label="重設" className="text-[#8A989D] lg:hidden"><RotateCcw className="size-4" /></button>
+          {canInstallHere() && <button type="button" onClick={() => setShowInstall(true)} aria-label="加到主畫面" className="text-[#8A989D] lg:hidden"><Smartphone className="size-5" /></button>}
         </div>
       </header>
 
@@ -143,7 +148,6 @@ export default function Planner() {
               <span className="min-w-0 flex-1"><b className="block text-[15px] text-[#0F2D3B]">D-Day 模式已經開咗</b><span className="text-[13px] text-[#4E6674]">入真成績、睇三大選擇、跟死線做嘢 →</span></span>
             </button>
           )}
-          {tab === "home" && !viewing && (showInstall ? <InstallHint force onClose={() => setShowInstall(false)} /> : <InstallHint />)}
           {tab === "home" && <Dashboard st={st} name={name} profile={s.profile} source={s.source} list={s.list} happy={s.happy} eapp={s.eapp} ivs={s.ivs ?? []} onGo={go} onEditProfile={() => setEditProfile(true)} onOpenPlan={openPlan} viewing={!!viewing} />}
           {tab === "grades" && (
             <>
@@ -170,7 +174,7 @@ export default function Planner() {
               <a href="https://www.cspe.edu.hk" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">Concourse</a>
               <a href="https://jupascal.com" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">JUPASCal</a>
               <a href="https://www.instagram.com/fishsirenglish/" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">FishEnglish</a>
-              {!inClaudeArtifact() && <button type="button" onClick={() => { setTab("home"); setShowInstall(true); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:text-[#0E6188]">📱 加到主畫面</button>}
+              {canInstallHere() && <button type="button" onClick={() => setShowInstall(true)} className="hover:text-[#0E6188]">📱 加到主畫面</button>}
             </nav>
             <p className="mt-4 text-[12px] leading-6 text-[#5B6F7C]">資料參考：JUPASCal、FishEnglish《擇路手記》及《DSE 放榜急救包》、JUPAS／Concourse。分數只作參考，唔代表取錄機會。</p>
             <p className="mt-1 text-[12px] text-[#8A989D]">資料年度：{DS.academic_year}（{DS.updated.slice(0, 7).replace("-", " 年 ")} 月更新）· © {new Date().getFullYear()} 魚路 Fishway by FishEnglish</p>
@@ -178,15 +182,42 @@ export default function Planner() {
         </footer>
       </div>
 
-      {/* Mobile bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-7 border-t border-[#E3EAEF] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
-        {TABS.map(({ v, label, short, Icon }) => (
-          <button key={v} type="button" onClick={() => setTab(v)} className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[10px] font-bold ${tab === v ? "text-[#0E6188]" : "text-[#8A989D]"}`}>
-            <Icon className="size-5" />{short ?? label}
-            <i className={`mt-0.5 h-0.5 w-5 rounded-full ${tab === v ? "bg-[#1680B0]" : "bg-transparent"}`} />
+      {/* Mobile bottom tabs：5 個位，其餘放「更多」 */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#E3EAEF] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
+        {TABS.filter((t) => MOBILE_MAIN.includes(t.v)).map(({ v, label, Icon }) => (
+          <button key={v} type="button" onClick={() => { setMoreOpen(false); setTab(v); }} className={`flex flex-col items-center gap-0.5 pb-1.5 pt-2 text-[11px] font-bold ${tab === v && !moreOpen ? "text-[#0E6188]" : "text-[#8A989D]"}`}>
+            <Icon className="size-[22px]" />{label}
+            <i className={`mt-0.5 h-0.5 w-5 rounded-full ${tab === v && !moreOpen ? "bg-[#0E6188]" : "bg-transparent"}`} />
           </button>
         ))}
+        {(() => { const inMore = !MOBILE_MAIN.includes(tab); const cur = TABS.find((t) => t.v === tab); return (
+          <button type="button" onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen} className={`flex flex-col items-center gap-0.5 pb-1.5 pt-2 text-[11px] font-bold ${inMore || moreOpen ? "text-[#0E6188]" : "text-[#8A989D]"}`}>
+            {inMore && cur && !moreOpen ? <cur.Icon className="size-[22px]" /> : <LayoutGrid className="size-[22px]" />}{inMore && cur && !moreOpen ? (cur.short ?? cur.label) : "更多"}
+            <i className={`mt-0.5 h-0.5 w-5 rounded-full ${inMore || moreOpen ? "bg-[#0E6188]" : "bg-transparent"}`} />
+          </button>
+        ); })()}
       </nav>
+
+      {moreOpen && (
+        <div className="fixed inset-0 z-30 bg-[#0A2C3A]/35 lg:hidden print:hidden" onClick={() => setMoreOpen(false)}>
+          <div className="absolute inset-x-0 rounded-t-3xl bg-white p-4 shadow-2xl" style={{ bottom: "calc(58px + env(safe-area-inset-bottom))" }} onClick={(e) => e.stopPropagation()}>
+            <div className="mb-2 flex items-center justify-between px-1"><p className="text-[15px] font-black text-[#0F2D3B]">更多</p><button type="button" onClick={() => setMoreOpen(false)} aria-label="關閉" className="p-1 text-[#8A989D]"><X className="size-5" /></button></div>
+            <div className="grid grid-cols-3 gap-2">
+              {TABS.filter((t) => !MOBILE_MAIN.includes(t.v)).map(({ v, label, Icon }) => (
+                <button key={v} type="button" onClick={() => { setTab(v); setMoreOpen(false); window.scrollTo({ top: 0 }); }}
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl border py-4 text-[14px] font-bold ${tab === v ? "border-[#0E6188] bg-[#F5F9FC] text-[#0E6188]" : "border-[#E3EAEF] text-[#0F2D3B]"}`}>
+                  <Icon className="size-6" />{label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 divide-y divide-[#EEF2F5] rounded-2xl border border-[#E3EAEF]">
+              {canInstallHere() && <button type="button" onClick={() => { setMoreOpen(false); setShowInstall(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><Smartphone className="size-5 text-[#0E6188]" />加到主畫面</button>}
+              <button type="button" onClick={() => { setMoreOpen(false); if (window.confirm("清除所有輸入？")) { setS(DEFAULT); setTab("grades"); } }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#8E3B3B]"><RotateCcw className="size-5" />重新開始（清除資料）</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {installSheet}
     </div>
   );
 }

@@ -15,7 +15,7 @@ export const STATUS: { v: EAppStatus; label: string; cls: string }[] = [
   { v: "offer", label: "有條件取錄", cls: "bg-[#E7F1E5] text-[#2F5B3E]" },
   { v: "deposit", label: "已留位", cls: "bg-[#0E6188] text-white" },
 ];
-type EP = { id: string; i: string; n: string; z?: string; lv: "HD" | "AD" | "BD"; ar: string; c?: string; fee?: string; dur?: string; req?: string; co?: string; u?: string; ss?: number };
+type EP = { id: string; i: string; n: string; z?: string; lv: "HD" | "AD" | "BD"; ar: string; c?: string; fee?: string; dur?: string; loc?: string; req?: string; co?: string; u?: string; ss?: number };
 const PROGS = EP.programmes as EP[];
 const AREAS: { v: string; label: string }[] = [
   { v: "all", label: "全部" }, { v: "health", label: "醫護" }, { v: "bus", label: "商業管理" }, { v: "it", label: "IT／電腦" }, { v: "soc", label: "社會科學" },
@@ -88,7 +88,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "mine" && (
         <div className="space-y-2">
-          {list.length === 0 && <FishSays>未有 E-APP 選擇！E-APP 首輪已經開咗，去「瀏覽課程」揀（有 300 幾個高級文憑、副學士、自資學士，包括 SSSDP 資助課程），搵唔到就喺下面自己加。早報早面試，當係一面 Shield。</FishSays>}
+          {list.length === 0 && <FishSays>未有 E-APP 選擇！E-APP 首輪已經開咗，去「瀏覽課程」揀（有 400 幾個高級文憑、副學士、自資學士，包括 SSSDP 資助課程），搵唔到就喺下面自己加。早報早面試，當係一面 Shield。</FishSays>}
           {list.map((c) => (
             <div key={c.id} className="rounded-2xl border border-[#0E6188]/10 bg-white p-3">
               <div className="flex items-start gap-2">
@@ -124,7 +124,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "browse" && (
         <div>
-          <p className="mb-2 text-sm text-[#506878]">2027/28 E-APP 課程目錄：{PROGS.length} 個課程（高級文憑、副學士、自資學士），其中 {PROGS.filter((p) => p.ss).length} 個係 SSSDP 資助高級文憑，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
+          <p className="mb-2 text-sm text-[#506878]">2027/28 E-APP 課程：{PROGS.length} 個（高級文憑、副學士、自資學士，包括 IVE／HKDI／HKIIT），其中 {PROGS.filter((p) => p.ss).length} 個係 SSSDP 資助高級文憑，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
           <div className="mb-2 grid gap-2 sm:grid-cols-[1fr_1fr]">
             <input value={kw} onChange={(e) => { setKw(e.target.value); setShown(40); }} placeholder="搵課程名，例如 Nursing、社工、AI"
               className="h-10 rounded-xl border border-[#0E6188]/15 bg-white px-3 text-[16px] text-[#0E6188] outline-none focus:border-[#1680B0] sm:text-sm" />
@@ -168,6 +168,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                 {open === p.id && (
                   <dl className="mt-2 space-y-1.5 border-t border-[#0E6188]/10 pt-2 text-[12px] leading-5 text-[#1E4A5F]">
                     {p.c && <div><dt className="inline font-bold">課程編號：</dt><dd className="inline">{p.c}</dd></div>}
+                    {p.loc && <div><dt className="inline font-bold">上課地點：</dt><dd className="inline">{p.loc}</dd></div>}
                     {p.fee && <div><dt className="inline font-bold">學費：</dt><dd className="inline">{p.fee}</dd></div>}
                     {p.req && <div><dt className="inline font-bold">入學要求：</dt><dd className="inline">{p.req}</dd></div>}
                     {p.co && <div><dt className="inline font-bold">有條件取錄：</dt><dd className="inline">{p.co}</dd></div>}
@@ -181,8 +182,8 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
           {progs.length > shown && (
             <button type="button" onClick={() => setShown(shown + 40)} className="mt-3 w-full rounded-xl border border-[#0E6188]/15 bg-white py-2.5 text-sm font-bold text-[#0E6188]">再睇多 {Math.min(40, progs.length - shown)} 個（仲有 {progs.length - shown} 個）</button>
           )}
-          <div className="mt-3"><FishSays>目錄未包括 <b>IVE／HKDI／HKIIT</b>（約 112 個課程）同 <b>UOW College</b>。想報呢啲，去 <ExtLink href="https://www.eapp.gov.hk/en/">E-APP</ExtLink> 或 <ExtLink href="https://www.vtc.edu.hk/admission/">VTC 入學網頁</ExtLink> 查，再用「我嘅選擇」入面嘅「自己加」。</FishSays></div>
-          <p className="mt-3 text-[11px] text-[#8A989D]">資料參考：E-APP 課程目錄（{EP.verified} 核對）、<ExtLink href={SD.url}>教育局 SSSDP 公布</ExtLink>、各院校網頁。學費、要求以院校最新公布為準。</p>
+          <div className="mt-3"><FishSays>IVE／HKDI／HKIIT 同 UOW College 嘅課程係由院校官網補返，學費同要求以院校最新公布為準。UOW 嘅自資學士未有收錄，想報可以喺「我嘅選擇」入面「自己加」。</FishSays></div>
+          <p className="mt-3 text-[11px] text-[#8A989D]">資料參考：E-APP 課程目錄（{EP.verified} 核對）、VTC 及 UOW 官網、<ExtLink href={SD.url}>教育局 SSSDP 公布</ExtLink>、各院校網頁。學費、要求以院校最新公布為準。</p>
         </div>
       )}
     </div>

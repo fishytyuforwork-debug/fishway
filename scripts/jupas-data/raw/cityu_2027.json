@@ -1,0 +1,1754 @@
+{
+ "_source": "CityUHK JUPAS score calculator data (cityu.edu.hk/admo/_static_json/_api_json, get-dse-calc-info/weight-info + hist-data), published programmes, fetched 2026-12-11. Formulas for 2027 entry; ref_2026 = 2026 intake re-scored with the 2027 formulas (CityU PDF dated 26 Nov 2026).",
+ "JS1000": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 28.0,
+   "lq": 26.5
+  }
+ },
+ "JS1001": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 29.5,
+   "lq": 28.5
+  }
+ },
+ "JS1002": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 23.0,
+   "lq": 23.0
+  }
+ },
+ "JS1005": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)",
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 22.0,
+   "lq": 22.0
+  }
+ },
+ "JS1007": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 25.5,
+   "lq": 25.0
+  }
+ },
+ "JS1012": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 24.5,
+   "lq": 24.5
+  }
+ },
+ "JS1013": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 23.5,
+   "lq": 23.0
+  }
+ },
+ "JS1014": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 23.5,
+   "lq": 23.0
+  }
+ },
+ "JS1017": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 23.0,
+   "lq": 23.0
+  }
+ },
+ "JS1018": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 24.5,
+   "lq": 23.5
+  }
+ },
+ "JS1019": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 23.5,
+   "lq": 23.5
+  }
+ },
+ "JS1026": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 23.0,
+   "lq": 22.5
+  }
+ },
+ "JS1027": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 22.0,
+   "lq": 22.0
+  }
+ },
+ "JS1040": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 25.0,
+   "lq": 24.5
+  }
+ },
+ "JS1041": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 25.0,
+   "lq": 24.5
+  }
+ },
+ "JS1042": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 25.5,
+   "lq": 23.5
+  }
+ },
+ "JS1043": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 25.5,
+   "lq": 25.0
+  }
+ },
+ "JS1044": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 23.5,
+   "lq": 23.0
+  }
+ },
+ "JS1050": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [
+   "Biology",
+   "Chemistry",
+   "Physics"
+  ],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Geography",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects (include at least one elective subject in Biology, Chemistry or Physics)",
+   "median": 29.5,
+   "lq": 29.5
+  }
+ },
+ "JS1051": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [
+   "Biology",
+   "Chemistry",
+   "Physics"
+  ],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Geography",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects (include at least one elective subject in Biology, Chemistry or Physics)",
+   "median": 30.5,
+   "lq": 29.5
+  }
+ },
+ "JS1052": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [
+   "Biology",
+   "Chemistry",
+   "Physics"
+  ],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Geography",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects (include at least one elective subject in Biology, Chemistry or Physics)",
+   "median": 30.5,
+   "lq": 29.5
+  }
+ },
+ "JS1053": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [
+   "Biology",
+   "Chemistry",
+   "Physics"
+  ],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Business, Accounting and Financial Studies",
+     "Business, Accounting and Financial Studies (Accounting)",
+     "Business, Accounting and Financial Studies (Business Management)",
+     "Chemistry",
+     "Economics",
+     "Geography",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects (include at least one elective subject in Biology, Chemistry or Physics)",
+   "median": 30.5,
+   "lq": 30.0
+  }
+ },
+ "JS1061": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 24.5,
+   "lq": 24.5
+  }
+ },
+ "JS1062": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 28.5,
+   "lq": 28.0
+  }
+ },
+ "JS1063": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": null,
+   "lq": null
+  }
+ },
+ "JS1070": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 30.0,
+   "lq": 29.5
+  }
+ },
+ "JS1071": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 28.0,
+   "lq": 27.0
+  }
+ },
+ "JS1072": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 27.0,
+   "lq": 26.5
+  }
+ },
+ "JS1074": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 27.5,
+   "lq": 27.0
+  }
+ },
+ "JS1102": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 25.0,
+   "lq": 25.0
+  }
+ },
+ "JS1103": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Chinese Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Chinese History",
+     "Chinese Literature",
+     "History",
+     "Visual Arts"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 29.0,
+   "lq": 28.0
+  }
+ },
+ "JS1104": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Literature in English"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 25.5,
+   "lq": 24.5
+  }
+ },
+ "JS1106": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Chinese Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 24.5,
+   "lq": 23.5
+  }
+ },
+ "JS1108": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 24.0,
+   "lq": 23.0
+  }
+ },
+ "JS1109": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Chinese Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 27.0,
+   "lq": 23.0
+  }
+ },
+ "JS1111": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 25.0,
+   "lq": 24.0
+  }
+ },
+ "JS1112": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 30.0,
+   "lq": 26.5
+  }
+ },
+ "JS1113": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 24.5,
+   "lq": 24.0
+  }
+ },
+ "JS1120": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Chinese Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": null,
+   "lq": null
+  }
+ },
+ "JS1123": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 24.5,
+   "lq": 24.0
+  }
+ },
+ "JS1200": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Chemistry",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "M1 (Calculus and Statistics)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 29.5,
+   "lq": 29.0
+  }
+ },
+ "JS1201": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English)",
+   "median": 28.5,
+   "lq": 27.5
+  }
+ },
+ "JS1202": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Chemistry"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 29.0,
+   "lq": 28.5
+  }
+ },
+ "JS1204": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 35.0,
+   "lq": 34.0
+  }
+ },
+ "JS1205": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 32.5,
+   "lq": 32.0
+  }
+ },
+ "JS1206": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "M2 (Algebra and Calculus)",
+     "M1 (Calculus and Statistics)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 32.0,
+   "lq": 30.5
+  }
+ },
+ "JS1207": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Chemistry",
+     "Design and Applied Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 31.0,
+   "lq": 30.5
+  }
+ },
+ "JS1208": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "M2 (Algebra and Calculus)",
+     "M1 (Calculus and Statistics)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 29.5,
+   "lq": 28.0
+  }
+ },
+ "JS1210": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include Mathematics)",
+   "median": 30.0,
+   "lq": 30.0
+  }
+ },
+ "JS1211": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": true,
+    "subjects": [
+     "Mathematics (Compulsory Part)",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Combined Science (Biology and Physics)",
+     "Combined Science (Chemistry and Biology)",
+     "Combined Science (Physics and Chemistry)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 32.5,
+   "lq": 31.5
+  }
+ },
+ "JS1216": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 23.0,
+   "lq": 22.0
+  }
+ },
+ "JS1217": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Information and Communication Technology"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 33.5,
+   "lq": 31.5
+  }
+ },
+ "JS1218": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 33.0,
+   "lq": 32.5
+  }
+ },
+ "JS1219": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English and Mathematics)",
+   "median": 22.5,
+   "lq": 22.5
+  }
+ },
+ "JS1221": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "Best 5 subjects",
+   "median": 32.0,
+   "lq": 31.0
+  }
+ },
+ "JS1300": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Business, Accounting and Financial Studies",
+     "Business, Accounting and Financial Studies (Accounting)",
+     "Business, Accounting and Financial Studies (Business Management)",
+     "Design and Applied Technology",
+     "Information and Communication Technology"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 43.0,
+   "lq": 34.5
+  }
+ },
+ "JS1801": {
+  "mode": "best5",
+  "maths_as_one": false,
+  "include": [
+   "English Language",
+   "Mathematics (Compulsory Part)",
+   "Biology",
+   "Chemistry"
+  ],
+  "include_one_of": [],
+  "weights": [],
+  "ref_2026": {
+   "formula": "Best 5 subjects (include English, Mathematics, Biology and Chemistry)",
+   "median": 35.0,
+   "lq": 33.5
+  }
+ },
+ "JS1805": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Business, Accounting and Financial Studies",
+     "Business, Accounting and Financial Studies (Accounting)",
+     "Business, Accounting and Financial Studies (Business Management)",
+     "Design and Applied Technology",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 33.0,
+   "lq": 32.5
+  }
+ },
+ "JS1806": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Business, Accounting and Financial Studies",
+     "Business, Accounting and Financial Studies (Accounting)",
+     "Business, Accounting and Financial Studies (Business Management)",
+     "Design and Applied Technology",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 30.0,
+   "lq": 29.5
+  }
+ },
+ "JS1807": {
+  "mode": "best3plus2",
+  "maths_as_one": false,
+  "include": [],
+  "include_one_of": [],
+  "weights": [
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "English Language"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Mathematics (Compulsory Part)"
+    ]
+   },
+   {
+    "w": 1.5,
+    "best_one_only": false,
+    "subjects": [
+     "Biology",
+     "Chemistry"
+    ]
+   },
+   {
+    "w": 1.25,
+    "best_one_only": false,
+    "subjects": [
+     "Business, Accounting and Financial Studies",
+     "Business, Accounting and Financial Studies (Accounting)",
+     "Business, Accounting and Financial Studies (Business Management)",
+     "Design and Applied Technology",
+     "Information and Communication Technology",
+     "M1 (Calculus and Statistics)",
+     "M2 (Algebra and Calculus)",
+     "Physics"
+    ]
+   }
+  ],
+  "ref_2026": {
+   "formula": "3 core + 2 elective subjects",
+   "median": 34.5,
+   "lq": 33.5
+  }
+ }
+}

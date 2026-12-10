@@ -1,6 +1,6 @@
 import json,re,sys,collections,os
 """JUPASCal Unified Data → client/src/data/programmes.json
-用法：python3 convert_jupascal.py <jupascal_unified.json> <out programmes.json> <cuhk_weights.json> [scores_overrides.json]
+用法：python3 convert_jupascal.py <jupascal_unified.json> <out programmes.json> <cuhk_weights.json> [scores_overrides.json] [cityu_2027.json]
 interview_translations.json 要放喺 jupascal_unified.json 同一個資料夾。平時唔使直接行：用 update_all.py。
 """
 SRC=sys.argv[1]; OUT=sys.argv[2]; CU27=sys.argv[3]
@@ -14,7 +14,7 @@ NAME=[('combined science','CSCI'),('integrated science','ISCI'),('mathematics ex
 CATA={k for _,k in NAME}
 def key(n):
   l=n.lower()
-  if l.startswith('mathematics extended') or 'module 1' in l or 'module 2' in l: return 'M1M2'
+  if l.startswith('mathematics extended') or 'module 1' in l or 'module 2' in l or l.startswith('m1 (') or l.startswith('m2 ('): return 'M1M2'
   for nm,k in NAME:
     if l.startswith(nm) or l==nm: return k
   return None
@@ -57,6 +57,28 @@ def tr(t):
   return TR.get(t.strip().lower(), t)
 import os
 OVR=json.load(open(sys.argv[4])) if len(sys.argv)>4 and os.path.exists(sys.argv[4]) else {}
+# 城大新一年計分方法（城大 JUPAS 計分機資料），有就取代 JUPASCal 舊公式，並用城大用新方法重計嘅參考分數
+C27=json.load(open(sys.argv[5])) if len(sys.argv)>5 and os.path.exists(sys.argv[5]) else {}
+def cityu_formula(c):
+  f={'scale':'85','n':5}; must=[]
+  if c['mode']=='best3plus2': must+=[['CHI'],['ENG'],['MATH']]
+  for z in c.get('include',[]):
+    k=key(z)
+    if k and [k] not in must: must.append([k])
+  one=sorted({key(z) for z in c.get('include_one_of',[]) if key(z)})
+  if one: must.append(one)
+  w={}; g=[]
+  for grp in c.get('weights',[]):
+    ks=sorted({key(z) for z in grp['subjects'] if key(z)})
+    if not ks or grp['w']<=1: continue
+    if grp.get('best_one_only'): g.append([ks,grp['w'],1])
+    else:
+      for k in ks: w[k]=max(w.get(k,1),grp['w'])
+  if must: f['must']=must
+  if w: f['w']=w
+  if g: f['g']=g
+  if c.get('maths_as_one'): f['xm']=1
+  return f
 out=[];stats=collections.Counter()
 for x in d:
   inst=x['institution']; code=x['jupas_code']
@@ -116,6 +138,12 @@ for x in d:
     ha=x.get('max_achievable_score')
     if ha: f['ha_w']=round(ha/1.05/8.5,4)
   sc=x['scores_2025']; m,l,q=sc.get('median'),sc.get('lq'),sc.get('uq'); year=2025
+  if u=='CityU' and code in C27:
+    c27=C27[code]; f=cityu_formula(c27); calc='exact'; stats['cityu27']+=1
+    r=c27.get('ref_2026') or {}
+    if r.get('median') is not None and r.get('lq') is not None: m,l,q,year=r['median'],r['lq'],None,2026
+    else: m=l=q=None
+    note.append('2027 城大新計分方法；分數係 2026 收生用新方法重計')
   if code in OVR:
     o=OVR[code]; m,l,q,year=o['m'],o['l'],o.get('q'),o.get('y',2026)
   if u=='HKBU': calc='profile'; note.append(f"官方平均加權分 {sc.get('mean')}；Median／LQ 由收生學生科目等級推算")

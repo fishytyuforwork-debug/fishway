@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Heart } from "lucide-react";
-import { applyScenario, naTags, rainyDesc } from "@/lib/pathway/engine";
+import { applyScenario, naTags, rainyDesc, retakeNote } from "@/lib/pathway/engine";
 import { ProgrammeCard } from "./DreamReality";
 import { checkProgramme, fmt, PROGRAMME_MAP, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { uniName } from "@/lib/pathway/subjects";
@@ -46,6 +46,10 @@ export function bandChecks(st: Student, list: string[], happy: string[]) {
   out.push({ ok: !cs.slice(3).some((c) => c.p.u === "HKU" || c.p.u === "CUHK"), text: "冇將 HKU／CUHK 放喺 Band B 或之後（佢哋通常唔會收 Band A 以外）" });
   out.push({ ok: BC.some((c) => c.p.ss || c.p.u === "HKMU"), text: "Band B–C 有 SSSDP／HKMU 呢類收分較有彈性嘅選擇" });
   out.push({ ok: list.length > 0 && list.every((c) => happy.includes(c)), text: "每一個 choice 都剔咗「甘心讀」——Band C–E 都唔可以亂填" });
+  if (st.retake) {
+    const hc = cs.filter((c) => c.p.u === "HKU" || c.p.u === "CUHK");
+    if (hc.length) out.push({ ok: false, text: `你係重考生：${hc.length} 個港大／中大 choice 用多屆成績可能扣分（港大重考科扣 10%，中大部分課程會調整）。計分要預留位` });
+  }
   const preIv = cs.slice(0, 6).filter((c) => naTags(c.p).some((n) => n.pre));
   if (preIv.length) out.push({ ok: false, text: `Band A–B 有 ${preIv.length} 個課程有放榜前面試／作品集（${preIv.map((c) => c.p.c).join("、")}）：留意 email，及早準備` });
   return { cs, checks: out };
@@ -94,7 +98,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
                     <span className="w-7 font-mono text-xs font-bold text-[#1680B0]">{b.b}{i - b.from + 1}</span>
                     <button type="button" onClick={() => setOpen(open === c.p.c ? null : c.p.c)} className="min-w-0 flex-1 text-left">
                       <p className="flex items-center gap-1 text-sm font-semibold text-[#0F2D3B]"><span className="truncate">{c.p.z || c.p.t}</span><ChevronDown className={`size-3.5 shrink-0 text-[#8A989D] transition ${open === c.p.c ? "rotate-180" : ""}`} /></p>
-                      <p className="text-[11px] text-[#6B7C88]">{uniName(c.p)} · {c.p.c} · 你 {fmt(c.score)} / M {fmt(c.p.m)}{naTags(c.p).length > 0 && <span className="ml-1.5 rounded-full bg-[#E0EFF6] px-1.5 py-0.5 font-bold text-[#0E6188]">🎤 {naTags(c.p)[0].label}</span>}</p>
+                      <p className="text-[11px] text-[#6B7C88]">{uniName(c.p)} · {c.p.c} · 你 {fmt(c.score)} / M {fmt(c.p.m)}{naTags(c.p).length > 0 && <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#E0EFF6] px-1.5 py-0.5 font-bold text-[#0E6188]">🎤 {naTags(c.p)[0].label}</span>}{st.retake && retakeNote(c.p) && <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#FBEBDD] px-1.5 py-0.5 font-bold text-[#A4581F]">🔁 {retakeNote(c.p)!.short}</span>}</p>
                     </button>
                     <VerdictPill v={c.verdict} label={VERDICT_LABEL[c.verdict].split(" ")[0]} />
                     <button type="button" onClick={() => toggle(c.p.c)} aria-label="甘心讀" title="甘心讀"
@@ -104,7 +108,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
                       <button type="button" onClick={() => move(i, 1)} aria-label="下移" className="text-[#8A989D] hover:text-[#0E6188]"><ArrowDown className="size-4" /></button>
                     </div>
                   </div>
-                  {open === c.p.c && <div className="mt-2"><ProgrammeCard c={c} rainy={checkProgramme(c.p, rainy)} onRemove={() => { setList(list.filter((x) => x !== c.p.c)); setOpen(null); }} /></div>}
+                  {open === c.p.c && <div className="mt-2"><ProgrammeCard c={c} rainy={checkProgramme(c.p, rainy)} retake={st.retake} onRemove={() => { setList(list.filter((x) => x !== c.p.c)); setOpen(null); }} /></div>}
                   </div>
                 );
               })}

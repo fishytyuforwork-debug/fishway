@@ -32,7 +32,7 @@ JUPASCal 每年更新後重新跑一次就得。版權聲明見 `client/src/data
 
 ```bash
 cd scripts/jupas-data
-python3 convert_eapp.py raw/eapp_programmes_2027_28.json ../../client/src/data/sssdp_subdegree_2027.json ../../client/src/data/eapp_programmes.json
+python3 convert_eapp.py raw/eapp_programmes_2027_28.json ../../client/src/data/sssdp_subdegree_2027.json ../../client/src/data/eapp_programmes.json raw/eapp_gapfill_vtc_uow_2027_28.json
 ```
 會自動配對 SSSDP 資助課程（顯示資助學額），目錄冇收錄嘅 SSSDP 課程都會補返入去。
-已知缺口：VTC IVE／HKDI／HKIIT（112 個）同 UOW College 未有逐個課程資料——App 會叫學生去 E-APP／VTC 網頁查。
+目錄冇逐個課程嘅 VTC（112 個高級文憑）同 UOW（22 個副學士／高級文憑）由院校官網補返，放喺 `raw/eapp_gapfill_vtc_uow_2027_28.json`（第四個參數）。每年 VTC 更新課程表時，重新整理呢個檔。UOW 自資學士未收錄。

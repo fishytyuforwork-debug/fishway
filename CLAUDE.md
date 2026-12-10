@@ -33,7 +33,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
   - `programmes.json`: 422 JUPAS programmes with formulas, LQ/M/UQ and interview info. Built from JUPASCal (MIT; keep `THIRD_PARTY_NOTICES.md`).
   - `scores_2026_overrides.json`: 2026 scores for HKU, HKMU and PolyU. The other universities still use 2025 scores.
   - `admissions_2027.json`: 2027 JUPAS and E-APP dates and rules.
-  - `eapp_programmes.json`: 314 E-APP programmes. IVE/HKDI/HKIIT and UOW are missing.
+  - `eapp_programmes.json`: 448 E-APP programmes: the E-APP catalogue plus VTC (112) and UOW sub-degrees (22) from `raw/eapp_gapfill_vtc_uow_2027_28.json`. UOW Year-1 bachelors are not included yet.
   - `sssdp_subdegree_2027.json`: 35 SSSDP-funded higher diplomas.
 - `scripts/jupas-data/`: converters and raw source files. The README has the yearly update steps.
 

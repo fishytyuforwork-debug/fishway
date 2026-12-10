@@ -19,6 +19,7 @@ export type SharePlan = {
   h?: string[];         // 甘心讀
   e?: { i: string; t: string; st: string; s?: 1 }[]; // E-APP
   src?: string;         // 成績來源
+  iv?: { t: string; i: string; d: string; tm?: string; m?: string; p?: string }[]; // 面試
 };
 
 function b64urlEncode(str: string): string {

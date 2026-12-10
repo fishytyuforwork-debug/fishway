@@ -37,7 +37,7 @@ export default function ImportPdf({ list, setList, onClose }: { list: string[]; 
       <div className="max-h-[88vh] w-full max-w-[560px] overflow-y-auto rounded-t-[24px] bg-[#F3F9FC] p-5 sm:rounded-[24px]" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl font-semibold text-[#0E6188]">匯入我嘅 JUPAS 排位</h2>
+            <h2 className="text-xl font-black tracking-tight text-[#0F2D3B]">匯入我嘅 JUPAS 排位</h2>
             <p className="mt-1 text-[13px] leading-5 text-[#506878]">上載 JUPAS 系統列印出嚟嘅 Programme Choices PDF，或者任何列有 JUPAS Code 嘅 PDF（例如學校／JUPASCal 表格）。會按 PDF 入面嘅次序排。</p>
           </div>
           <button type="button" onClick={onClose} aria-label="關閉" className="rounded-lg p-1.5 text-[#8A989D] hover:bg-white"><X className="size-4" /></button>

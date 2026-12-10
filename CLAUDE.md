@@ -33,7 +33,7 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 
 ## Layout
 - `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.
-- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), ResultsDay.tsx (放榜 tab: real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
+- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), Schedule.tsx (日程 tab: segments 面試 = Interviews.tsx, 放榜 = ResultsDay.tsx), Interviews.tsx (interview planner: date/time/mode/place, countdown, prep checklist, .ics), ResultsDay.tsx (real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
 - `client/src/lib/pathway/`:
   - engine.ts: scoring, verdicts, Sunny/Rainy scenarios, interview tags.
   - subjects.ts: labels.
@@ -56,8 +56,17 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 - Rainy Day drops only the subjects the student marks as 冇把握 (`drops`). If none are marked, it drops every subject by one level.
 - Scores are reference only. Never write anything that reads like an admission guarantee.
 
-## Brand
-Ocean #1680B0, deep #0E6188, cyan #3FC1D6, navy #0A2C3A, text #0F2D3B, page background #F3F9FC. Assets are in `client/public/brand/`.
+## Brand and design
+Editorial look, modelled on the Non JUPAS 資訊頻道 site Fish liked: white page, big bold black titles, thin borders, one accent colour.
+- Colours: accent deep #0E6188 (buttons, active nav, links), ocean #1680B0 (small labels), cyan #3FC1D6, navy #0A2C3A, text #0F2D3B, muted #4E6674/#5B6F7C, borders #E3EAEF (inputs #D7E2E9), tinted panels #F5F9FC.
+- Type: Noto Sans TC only (no serif). Page titles use `<PageTitle crumb title sub action>` (30px mobile / 40px desktop, weight 900). Card headings are 17px/900.
+- Components in `ui.tsx`:
+  - `Card`: white, 1px border, rounded-2xl, no shadow.
+  - `Seg`: tinted track, white active tab.
+  - `Notice` and `FishSays`: tinted panel with a 3px accent top border.
+- Buttons: solid pill `rounded-full bg-[#0E6188]`, or outline pill `border-[#D7E2E9]`.
+- Shell: sticky top header with text-link nav on desktop (active link plus a 3px underline), bottom tab bar on phones, full-width tinted footer band.
+- Assets are in `client/public/brand/`.
 
 ## Data the owner maintains
 Fish updates the data himself every year (`docs/YEARLY_UPDATE.md`): he replaces files in `scripts/jupas-data/raw/`, runs `pnpm data:update`, and opens a `data/…` PR with the script's summary pasted in. When he sends new JSON or PDFs, put them into `raw/` in the same format and run the script; don't hand-edit the generated JSON. SSSDP sub-degrees are applied for through E-APP or the institutions, **not** JUPAS.

@@ -1,7 +1,7 @@
 /**
  * 升學研究室全域樣式：紙本編輯感、檔案墨藍與節制的互動，避免通用 SaaS 外觀。
  */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -19,9 +19,9 @@
 }
 
 :root {
-  --background: #F7F4EE;
-  --foreground: #183045;
-  --border: rgba(23, 63, 115, 0.12);
+  --background: #FFFFFF;
+  --foreground: #0F2D3B;
+  --border: #E3EAEF;
   --ring: #173F73;
 }
 

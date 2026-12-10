@@ -87,20 +87,24 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
   return (
     <div className="space-y-4">
       {/* Countdown */}
-      <div className="rounded-[22px] bg-gradient-to-br from-[#0E6188] to-[#1680B0] p-5 text-white shadow">
-        <p className="text-[12px] font-bold tracking-wide text-white/70">放榜模式 · Results Day</p>
-        <h1 className="mt-1 font-serif text-[26px] font-semibold leading-tight">
-          {days > 0 ? <>距離 DSE 放榜仲有 <span className="text-[#9FE6F2]">{days}</span> 日</> : days === 0 ? "今日放榜！" : `放榜後第 ${-days} 日`}
-        </h1>
-        <p className="mt-1 text-[13px] text-white/80">{RESULTS_DAY.getFullYear()} 年 {RESULTS_DAY.getMonth() + 1} 月 {RESULTS_DAY.getDate()} 日。{days > 0 ? "而家可以用預估成績預演一次，到時一入真成績就知點做。" : "一步一步嚟：入成績 → 睇三大選擇 → 跟死線做嘢。"}</p>
-        <button type="button" onClick={() => addCal()} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-sm font-bold text-[#0E6188]"><CalendarPlus className="size-4" />全部死線加入日曆（有提醒）</button>
-        {msg && <p className="mt-2 text-[12px] text-white/90">{msg}</p>}
-      </div>
+      <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#E3EAEF] bg-white p-5">
+        <div className="grid min-w-[88px] place-items-center rounded-2xl bg-[#0E6188] px-3 py-3 text-white">
+          <span className="text-[11px] font-bold text-white/75">{days > 0 ? "仲有" : days === 0 ? "就係" : "已過"}</span>
+          <span className="text-[38px] font-black leading-none">{days === 0 ? "今日" : Math.abs(days)}</span>
+          {days !== 0 && <span className="text-[11px] font-bold text-white/75">日</span>}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] font-bold text-[#1680B0]">DSE 放榜 · {RESULTS_DAY.getFullYear()} 年 {RESULTS_DAY.getMonth() + 1} 月 {RESULTS_DAY.getDate()} 日</p>
+          <p className="mt-1 text-[14px] leading-6 text-[#4E6674]">{days > 0 ? "而家可以用預估成績預演一次，到時一入真成績就知點做。" : "一步一步嚟：入成績 → 睇三大選擇 → 跟死線做嘢。"}</p>
+          <button type="button" onClick={() => addCal()} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#0E6188] px-4 py-2 text-[13px] font-bold text-white"><CalendarPlus className="size-4" />全部死線加入日曆</button>
+          {msg && <p className="mt-2 text-[12px] text-[#2F6B45]">{msg}</p>}
+        </div>
+      </section>
 
       {/* Step 1: real results */}
       <Card className="!p-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-bold text-[#0F2D3B]">① 真成績 {actual && <span className="ml-1 text-[12px] font-semibold text-[#6B7C88]">Best 5：{best5Raw(actual)}（預估 {best5Raw(st.grades)}）</span>}</p>
+          <p className="text-[17px] font-black text-[#0F2D3B]">① 真成績 {actual && <span className="ml-1 text-[12px] font-semibold text-[#6B7C88]">Best 5：{best5Raw(actual)}（預估 {best5Raw(st.grades)}）</span>}</p>
           {actual && !editing && <button type="button" onClick={() => setEditing(true)} className="text-[12px] font-bold text-[#1680B0]">改</button>}
         </div>
         {editing ? (
@@ -125,12 +129,12 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
 
       {/* Step 2: three choices */}
       <div>
-        <p className="mb-2 px-1 text-sm font-bold text-[#0F2D3B]">② 三大選擇</p>
+        <h2 className="mb-3 text-[20px] font-black tracking-tight text-[#0F2D3B]">② 三大選擇</h2>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
           {/* JUPAS */}
           <Card className="min-w-0 !p-4">
             <p className="text-[11px] font-bold text-[#1680B0]">Plan A · 衝 JUPAS</p>
-            <p className="mt-0.5 text-[15px] font-bold text-[#0F2D3B]">改 choice（{fmtDateTime(new Date(POST.start))} – {fmtDateTime(new Date(POST.end))}）</p>
+            <p className="mt-0.5 text-[17px] font-black text-[#0F2D3B]">改 choice（{fmtDateTime(new Date(POST.start))} – {fmtDateTime(new Date(POST.end))}）</p>
             <p className="mt-1 text-[12px] text-[#506878]">{rows.length ? `${rows.length} 個 choice 入面，${okAll} 個仍然夠 LQ 或以上；Band A 有 ${safeA} 個較有把握。` : "未排 JUPAS choice。"}</p>
             <ul className="mt-2 divide-y divide-[#0E6188]/8">
               {rows.slice(0, 6).map((r, i) => {
@@ -167,7 +171,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
           {/* E-APP */}
           <Card className="min-w-0 !p-4">
             <p className="text-[11px] font-bold text-[#1680B0]">Plan B · 穩 E-APP／副學位</p>
-            <p className="mt-0.5 text-[15px] font-bold text-[#0F2D3B]">接 offer、交留位費</p>
+            <p className="mt-0.5 text-[17px] font-black text-[#0F2D3B]">接 offer、交留位費</p>
             <div className="mt-1 flex items-center gap-2 text-[12px] text-[#506878]"><PathBadge s={P("subdeg").status} />{P("subdeg").title}</div>
             <ul className="mt-2 space-y-1">
               {eapp.length === 0 && <li className="text-[12px] text-[#6B7C88]">未有 E-APP 選擇。放榜後好多院校仲有位，可以直接向院校報名。</li>}
@@ -186,7 +190,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
           {/* Other routes */}
           <Card className="min-w-0 !p-4">
             <p className="text-[11px] font-bold text-[#1680B0]">Plan C · 其他出路</p>
-            <p className="mt-0.5 text-[15px] font-bold text-[#0F2D3B]">內地、台灣、海外、重讀</p>
+            <p className="mt-0.5 text-[17px] font-black text-[#0F2D3B]">內地、台灣、海外、重讀</p>
             <ul className="mt-2 space-y-2">
               {(["mainland", "taiwan", "overseas", "dfs"] as const).map((k) => (
                 <li key={k} className="text-[12px] leading-5"><div className="flex items-center gap-2"><PathBadge s={P(k).status} /><b className="text-[#0F2D3B]">{P(k).title}</b></div><p className="mt-0.5 text-[#506878]">{P(k).detail}</p></li>
@@ -200,7 +204,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
 
       {/* Step 3: deadlines */}
       <Card className="!p-4">
-        <p className="text-sm font-bold text-[#0F2D3B]">③ 放榜死線</p>
+        <p className="text-[17px] font-black text-[#0F2D3B]">③ 放榜死線</p>
         <ul className="mt-2 space-y-2">
           {RESULTS_EVENTS.map((e) => {
             const past = +(e.end ?? e.start) < +now;
@@ -218,7 +222,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
 
       {/* Checklist */}
       <Card className="!p-4">
-        <p className="text-sm font-bold text-[#0F2D3B]">放榜日清單 <span className="text-[12px] font-semibold text-[#6B7C88]">{done.length}/{RD_CHECKS.length}</span></p>
+        <p className="text-[17px] font-black text-[#0F2D3B]">放榜日清單 <span className="text-[12px] font-semibold text-[#6B7C88]">{done.length}/{RD_CHECKS.length}</span></p>
         <ul className="mt-2 space-y-1">
           {RD_CHECKS.map((c) => (
             <li key={c.id}>

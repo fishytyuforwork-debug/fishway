@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, Plus, Trash2 } from "lucide-react";
-import SD from "@/data/sssdp_subdegree_2027.json";
+import SD from "@/data/sssdp_subdegree.json";
 import EP from "@/data/eapp_programmes.json";
 import { pathways, type Student } from "@/lib/pathway/engine";
 import { EAPP_INSTITUTIONS, EAPP_MAIN_END, fmtDate } from "@/lib/pathway/dates";

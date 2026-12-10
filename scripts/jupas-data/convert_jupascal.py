@@ -1,7 +1,10 @@
-import json,re,sys,collections
-SRC=sys.argv[1]; OUT=sys.argv[2]; MINE=sys.argv[3]; CU27=sys.argv[4]
+import json,re,sys,collections,os
+"""JUPASCal Unified Data → client/src/data/programmes.json
+用法：python3 convert_jupascal.py <jupascal_unified.json> <out programmes.json> <cuhk_weights.json> [scores_overrides.json]
+interview_translations.json 要放喺 jupascal_unified.json 同一個資料夾。平時唔使直接行：用 update_all.py。
+"""
+SRC=sys.argv[1]; OUT=sys.argv[2]; CU27=sys.argv[3]
 d=json.load(open(SRC))
-mine={x['c']:x for x in json.load(open(MINE))}
 NAME=[('combined science','CSCI'),('integrated science','ISCI'),('mathematics extended','M1M2'),('module 1','M1M2'),('module 2','M1M2'),
  ('mathematics','MATH'),('chinese history','CHIST'),('chinese literature','CLIT'),('chinese language','CHI'),('english language','ENG'),
  ('literature in english','ELIT'),('biology','BIO'),('chemistry','CHEM'),('physics','PHY'),('economics','ECON'),
@@ -49,8 +52,11 @@ def sssdp_uni(name):
   return (m.group(1).strip(),m.group(2).strip()) if m else ('SSSDP',name)
 # CUHK 2027 changed codes
 cu27=json.load(open(CU27))
+TR=json.load(open(os.path.join(os.path.dirname(SRC),'interview_translations.json')))
+def tr(t):
+  return TR.get(t.strip().lower(), t)
 import os
-OVR=json.load(open(sys.argv[5])) if len(sys.argv)>5 and os.path.exists(sys.argv[5]) else {}
+OVR=json.load(open(sys.argv[4])) if len(sys.argv)>4 and os.path.exists(sys.argv[4]) else {}
 out=[];stats=collections.Counter()
 for x in d:
   inst=x['institution']; code=x['jupas_code']
@@ -110,7 +116,6 @@ for x in d:
     ha=x.get('max_achievable_score')
     if ha: f['ha_w']=round(ha/1.05/8.5,4)
   sc=x['scores_2025']; m,l,q=sc.get('median'),sc.get('lq'),sc.get('uq'); year=2025
-  if u=='PolyU' and code in mine: m,l,q,year=mine[code]['m'],mine[code]['l'],None,2026
   if code in OVR:
     o=OVR[code]; m,l,q,year=o['m'],o['l'],o.get('q'),o.get('y',2026)
   if u=='HKBU': calc='profile'; note.append(f"官方平均加權分 {sc.get('mean')}；Median／LQ 由收生學生科目等級推算")
@@ -133,7 +138,13 @@ for x in d:
     if subs or g>3: el.append({'s':subs,'g':g})
   if el: rq['el']=el
   fd=fields(title)
-  rec={'u':u,'c':code,'t':title,'z':zh,'f':f,'m':m,'l':l,'q':q,'y':year,'k':calc,'rq':rq or None,'fd':fd or None}
+  na=[]
+  for it in x.get('non_academic') or []:
+    e={'t':it.get('type'),'tm':it.get('timing')}
+    if it.get('before'): e['b']=tr(it['before'])[:140]
+    if it.get('after'): e['a']=tr(it['after'])[:140]
+    na.append({k:v for k,v in e.items() if v})
+  rec={'u':u,'c':code,'t':title,'z':zh,'f':f,'m':m,'l':l,'q':q,'y':year,'k':calc,'rq':rq or None,'fd':fd or None,'na':na or None}
   if prov: rec['pv']=prov
   if ss: rec['ss']=1
   if note: rec['n']='；'.join(note)

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Card, ExtLink, FishSays } from "./ui";
 import PathwayMap from "./PathwayMap";
 import type { Student } from "@/lib/pathway/engine";
-import A from "@/data/admissions_2027.json";
+import A from "@/data/admissions.json";
 
 const d = (iso: string) => { const [y, m, dd] = iso.slice(0, 10).split("-"); return `${+dd}/${+m}/${y}`; };
 const t = (iso: string) => iso.length > 10 ? ` ${iso.slice(11, 16)}` : "";

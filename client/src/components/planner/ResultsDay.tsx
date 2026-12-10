@@ -10,7 +10,7 @@ import { saveFile } from "@/lib/pathway/pdf";
 import { bandLabel } from "./BandPlanner";
 import { STATUS, type EAppChoice } from "./EAppTab";
 import { Card, FishSays, PathBadge, VerdictPill } from "./ui";
-import A from "@/data/admissions_2027.json";
+import A from "@/data/admissions.json";
 
 const POST = A.jupas.programme_choices.post_results_modification_period;
 const RANK = { sunny: 0, edge: 1, rainy: 2, danger: 3, nodata: 4, blocked: 5 } as const;

@@ -50,3 +50,11 @@ export const RESULTS_EVENTS: ResultsEvent[] = [
 ].sort((a, b) => +a.start - +b.start) as ResultsEvent[];
 export const fmtDateTime = (d: Date) => `${d.getDate()}/${d.getMonth() + 1} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 function pad2(n: number) { return String(n).padStart(2, "0"); }
+
+/** 全部 JUPAS／E-APP／DSE 死線（未過嘅），俾「加入日曆」用 */
+export function deadlineEvents(now = new Date()) {
+  return DEADLINES.filter((d) => +d.date >= +now).map((d, i) => ({
+    id: `dl-${i}-${+d.date}`, title: `${d.tag}｜${d.label}`, start: new Date(+d.date - 30 * 60000), end: d.date,
+    note: "時間以 JUPAS／E-APP 官方公布為準。魚路 Fishway 提你：唔好踩線！", alarms: ["-P3D", "-P1D"],
+  }));
+}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { ChevronDown, Plus, Trash2 } from "lucide-react";
 import SD from "@/data/sssdp_subdegree_2027.json";
+import EP from "@/data/eapp_programmes.json";
 import { pathways, type Student } from "@/lib/pathway/engine";
 import { EAPP_INSTITUTIONS, EAPP_MAIN_END, fmtDate } from "@/lib/pathway/dates";
 import { Card, ExtLink, FishSays, Seg } from "./ui";
@@ -14,11 +15,25 @@ export const STATUS: { v: EAppStatus; label: string; cls: string }[] = [
   { v: "offer", label: "有條件取錄", cls: "bg-[#E7F1E5] text-[#2F5B3E]" },
   { v: "deposit", label: "已留位", cls: "bg-[#0E6188] text-white" },
 ];
+type EP = { id: string; i: string; n: string; z?: string; lv: "HD" | "AD" | "BD"; ar: string; c?: string; fee?: string; dur?: string; req?: string; co?: string; u?: string; ss?: number };
+const PROGS = EP.programmes as EP[];
 const AREAS: { v: string; label: string }[] = [
-  { v: "all", label: "全部" }, { v: "health", label: "護理／醫護" }, { v: "it", label: "IT／AI" }, { v: "sport", label: "運動" },
-  { v: "tourism", label: "旅遊酒店" }, { v: "design", label: "設計媒體" }, { v: "testing", label: "食品／檢測" }, { v: "eng", label: "工程" },
+  { v: "all", label: "全部" }, { v: "health", label: "醫護" }, { v: "bus", label: "商業管理" }, { v: "it", label: "IT／電腦" }, { v: "soc", label: "社會科學" },
+  { v: "art", label: "藝術設計" }, { v: "media", label: "傳理媒體" }, { v: "lang", label: "語言" }, { v: "edu", label: "教育" }, { v: "eng", label: "工程" },
+  { v: "serv", label: "旅遊酒店運動" }, { v: "sci", label: "科學" }, { v: "hum", label: "人文" }, { v: "law", label: "法律" }, { v: "arch", label: "建築" },
 ];
-const short = (i: string) => i.replace(/\s*\(.*\)$/, "").replace("HKU SPACE Po Leung Kuk Stanley Ho Community College", "HKU SPACE 保良局何鴻燊社區書院").replace("Hong Kong Metropolitan University", "都大 HKMU").replace("Saint Francis University", "聖方濟各大學").replace("Tung Wah College", "東華學院").replace("HKCT Institute of Higher Education", "港專 HKCT");
+const LEVELS: { v: string; label: string }[] = [{ v: "all", label: "全部" }, { v: "HD", label: "高級文憑" }, { v: "AD", label: "副學士" }, { v: "BD", label: "自資學士" }, { v: "ss", label: "SSSDP 資助" }];
+const LV_LABEL = { HD: "高級文憑", AD: "副學士", BD: "學士" } as const;
+const SHORT: [RegExp, string][] = [
+  [/Gratia Christian/, "宏恩基督教學院"], [/HKBU College of International/, "浸大國際學院 CIE"], [/HKCT/, "港專 HKCT"], [/Po Leung Kuk Stanley Ho/, "HKU SPACE 保良局何鴻燊社區書院"],
+  [/Adventist/, "香港復臨學院"], [/HKBU School of Continuing/, "浸大持續教育學院 SCE"], [/Chu Hai/, "珠海學院"], [/College of Technology/, "香港專業進修學校"],
+  [/Institute of Technology/, "香港科技專上書院 HKIT"], [/Li Ka Shing School|Metropolitan/, "都大李嘉誠專業進修學院"], [/Nang Yan/, "能仁專上學院"], [/Shue Yan/, "樹仁大學"],
+  [/Lingnan Institute|Lingnan University - Lingnan/, "嶺大持續進修學院 LIFE"], [/Saint Francis/, "聖方濟各大學"], [/Continuing and Professional Studies/, "中大專業進修學院 CUSCS"],
+  [/Hang Seng/, "恒生大學"], [/Hong Kong Community College/, "理大 HKCC"], [/SPEED|Professional Education and Executive/, "理大 SPEED"],
+  [/HKU School of Professional/, "港大 HKU SPACE"], [/HKU SPACE Community College/, "HKU SPACE 社區書院"], [/Tung Wah/, "東華學院"], [/UOW/, "UOW College"],
+  [/IVE|HKDI|HKIIT/, "VTC IVE／HKDI／HKIIT"], [/THEi/, "VTC 才晉 THEi"], [/Yew Chung/, "耀中幼教學院"],
+];
+const short = (i: string) => SHORT.find(([r]) => r.test(i))?.[1] ?? i.replace(/\s*\(.*\)$/, "");
 
 export function eappChecks(st: Student, list: EAppChoice[]) {
   const ad = pathways(st).find((p) => p.key === "subdeg")!.status === "open";
@@ -36,13 +51,21 @@ export function eappChecks(st: Student, list: EAppChoice[]) {
 
 export default function EAppTab({ st, list, setList }: { st: Student; list: EAppChoice[]; setList: (l: EAppChoice[]) => void }) {
   const [area, setArea] = useState("all");
+  const [lv, setLv] = useState("all");
+  const [open, setOpen] = useState<string | null>(null);
   const [instF, setInstF] = useState("all");
   const [kw, setKw] = useState("");
   const [view, setView] = useState<"mine" | "browse">(list.length ? "mine" : "browse");
   const [inst, setInst] = useState(EAPP_INSTITUTIONS[0]);
   const [title, setTitle] = useState("");
-  const instList = useMemo(() => Array.from(new Set(SD.programmes.map((p) => p.i))), []);
-  const progs = useMemo(() => SD.programmes.filter((p) => (area === "all" || p.area === area) && (instF === "all" || p.i === instF) && (!kw.trim() || p.t.toLowerCase().includes(kw.trim().toLowerCase()))), [area, instF, kw]);
+  const instList = useMemo(() => Array.from(new Set(PROGS.map((p) => short(p.i)))).sort((a, b) => a.localeCompare(b, "zh-Hant")), []);
+  const progs = useMemo(() => {
+    const q = kw.trim().toLowerCase();
+    return PROGS.filter((p) => (area === "all" || p.ar === area) && (instF === "all" || short(p.i) === instF)
+      && (lv === "all" || (lv === "ss" ? !!p.ss : p.lv === lv))
+      && (!q || `${p.n} ${p.z ?? ""} ${p.c ?? ""}`.toLowerCase().includes(q)));
+  }, [area, instF, kw, lv]);
+  const [shown, setShown] = useState(40);
   const has = (id: string) => list.some((c) => c.id === id);
   const add = (c: EAppChoice) => !has(c.id) && setList([...list, c]);
   const checks = eappChecks(st, list);
@@ -65,7 +88,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "mine" && (
         <div className="space-y-2">
-          {list.length === 0 && <FishSays>未有 E-APP 選擇！E-APP 首輪已經開咗，去「瀏覽課程」加入 SSSDP 資助課程，或者喺下面自己加（例如 HKCC、HKU SPACE、CIE 嘅副學士）。早報早面試，當係一面 Shield。</FishSays>}
+          {list.length === 0 && <FishSays>未有 E-APP 選擇！E-APP 首輪已經開咗，去「瀏覽課程」揀（有 300 幾個高級文憑、副學士、自資學士，包括 SSSDP 資助課程），搵唔到就喺下面自己加。早報早面試，當係一面 Shield。</FishSays>}
           {list.map((c) => (
             <div key={c.id} className="rounded-2xl border border-[#0E6188]/10 bg-white p-3">
               <div className="flex items-start gap-2">
@@ -101,37 +124,65 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "browse" && (
         <div>
-          <p className="mb-2 text-sm text-[#506878]">2027/28 SSSDP 資助高級文憑：{SD.programmes.length} 個課程、{SD.programmes.reduce((a, p) => a + p.places, 0).toLocaleString()} 個資助學額。每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類），學費直接扣減。</p>
+          <p className="mb-2 text-sm text-[#506878]">2027/28 E-APP 課程目錄：{PROGS.length} 個課程（高級文憑、副學士、自資學士），其中 {PROGS.filter((p) => p.ss).length} 個係 SSSDP 資助高級文憑，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
           <div className="mb-2 grid gap-2 sm:grid-cols-[1fr_1fr]">
-            <input value={kw} onChange={(e) => setKw(e.target.value)} placeholder="搵課程名，例如 Nursing、Sport、AI"
+            <input value={kw} onChange={(e) => { setKw(e.target.value); setShown(40); }} placeholder="搵課程名，例如 Nursing、社工、AI"
               className="h-10 rounded-xl border border-[#0E6188]/15 bg-white px-3 text-[16px] text-[#0E6188] outline-none focus:border-[#1680B0] sm:text-sm" />
-            <select value={instF} onChange={(e) => setInstF(e.target.value)} className="h-10 min-w-0 rounded-xl border border-[#0E6188]/15 bg-white px-2 text-sm text-[#0E6188]">
+            <select value={instF} onChange={(e) => { setInstF(e.target.value); setShown(40); }} className="h-10 min-w-0 rounded-xl border border-[#0E6188]/15 bg-white px-2 text-sm text-[#0E6188]">
               <option value="all">所有院校</option>
-              {instList.map((i) => <option key={i} value={i}>{short(i)}</option>)}
+              {instList.map((i) => <option key={i} value={i}>{i}</option>)}
             </select>
+          </div>
+          <div className="mb-2 flex gap-1.5 overflow-x-auto pb-1">
+            {LEVELS.map((a) => (
+              <button key={a.v} type="button" onClick={() => { setLv(a.v); setShown(40); }}
+                className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${lv === a.v ? "bg-[#1680B0] text-white" : "bg-[#E0EFF6] text-[#0E6188]"}`}>{a.label}</button>
+            ))}
           </div>
           <div className="mb-3 flex gap-1.5 overflow-x-auto pb-1">
             {AREAS.map((a) => (
-              <button key={a.v} type="button" onClick={() => setArea(a.v)}
+              <button key={a.v} type="button" onClick={() => { setArea(a.v); setShown(40); }}
                 className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${area === a.v ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#0E6188]/15 bg-white text-[#0E6188]"}`}>{a.label}</button>
             ))}
           </div>
           <p className="mb-2 text-[12px] text-[#6B7C88]">{progs.length} 個課程</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid items-start gap-2 sm:grid-cols-2">
             {progs.length === 0 && <p className="text-sm text-[#6B7C88]">搵唔到，試吓其他院校或者範疇。</p>}
-            {progs.map((p) => (
-              <div key={p.id} className="flex items-center gap-3 rounded-2xl border border-[#0E6188]/10 bg-white p-3">
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold text-[#1680B0]">{short(p.i)}</p>
-                  <p className="text-sm font-semibold leading-snug text-[#0F2D3B]">{p.t.replace("Higher Diploma in ", "HD ")}</p>
-                  <p className="text-[11px] text-[#6B7C88]">{p.places} 個資助學額</p>
+            {progs.slice(0, shown).map((p) => (
+              <div key={p.id} className="rounded-2xl border border-[#0E6188]/10 bg-white p-3">
+                <div className="flex items-start gap-2">
+                  <button type="button" onClick={() => setOpen(open === p.id ? null : p.id)} className="min-w-0 flex-1 text-left">
+                    <p className="text-[11px] font-bold text-[#1680B0]">{short(p.i)}</p>
+                    <p className="text-sm font-semibold leading-snug text-[#0F2D3B]">{p.z || p.n}</p>
+                    {p.z && <p className="text-[11px] leading-4 text-[#6B7C88]">{p.n}</p>}
+                    <p className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7C88]">
+                      <span className="rounded-full bg-[#EAF5FA] px-1.5 py-0.5 font-bold text-[#0E6188]">{LV_LABEL[p.lv]}</span>
+                      {p.ss && <span className="rounded-full bg-[#E7F1E5] px-1.5 py-0.5 font-bold text-[#2F5B3E]">SSSDP {p.ss} 個資助學額</span>}
+                      {p.dur && <span>{p.dur}</span>}
+                      <ChevronDown className={`ml-auto size-3.5 transition ${open === p.id ? "rotate-180" : ""}`} />
+                    </p>
+                  </button>
+                  <button type="button" disabled={has(p.id)} onClick={() => add({ id: p.id, inst: p.i, title: p.z || p.n, status: "plan", sssdp: !!p.ss })} aria-label="加入"
+                    className="rounded-lg border border-[#0E6188]/15 p-1.5 text-[#0E6188] hover:bg-[#E0EFF6] disabled:opacity-30"><Plus className="size-4" /></button>
                 </div>
-                <button type="button" disabled={has(p.id)} onClick={() => add({ id: p.id, inst: p.i, title: p.t, status: "plan", sssdp: true })} aria-label="加入"
-                  className="rounded-lg border border-[#0E6188]/15 p-1.5 text-[#0E6188] hover:bg-[#E0EFF6] disabled:opacity-30"><Plus className="size-4" /></button>
+                {open === p.id && (
+                  <dl className="mt-2 space-y-1.5 border-t border-[#0E6188]/10 pt-2 text-[12px] leading-5 text-[#1E4A5F]">
+                    {p.c && <div><dt className="inline font-bold">課程編號：</dt><dd className="inline">{p.c}</dd></div>}
+                    {p.fee && <div><dt className="inline font-bold">學費：</dt><dd className="inline">{p.fee}</dd></div>}
+                    {p.req && <div><dt className="inline font-bold">入學要求：</dt><dd className="inline">{p.req}</dd></div>}
+                    {p.co && <div><dt className="inline font-bold">有條件取錄：</dt><dd className="inline">{p.co}</dd></div>}
+                    {!p.fee && !p.req && <p className="text-[#8A989D]">目錄未有詳細資料，去院校網頁或 Concourse 查。</p>}
+                    {p.u && <p><ExtLink href={p.u}>院校課程網頁</ExtLink></p>}
+                  </dl>
+                )}
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-[#8A989D]">來源：<ExtLink href={SD.url}>教育局 19/11/2026 公布</ExtLink>。其他副學士／高級文憑（HKCC、HKU SPACE、CIE、CUSCS、LiFE 等）用「我嘅選擇」入面嘅「自己加」。</p>
+          {progs.length > shown && (
+            <button type="button" onClick={() => setShown(shown + 40)} className="mt-3 w-full rounded-xl border border-[#0E6188]/15 bg-white py-2.5 text-sm font-bold text-[#0E6188]">再睇多 {Math.min(40, progs.length - shown)} 個（仲有 {progs.length - shown} 個）</button>
+          )}
+          <div className="mt-3"><FishSays>目錄未包括 <b>IVE／HKDI／HKIIT</b>（約 112 個課程）同 <b>UOW College</b>。想報呢啲，去 <ExtLink href="https://www.eapp.gov.hk/en/">E-APP</ExtLink> 或 <ExtLink href="https://www.vtc.edu.hk/admission/">VTC 入學網頁</ExtLink> 查，再用「我嘅選擇」入面嘅「自己加」。</FishSays></div>
+          <p className="mt-3 text-[11px] text-[#8A989D]">資料參考：E-APP 課程目錄（{EP.verified} 核對）、<ExtLink href={SD.url}>教育局 SSSDP 公布</ExtLink>、各院校網頁。學費、要求以院校最新公布為準。</p>
         </div>
       )}
     </div>

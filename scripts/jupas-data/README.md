@@ -24,3 +24,15 @@ JUPASCal 每年更新後重新跑一次就得。版權聲明見 `client/src/data
 `client/src/data/scores_2026_overrides.json` 存放新一年嘅分數，會蓋過 JUPASCal 嘅舊年分數：
 `{"JS6456": {"q": 45, "m": 45, "l": 44, "y": 2026, "src": "來源"}, ...}`（q＝UQ，m＝Median，l＝LQ）
 加完之後重跑 `convert_jupascal.py`（第 5 個參數係呢個檔案）。現時已有：HKU 55 個、HKMU 28 個 + HKMU 開辦嘅 SSSDP 21 個；PolyU 2026 分數由舊資料帶入。
+
+## E-APP 課程目錄（2027/28）
+原始檔放喺 `scripts/jupas-data/raw/`：
+- `jupas_eapp_2027_28.json` → 抄去 `client/src/data/admissions_2027.json`（日期、院校名單）
+- `eapp_programmes_2027_28.json` → 用下面指令轉做 App 用嘅精簡版：
+
+```bash
+cd scripts/jupas-data
+python3 convert_eapp.py raw/eapp_programmes_2027_28.json ../../client/src/data/sssdp_subdegree_2027.json ../../client/src/data/eapp_programmes.json
+```
+會自動配對 SSSDP 資助課程（顯示資助學額），目錄冇收錄嘅 SSSDP 課程都會補返入去。
+已知缺口：VTC IVE／HKDI／HKIIT（112 個）同 UOW College 未有逐個課程資料——App 會叫學生去 E-APP／VTC 網頁查。

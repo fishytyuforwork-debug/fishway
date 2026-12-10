@@ -1,11 +1,6 @@
 {
-  "installCommand": "pnpm install",
-  "buildCommand": "pnpm run build:static",
+  "installCommand": "npx --yes pnpm@10.4.1 install --no-frozen-lockfile",
+  "buildCommand": "npx --yes pnpm@10.4.1 run build:static",
   "outputDirectory": "dist/public",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

@@ -526,6 +526,20 @@
       },
       "phone": "+852 3104 2560",
       "email_policy": "Do not send sensitive personal data by email."
+    },
+    "programme_catalogue": {
+      "dataset_file": "eapp_programmes_2027_28.json",
+      "institution_count": 25,
+      "reported_programme_count": 404,
+      "structured_programme_record_count": 302,
+      "last_verified": "2026-12-09",
+      "includes": "Detailed institution and programme records with E-APP/Concourse and official institution source URLs.",
+      "known_gaps": [
+        "UOW College Hong Kong: zero verifiably extractable programme records in the workflow output.",
+        "VTC IVE/HKDI/HKIIT: catalogue showed 112 records, but programme-level extraction was incomplete; retained institution notes identify the limitation.",
+        "Some catalogue fields are null where the source did not expose a value.",
+        "The workflow metadata count differs from extracted array lengths for Hong Kong Chu Hai College and HKU SPACE Community College; see eapp_programmes_2027_28.json."
+      ]
     }
   },
   "comparison": {

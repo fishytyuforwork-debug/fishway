@@ -21,11 +21,12 @@ Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit 
 
 ## Layout
 - `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.
-- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
+- `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), ResultsDay.tsx (放榜 tab: real results, three plans, deadlines, checklist), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
 - `client/src/lib/pathway/`:
   - engine.ts: scoring, verdicts, Sunny/Rainy scenarios, interview tags.
   - subjects.ts: labels.
-  - dates.ts: deadlines from admissions JSON.
+  - dates.ts: deadlines and `RESULTS_EVENTS` (results-day timeline), all computed from the admissions JSON.
+  - ics.ts: builds `.ics` calendar files with reminders.
   - pdf.ts: PDF save and import.
   - share.ts: `#plan=` share links.
   - brand.ts.

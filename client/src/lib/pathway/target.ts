@@ -3,7 +3,7 @@
  * 只會升學生已經有嘅科目；同時要過到 332A33 同課程指定入學要求。
  */
 import { LEVELS, type Level, type SubjectKey } from "./subjects";
-import { meets332A33, scoreFor, unmetReq, type Grades, type Programme, type Student } from "./engine";
+import { checkProgramme, meets332A33, scoreFor, unmetReq, type Grades, type Programme, type Student, type Verdict } from "./engine";
 
 export type Upgrade = { s: SubjectKey; from: Level; to: Level; steps: number };
 export type TargetPlan = { ups: Upgrade[]; steps: number; score: number };
@@ -70,4 +70,34 @@ export function gainsPerSubject(p: Programme, st: Student): { s: SubjectKey; gai
       return { s, gain: Math.round(((scoreFor(p.f, g)?.score ?? base) - base) * 100) / 100 };
     })
     .sort((a, b) => b.gain - a.gain);
+}
+
+const RANK: Partial<Record<Verdict, number>> = { blocked: 0, danger: 1, rainy: 2, edge: 3, sunny: 4 };
+
+export type FocusSubject = { s: SubjectKey; helps: number; toSunny: number; gain: number };
+
+/**
+ * 「主攻邊科？」：每科升一級，睇成個清單入面幾多個未夠 Median 嘅課程會好返（verdict 升級），
+ * 幾多個會直接夠 Median，同埋總共加幾多分。唔係淨係睇第一個課程。
+ */
+export function focusSubjects(st: Student, programmes: Programme[]): FocusSubject[] {
+  const base = programmes.map((p) => checkProgramme(p, st)).filter((c) => c.verdict !== "sunny" && c.verdict !== "nodata" && c.p.m != null);
+  if (!base.length) return [];
+  const out: FocusSubject[] = [];
+  for (const s of Object.keys(st.grades) as SubjectKey[]) {
+    const lv = st.grades[s];
+    if (!lv || LEVELS.indexOf(lv) <= 0) continue;
+    const up: Student = { ...st, grades: { ...st.grades, [s]: LEVELS[LEVELS.indexOf(lv) - 1] } };
+    let helps = 0, toSunny = 0, gain = 0;
+    for (const c0 of base) {
+      const c1 = checkProgramme(c0.p, up);
+      const better = (RANK[c1.verdict] ?? -1) > (RANK[c0.verdict] ?? -1);
+      const g = (c1.score ?? 0) - (c0.score ?? 0);
+      if (better) helps++;
+      if (c1.verdict === "sunny") toSunny++;
+      if (g > 0) gain += g;
+    }
+    if (helps > 0 || gain > 0) out.push({ s, helps, toSunny, gain: Math.round(gain * 100) / 100 });
+  }
+  return out.sort((a, b) => b.helps - a.helps || b.toSunny - a.toSunny || b.gain - a.gain);
 }

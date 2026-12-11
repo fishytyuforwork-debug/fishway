@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROGRAMME_MAP, scoreFor, type Programme, type Student } from "./engine";
-import { gainsPerSubject, targetPlans } from "./target";
+import { focusSubjects, gainsPerSubject, targetPlans } from "./target";
 
 const fake: Programme = { u: "TEST", c: "JS0000", t: "Test", f: { scale: "7", n: 5, w: { ENG: 2 } }, m: 26, l: 24, y: 2026, k: "exact" };
 const st = (g: Student["grades"]): Student => ({ grades: g, csd: true });
@@ -46,5 +46,28 @@ describe("要幾多分先夠？", () => {
   it("每科升一級加幾多分", () => {
     const g = gainsPerSubject(fake, st({ CHI: "4", ENG: "4", MATH: "4", PHY: "4", CHEM: "4" }));
     expect(g[0]).toEqual({ s: "ENG", gain: 2 });
+  });
+});
+
+describe("主攻邊科（focusSubjects）", () => {
+  const eng: Programme = { ...fake, c: "JS0001", f: { scale: "7", n: 5, w: { ENG: 2 } }, m: 26, l: 24 };
+  const mathP: Programme = { ...fake, c: "JS0002", f: { scale: "7", n: 5, w: { MATH: 2 } }, m: 26, l: 24 };
+  const mathP2: Programme = { ...fake, c: "JS0003", f: { scale: "7", n: 5, w: { MATH: 2 } }, m: 26, l: 24 };
+  const s = st({ CHI: "4", ENG: "4", MATH: "4", PHY: "4", CHEM: "4" }); // 每個課程 24，差 2 分夠 Median
+
+  it("唔係淨係第一個課程：數學幫到兩個 choice，英文只幫到一個", () => {
+    const r = focusSubjects(s, [eng, mathP, mathP2]);
+    expect(r[0].s).toBe("MATH");
+    expect(r[0].helps).toBe(2);
+    expect(r[0].toSunny).toBe(2);
+    expect(r.find((x) => x.s === "ENG")!.helps).toBe(1);
+  });
+  it("已經夠 Median 嘅課程唔計", () => {
+    const strong = st({ CHI: "5", ENG: "5", MATH: "5", PHY: "5", CHEM: "5" });
+    expect(focusSubjects(strong, [eng, mathP])).toEqual([]);
+  });
+  it("5** 嘅科升唔到", () => {
+    const r = focusSubjects(st({ CHI: "4", ENG: "5**", MATH: "4", PHY: "4", CHEM: "4" }), [eng]);
+    expect(r.some((x) => x.s === "ENG")).toBe(false);
   });
 });

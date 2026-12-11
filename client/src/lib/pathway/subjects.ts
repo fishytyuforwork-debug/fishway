@@ -2,14 +2,14 @@
 export type SubjectKey =
   | "CHI" | "ENG" | "MATH" | "M1M2" | "PHY" | "CHEM" | "BIO" | "CSCI" | "ISCI"
   | "ECON" | "BAFS" | "ICT" | "GEOG" | "HIST" | "CHIST" | "CLIT" | "ELIT" | "VA"
-  | "MUS" | "PE" | "DAT" | "THS" | "TL" | "HMSC" | "ERS";
+  | "MUS" | "PE" | "DAT" | "THS" | "TL" | "HMSC" | "ERS" | "OL";
 
 export const SUBJECT_LABEL: Record<SubjectKey, string> = {
   CHI: "中文", ENG: "英文", MATH: "數學", M1M2: "M1/M2",
   PHY: "物理", CHEM: "化學", BIO: "生物", CSCI: "組合科學", ISCI: "綜合科學",
   ECON: "經濟", BAFS: "BAFS", ICT: "ICT", GEOG: "地理", HIST: "歷史", CHIST: "中史",
   CLIT: "中國文學", ELIT: "英國文學", VA: "視藝", MUS: "音樂", PE: "體育",
-  DAT: "設計與應用科技", THS: "旅遊與款待", TL: "科技與生活", HMSC: "健康管理與社會關懷", ERS: "倫理與宗教",
+  DAT: "設計與應用科技", THS: "旅遊與款待", TL: "科技與生活", HMSC: "健康管理與社會關懷", ERS: "倫理與宗教", OL: "其他語言",
 };
 
 export const ELECTIVE_OPTIONS: SubjectKey[] = [

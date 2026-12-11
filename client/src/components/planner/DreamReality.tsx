@@ -33,6 +33,7 @@ function ScoreBar({ c }: { c: ProgrammeCheck }) {
 
 import RETAKE from "@/data/retake.json";
 import DS from "@/data/data_status.json";
+import { aplNote, olCounted, olNote } from "@/lib/pathway/extras";
 import { officialUrl, sourceInfo } from "@/lib/pathway/source";
 const RT_YEAR = RETAKE.year;
 
@@ -40,6 +41,10 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
   const { p } = c;
   const rt = retake ? retakeNote(p) : null;
   const src = sourceInfo(p);
+  const extraNotes = [
+    olCounted(p, st?.ol) ? `已將你嘅其他語言成績計入（城大換算表）` : olNote(p, st?.ol),
+    aplNote(p, st?.apl),
+  ].filter((x): x is string => !!x);
   const url = officialUrl(p);
   return (
     <Card className="!p-4">
@@ -65,6 +70,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
         ))}
       </div>
       <ScoreBar c={c} />
+      {(extraNotes.length > 0) && <ul className="mt-2 space-y-1 text-[12px] leading-5 text-[#6B7C88]">{extraNotes.map((n) => <li key={n}>ⓘ {n}</li>)}</ul>}
       <div className="mt-2 space-y-1.5 text-[13px] leading-6 text-[#506878]">
         {c.score !== null && c.verdict !== "nodata" && (
           <p>{c.gapMedian > 0 ? <>距離 Median 仲差 <b className="text-[#A24527]">{fmt(c.gapMedian)}</b> 分</> : <>高過 Median <b className="text-[#2F5B3E]">{fmt(-c.gapMedian)}</b> 分</>}

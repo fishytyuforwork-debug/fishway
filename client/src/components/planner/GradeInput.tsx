@@ -1,5 +1,6 @@
 import { Plus, X } from "lucide-react";
 import type { Level, SubjectKey } from "@/lib/pathway/subjects";
+import { APL_OPTIONS, OL_OPTIONS, type AplGrade } from "@/lib/pathway/extras";
 import { ELECTIVE_OPTIONS, LEVELS, SUBJECT_LABEL } from "@/lib/pathway/subjects";
 import { best5Raw, type Grades } from "@/lib/pathway/engine";
 import { Card, FishSays, GradeChips, Seg, PageTitle } from "./ui";
@@ -39,7 +40,7 @@ function LevelPicker({ value, onChange }: { value?: Level; onChange: (l: Level) 
   );
 }
 
-export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd, onSource, onDrops }: Props) {
+export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd, onSource, onDrops, ol, apl, onOl, onApl }: Props & { ol?: string; apl?: AplGrade; onOl: (v?: string) => void; onApl: (v?: AplGrade) => void }) {
   const electives = (Object.keys(grades) as SubjectKey[]).filter((s) => !["CHI", "ENG", "MATH", "M1M2"].includes(s));
   const unused = ELECTIVE_OPTIONS.filter((s) => !(s in grades));
   const set = (s: SubjectKey, l: Level) => onGrades({ ...grades, [s]: l });
@@ -97,6 +98,24 @@ export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd
               <Plus className="size-4" /> 加一科選修
             </button>
           )}
+        </div>
+
+
+        <div className="mt-6 rounded-2xl border border-[#E3EAEF] bg-[#F5F9FC] p-4">
+          <p className="text-sm font-bold text-[#0F2D3B]">其他成績（選填）</p>
+          <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">有考其他語言（Category C）或應用學習（ApL）先需要填。每間大學換算唔同，魚路只喺有官方換算表嘅大學計分，其他會喺課程卡提示。</p>
+          <label className="mt-3 block text-[13px] font-bold text-[#0F2D3B]">其他語言（只計入城大課程）
+            <select value={ol ?? ""} onChange={(e) => onOl(e.target.value || undefined)} aria-label="其他語言成績" className="mt-1 block w-full rounded-xl border border-[#D7E2E9] bg-white px-3 py-2 text-sm font-normal">
+              <option value="">冇</option>
+              {OL_OPTIONS.map((o) => <option key={o.k} value={o.k}>{o.label}（城大換算 {o.score} 分）</option>)}
+            </select>
+          </label>
+          <label className="mt-3 block text-[13px] font-bold text-[#0F2D3B]">應用學習（只顯示大學規則，唔計入分數）
+            <select value={apl ?? ""} onChange={(e) => onApl((e.target.value || undefined) as AplGrade | undefined)} aria-label="應用學習成績" className="mt-1 block w-full rounded-xl border border-[#D7E2E9] bg-white px-3 py-2 text-sm font-normal">
+              <option value="">冇</option>
+              {APL_OPTIONS.map((o) => <option key={o.k} value={o.k}>{o.label}</option>)}
+            </select>
+          </label>
         </div>
 
         <div className="mt-6 flex items-center justify-between rounded-2xl bg-[#0E6188] px-5 py-4 text-white">

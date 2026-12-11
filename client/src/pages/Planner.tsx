@@ -9,6 +9,7 @@ import InstallHint, { canInstallHere, shouldAutoShowInstall } from "@/components
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import { guideHref, privacyHref } from "@/lib/pathway/privacy";
 import { BookOpen, ShieldCheck } from "lucide-react";
+import type { AplGrade } from "@/lib/pathway/extras";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
 import Dashboard from "@/components/planner/Dashboard";
 import JupasTab from "@/components/planner/JupasTab";
@@ -49,7 +50,7 @@ const KEY = "fish-pathway-planner-v1";
 /** 手機底部直接顯示嘅 tab；其他喺「更多」 */
 const MOBILE_MAIN: Tab[] = ["home", "jupas", "eapp", "schedule"];
 
-type State = { grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[]; ps: PSPlan; wi?: Grades[] };
+type State = { ol?: string; apl?: AplGrade; grades: Grades; csd: boolean; drops: Partial<Record<SubjectKey, 1 | 2>>; source: Source; list: string[]; happy: string[]; eapp: EAppChoice[]; profile: Profile; registered: boolean; onboarded: boolean; actual?: Grades; rdDone: string[]; ivs: Interview[]; ps: PSPlan; wi?: Grades[] };
 const DEFAULT: State = {
   grades: { CHI: "3", ENG: "4", MATH: "4", ECON: "4", BAFS: "3" },
   csd: true, drops: {}, source: "mock", list: [], happy: [], eapp: [], profile: EMPTY_PROFILE, registered: false, onboarded: false, rdDone: [], ivs: [], ps: EMPTY_PS,
@@ -97,7 +98,7 @@ export default function Planner() {
   useEffect(() => { window.scrollTo({ top: 0 }); }, [tab]);
   useEffect(() => { const id = setTimeout(preloadTabs, 2000); return () => clearTimeout(id); }, []);
   const up = <K extends keyof State>(k: K, v: State[K]) => setS((o) => ({ ...o, [k]: v }));
-  const st: Student = useMemo(() => ({ grades: s.grades, csd: s.csd, drops: s.drops, retake: s.profile.year === "repeat" }), [s.grades, s.csd, s.drops, s.profile.year]);
+  const st: Student = useMemo(() => ({ grades: s.grades, csd: s.csd, drops: s.drops, retake: s.profile.year === "repeat", ol: s.ol, apl: s.apl }), [s.grades, s.csd, s.drops, s.profile.year, s.ol, s.apl]);
   const go = (t: string) => { if (t === "results" || t === "interviews") { setSchedView(t === "results" ? "results" : "iv"); setTab("schedule"); } else setTab(t as Tab); };
 
   const installSheet = <InstallHint open={showInstall && !incoming} onClose={() => setShowInstall(false)} registered={s.registered} />;
@@ -166,7 +167,7 @@ export default function Planner() {
           {tab === "home" && <Dashboard st={st} name={name} profile={s.profile} source={s.source} list={s.list} happy={s.happy} eapp={s.eapp} ivs={s.ivs ?? []} onGo={go} onEditProfile={() => setEditProfile(true)} onOpenPlan={openPlan} viewing={!!viewing} />}
           {tab === "grades" && (
             <>
-              <GradeInput grades={s.grades} csd={s.csd} source={s.source} drops={s.drops} onGrades={(g) => up("grades", g)} onCsd={(v) => up("csd", v)} onSource={(v) => up("source", v)} onDrops={(d) => up("drops", d)} />
+              <GradeInput grades={s.grades} csd={s.csd} source={s.source} drops={s.drops} onGrades={(g) => up("grades", g)} onCsd={(v) => up("csd", v)} onSource={(v) => up("source", v)} onDrops={(d) => up("drops", d)} ol={s.ol} apl={s.apl} onOl={(v) => up("ol", v)} onApl={(v) => up("apl", v)} />
               <button type="button" onClick={() => { up("onboarded", true); setTab("home"); }}
                 className="mt-5 w-full rounded-full bg-[#0E6188] py-3.5 text-[15px] font-bold text-white hover:bg-[#0A4E6E]">{s.onboarded ? "更新我嘅儀表板 →" : "完成，睇我嘅儀表板 →"}</button>
               {s.onboarded && <WhatIf st={st} list={s.list} happy={s.happy} sets={s.wi ?? []} setSets={(w) => up("wi", w)} onGo={go} />}

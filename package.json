@@ -11,7 +11,7 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "format": "prettier --write .",
-    "build:static": "vite build",
+    "build:static": "vite build && node scripts/prerender-guides.mjs",
     "data:update": "python3 scripts/jupas-data/update_all.py"
   },
   "dependencies": {

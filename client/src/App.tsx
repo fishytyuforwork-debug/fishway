@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Planner from "./pages/Planner";
 import Privacy from "./pages/Privacy";
+import Guide, { GuideIndex } from "./pages/Guide";
 import OfflineNote from "./components/planner/OfflineNote";
 
 
@@ -17,6 +18,8 @@ function Router() {
       <Route path={"/planner"} component={Planner} />
       <Route path={"/calculator"} component={Planner} />
       <Route path={"/privacy"} component={Privacy} />
+      <Route path={"/guide"} component={GuideIndex} />
+      <Route path={"/guide/:slug"} component={Guide} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

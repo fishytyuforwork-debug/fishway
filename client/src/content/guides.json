@@ -1,0 +1,292 @@
+[
+ {
+  "slug": "jupas-score-conversion",
+  "title": "JUPAS 分數點樣換算？5** 等如幾多分",
+  "desc": "HKDSE 等級點樣換成 JUPAS 入學分數：5**＝8.5、5*＝7、5＝5.5，加權、選修同其他語言要留意咩。",
+  "lead": "每間大學收生都先將你嘅 DSE 等級換成分數，再按課程自己嘅公式計。換算表入面嘅數字，唔係全部大學一樣，所以最穩陣係睇你想報課程自己嘅計分方法。",
+  "sections": [
+   {
+    "h": "Category A 科目換算",
+    "p": [
+     "港大、中大、城大、理大、科大 2027 年收生，Level 5**／5*／5／4／3／2 都係用 8.5／7／5.5／4／3／2 分（港大、中大、城大 Level 1＝1 分）。即係 5** 同 5* 之間差 1.5 分，5* 同 5 又差 1.5 分，高分段每升一級都好值錢。"
+    ]
+   },
+   {
+    "h": "課程各有加權同科目數",
+    "p": [
+     "同一個成績，唔同課程計出嚟嘅分數可以好唔同：有課程計最佳 5 科，有課程計 6 科，亦有課程將指定科目乘 1.25 或 1.5。所以「Best 5 幾分」只係粗略參考，課程卡入面嘅分數先係用佢自己公式計。"
+    ]
+   },
+   {
+    "h": "其他語言同應用學習",
+    "p": [
+     "Category C 其他語言（例如日文、韓文）同應用學習（ApL）嘅換算，每間大學都唔同，亦有啲課程根本唔接受。魚路暫時未計呢兩類成績，報之前請睇大學官方入學要求。"
+    ]
+   },
+   {
+    "h": "最後要記住",
+    "p": [
+     "所有分數都只係參考，唔代表取錄機會。計分方法以大學公布為準。"
+    ]
+   }
+  ],
+  "related": [
+   "best5-best6",
+   "median-lq-uq"
+  ],
+  "sources": [
+   {
+    "t": "JUPASCal（課程分數、計分公式整理）",
+    "u": "https://jupascal.com"
+   },
+   {
+    "t": "港大：JUPAS 收生標準及換算",
+    "u": "https://admissions.hku.hk/apply/jupas"
+   },
+   {
+    "t": "中大：JUPAS 常見問題（計分換算）",
+    "u": "https://admission.cuhk.edu.hk/application/jupas/faq/"
+   },
+   {
+    "t": "城大：JUPAS 入學要求及計分",
+    "u": "https://www.cityu.edu.hk/admo/admissions/jupas-admission"
+   },
+   {
+    "t": "理大：JUPAS 計分常見問題",
+    "u": "https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-frequently-asked-questions-admission-score-calculation"
+   },
+   {
+    "t": "科大：JUPAS 分數換算",
+    "u": "https://join.hkust.edu.hk/"
+   }
+  ]
+ },
+ {
+  "slug": "median-lq-uq",
+  "title": "Median、LQ、UQ 點睇？夠 Median 係咪就穩陣",
+  "desc": "睇往年收生分數嘅正確方法：Median、LQ、UQ 分別代表乜，點解唔好用 LQ 當安全線。",
+  "lead": "大學公布嘅收生分數，通常有 LQ（下四分位）、Median（中位數）同 UQ（上四分位）。呢三個數字，係上一年收到嘅學生嘅分數分佈。",
+  "sections": [
+   {
+    "h": "三個數字代表乜",
+    "p": [
+     "Median：上年收嘅學生入面，一半人高過呢個分數。LQ：四分一人低過呢個分數。UQ：四分一人高過呢個分數。"
+    ]
+   },
+   {
+    "h": "點解要用 Median，唔好用 LQ",
+    "p": [
+     "夠 LQ 只係代表你喺上年收生入面，分數屬於偏低嗰四分一。如果你只係剛剛夠 LQ，一點點失手就可能跌出範圍。所以魚路將「夠 Median」當作較有把握，LQ 到 Median 之間當進取，低過 LQ 就係風險較高。"
+    ]
+   },
+   {
+    "h": "往年唔等於今年",
+    "p": [
+     "課程每年收生人數、報考人數同試卷難度都會變，新課程亦未有往年分數。所以呢啲數字係參考，唔係預測，更加唔係保證。"
+    ]
+   },
+   {
+    "h": "Rainy Day：跌一級會點",
+    "p": [
+     "魚路嘅 Rainy Day 會假設你有啲科目跌一級，再睇返每個課程嘅結果。放榜前砌 choice 嗰陣，睇下跌一級之後你仲有幾多個課程夠 LQ，會踏實啲。"
+    ]
+   }
+  ],
+  "related": [
+   "band-a-strategy",
+   "jupas-score-conversion"
+  ],
+  "sources": [
+   {
+    "t": "JUPASCal（課程分數、計分公式整理）",
+    "u": "https://jupascal.com"
+   },
+   {
+    "t": "JUPAS 官網（課程資料、日程）",
+    "u": "https://www.jupas.edu.hk/en/"
+   }
+  ]
+ },
+ {
+  "slug": "band-a-strategy",
+  "title": "JUPAS Band A 點樣排？A1 衝、A2 A3 穩",
+  "desc": "JUPAS 20 個 choice 分 Band A 至 E，Band A 點揀、排序有咩規則、邊啲錯誤最常見。",
+  "lead": "JUPAS 會由 A1 開始逐個睇，你夠分就派俾你，所以將最想讀嘅放前面，唔會「浪費」機會。難啲係 20 個入面，要有足夠真正有機會、而你又甘心讀嘅選擇。",
+  "sections": [
+   {
+    "h": "Band A 最重要",
+    "p": [
+     "Band A（頭 3 個）係大部分學生最終派到位嘅地方，一般約 82–90% 派位喺呢度發生。所以 Band A 要排得認真。"
+    ]
+   },
+   {
+    "h": "一個常用排法",
+    "p": [
+     "A1 可以衝最想讀嘅課程或者大學，A2、A3 保守啲。起碼要有一個課程夠 LQ 或以上，A3 最好係你夠 Median、而且就算派到都甘心讀嘅保底。"
+    ]
+   },
+   {
+    "h": "Band B 至 E",
+    "p": [
+     "Band B 約 5–6%，開始可以放 SSSDP；Band C 機會較低，SSSDP 仍然有意義；Band D、E 係安全網，但每個都要係你願意讀嘅，唔好當垃圾桶。港大、中大一般唔會放喺 Band B 之後。"
+    ]
+   },
+   {
+    "h": "放榜後仲可以改",
+    "p": [
+     "2027 年 7 月 14 日下午 3 時至 16 日下午 3 時，有一次免費改選機會，最多新增或替換 5 個課程。所以放榜前就要諗定後備。"
+    ]
+   }
+  ],
+  "related": [
+   "after-results-change",
+   "median-lq-uq"
+  ],
+  "sources": [
+   {
+    "t": "JUPAS 官網（課程資料、日程）",
+    "u": "https://www.jupas.edu.hk/en/"
+   },
+   {
+    "t": "JUPAS：重要日期及改選安排",
+    "u": "https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/selection-updating-and-modification-of-programme-choices/"
+   },
+   {
+    "t": "JUPASCal（課程分數、計分公式整理）",
+    "u": "https://jupascal.com"
+   }
+  ]
+ },
+ {
+  "slug": "best5-best6",
+  "title": "Best 5 定 Best 6？每間大學計幾多科",
+  "desc": "JUPAS 課程計分有 5 科、6 科、指定科目加權等分別，點樣睇你想報課程嘅公式。",
+  "lead": "「Best 5」只係其中一種計法。2027 年，唔同大學、唔同課程計幾多科、計邊科，都可以唔同。",
+  "sections": [
+   {
+    "h": "科目數目",
+    "p": [
+     "例如中大 2027 年收生，部分課程會計 5 至 6 科 DSE 成績。科大亦會為最佳第六科額外加分。所以多修一科，有時真係會幫到手。"
+    ]
+   },
+   {
+    "h": "數學同 M1／M2",
+    "p": [
+     "唔少課程規定，如果你同時考數學必修同 M1／M2，只會計其中一科。魚路會自動試你嘅科目組合，揀對你最高分嗰個計法。"
+    ]
+   },
+   {
+    "h": "點睇你想報嘅課程",
+    "p": [
+     "喺魚路 JUPAS 版面搵到課程，卡入面會寫「計分用咗」邊幾科。如果同你預期唔同，可能係加權、必須科目或者最佳 N 科嘅規則，建議再同大學官方資料對一次。"
+    ]
+   }
+  ],
+  "related": [
+   "jupas-score-conversion",
+   "m1-m2"
+  ],
+  "sources": [
+   {
+    "t": "JUPASCal（課程分數、計分公式整理）",
+    "u": "https://jupascal.com"
+   },
+   {
+    "t": "中大：JUPAS 常見問題（計分換算）",
+    "u": "https://admission.cuhk.edu.hk/application/jupas/faq/"
+   },
+   {
+    "t": "科大：JUPAS 分數換算",
+    "u": "https://join.hkust.edu.hk/"
+   },
+   {
+    "t": "城大：JUPAS 入學要求及計分",
+    "u": "https://www.cityu.edu.hk/admo/admissions/jupas-admission"
+   }
+  ]
+ },
+ {
+  "slug": "m1-m2",
+  "title": "M1／M2 值唔值得選？點樣影響 JUPAS 計分",
+  "desc": "數學延伸部分 M1、M2 喺 JUPAS 點計：可以當選修、同數學必修點樣取其一、重點睇邊啲課程。",
+  "lead": "M1／M2 唔係人人要修，但工程、科學、商科等課程，有時會令你多一個計分選擇。",
+  "sections": [
+   {
+    "h": "可以當選修科",
+    "p": [
+     "好多大學都接受 M1 或 M2 當一科選修。例如城大就列明，未指定嘅選修科可以包括 Category A 選修、M1／M2 同其他語言。"
+    ]
+   },
+   {
+    "h": "數學必修同 M1／M2 取其一",
+    "p": [
+     "有課程規定數學必修同 M1／M2 只會計其中一科。即係你多修 M1／M2，唔一定計到兩科，要睇個別課程。"
+    ]
+   },
+   {
+    "h": "點決定",
+    "p": [
+     "先睇你有興趣嘅課程有冇要求或者加權 M1／M2，再睇自己 M1／M2 嘅成績比數學必修高唔高。魚路嘅計分會用你輸入嘅成績，揀最有利嘅計法。"
+    ]
+   }
+  ],
+  "related": [
+   "best5-best6",
+   "jupas-score-conversion"
+  ],
+  "sources": [
+   {
+    "t": "JUPASCal（課程分數、計分公式整理）",
+    "u": "https://jupascal.com"
+   },
+   {
+    "t": "城大：JUPAS 入學要求及計分",
+    "u": "https://www.cityu.edu.hk/admo/admissions/jupas-admission"
+   },
+   {
+    "t": "理大：JUPAS 計分常見問題",
+    "u": "https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-frequently-asked-questions-admission-score-calculation"
+   }
+  ]
+ },
+ {
+  "slug": "after-results-change",
+  "title": "DSE 放榜後點改 JUPAS choice？48 小時重點",
+  "desc": "放榜後免費改選嘅日期、最多改幾多個、改之前要做咩，連 Rainy Day 後備思路。",
+  "lead": "放榜日係 2027 年 7 月 14 日。放榜後 JUPAS 會俾你一個免費改選期，好多人嘅最終結果，係喺呢 48 小時決定。",
+  "sections": [
+   {
+    "h": "時間同限制",
+    "p": [
+     "免費改選期由 2027 年 7 月 14 日下午 3 時至 16 日下午 3 時，最多新增或替換 5 個課程。每個申請人嘅確實時段同方法，請以 JUPAS 官方公布為準。"
+    ]
+   },
+   {
+    "h": "改選前先做咩",
+    "p": [
+     "先用真實成績入返魚路，睇邊啲 choice 變咗夠分、邊啲落空；再睇 Band A 係咪仍然有一個夠 Median 嘅選擇。"
+    ]
+   },
+   {
+    "h": "後備路線",
+    "p": [
+     "JUPAS 之外仲有 E-APP、內地同台灣等路線，魚路嘅升學指南同 D-Day 頁會幫你睇日子同要求。"
+    ]
+   }
+  ],
+  "related": [
+   "band-a-strategy",
+   "median-lq-uq"
+  ],
+  "sources": [
+   {
+    "t": "JUPAS 官網（課程資料、日程）",
+    "u": "https://www.jupas.edu.hk/en/"
+   },
+   {
+    "t": "JUPAS：重要日期及改選安排",
+    "u": "https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/selection-updating-and-modification-of-programme-choices/"
+   }
+  ]
+ }
+]

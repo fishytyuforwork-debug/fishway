@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import GUIDES from "./guides.json";
+
+describe("懶人包內容", () => {
+  it("slug 唔重複，連結／相關篇都存在", () => {
+    const slugs = GUIDES.map((g) => g.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const g of GUIDES) for (const r of g.related) expect(slugs).toContain(r);
+  });
+  it("每篇都有資料來源（JUPASCal 或 JUPAS）同官方連結", () => {
+    for (const g of GUIDES) {
+      expect(g.sources.length).toBeGreaterThan(0);
+      expect(g.sources.some((s) => s.u.includes("jupascal.com") || s.u.includes("jupas.edu.hk"))).toBe(true);
+      for (const s of g.sources) expect(s.u.startsWith("https://")).toBe(true);
+    }
+  });
+  it("冇寫到好似保證取錄", () => {
+    for (const g of GUIDES) expect(/保證(取錄|入)|一定(取錄|派到)/.test(JSON.stringify(g))).toBe(false);
+  });
+  it("標題同描述長度啱搜尋顯示", () => {
+    for (const g of GUIDES) { expect(g.title.length <= 40).toBe(true); expect(g.desc.length <= 110).toBe(true); }
+  });
+});

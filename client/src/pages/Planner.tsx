@@ -7,8 +7,8 @@ import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
 import type { EAppChoice, EAppStatus } from "@/lib/pathway/eapp";
 import InstallHint, { canInstallHere, shouldAutoShowInstall } from "@/components/planner/InstallHint";
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
-import { privacyHref } from "@/lib/pathway/privacy";
-import { ShieldCheck } from "lucide-react";
+import { guideHref, privacyHref } from "@/lib/pathway/privacy";
+import { BookOpen, ShieldCheck } from "lucide-react";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
 import Dashboard from "@/components/planner/Dashboard";
 import JupasTab from "@/components/planner/JupasTab";
@@ -192,6 +192,7 @@ export default function Planner() {
               <a href="https://www.cspe.edu.hk" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">Concourse</a>
               <a href="https://jupascal.com" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">JUPASCal</a>
               <a href="https://www.instagram.com/fishsirenglish/" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">FishEnglish</a>
+              <a href={guideHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="hover:text-[#0E6188]">JUPAS 懶人包</a>
               <a href={privacyHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="hover:text-[#0E6188]">私隱政策</a>
               {canInstallHere() && <button type="button" onClick={() => setShowInstall(true)} className="inline-flex items-center gap-1 hover:text-[#0E6188]"><Smartphone className="size-3.5" />加到主畫面</button>}
             </nav>
@@ -232,6 +233,7 @@ export default function Planner() {
             </div>
             <div className="mt-3 divide-y divide-[#EEF2F5] rounded-2xl border border-[#E3EAEF]">
               {canInstallHere() && <button type="button" onClick={() => { setMoreOpen(false); setShowInstall(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><Smartphone className="size-5 text-[#0E6188]" />加到主畫面</button>}
+              <a href={guideHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" onClick={() => setMoreOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><BookOpen className="size-5 text-[#0E6188]" />JUPAS 懶人包</a>
               <a href={privacyHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" onClick={() => setMoreOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><ShieldCheck className="size-5 text-[#0E6188]" />私隱政策（資料只儲喺你部機）</a>
               <button type="button" onClick={() => { setMoreOpen(false); if (window.confirm("清除所有輸入？")) { setS(DEFAULT); setTab("grades"); } }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#8E3B3B]"><RotateCcw className="size-5" />重新開始（清除資料）</button>
             </div>

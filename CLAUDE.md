@@ -78,5 +78,9 @@ Editorial look, modelled on the Non JUPAS 資訊頻道 site Fish liked: white pa
 - Assets are in `client/public/brand/`.
 - Offline: `client/public/sw.js` (hand-written service worker, registered by `lib/pathway/offline.ts` only on the live https site, never inside an iframe/Claude). Pages are network-first, `/assets/*` cache-first, fonts and other files stale-while-revalidate. It only caches the site's own files. If you change its caching, bump `VERSION` in `sw.js`. `OfflineNote.tsx` shows a bar when the phone is offline.
 
+## Guide pages (懶人包, /guide)
+- Content lives in `client/src/content/guides.json` (hand-written, Cantonese; every guide lists its `sources`, always crediting JUPASCal and/or JUPAS/university scoring pages). `pages/Guide.tsx` renders `/guide` and `/guide/:slug`; linked from the footer and the 「更多」 sheet (`guideHref()` in `lib/pathway/privacy.ts`).
+- `scripts/prerender-guides.mjs` runs after `vite build` (inside `build:static`): writes static `guide/<slug>/index.html` (title, description, og tags, body text), `sitemap.xml` and `robots.txt`. Add a new guide by editing the JSON only. Facts must come from official pages; never write anything that reads like an admission guarantee.
+
 ## Data the owner maintains
 Fish updates the data himself every year (`docs/YEARLY_UPDATE.md`): he replaces files in `scripts/jupas-data/raw/`, runs `pnpm data:update`, and opens a `data/…` PR with the script's summary pasted in. When he sends new JSON or PDFs, put them into `raw/` in the same format and run the script; don't hand-edit the generated JSON. SSSDP sub-degrees are applied for through E-APP or the institutions, **not** JUPAS.

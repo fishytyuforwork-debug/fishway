@@ -34,6 +34,7 @@ function ScoreBar({ c }: { c: ProgrammeCheck }) {
 
 import RETAKE from "@/data/retake.json";
 import DS from "@/data/data_status.json";
+import { breakdownOf } from "@/lib/pathway/breakdown";
 import { aplNote, olCounted, olNote } from "@/lib/pathway/extras";
 import { officialUrl, sourceInfo } from "@/lib/pathway/source";
 const RT_YEAR = RETAKE.year;
@@ -41,6 +42,7 @@ const RT_YEAR = RETAKE.year;
 export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void; retake?: boolean; st?: Student }) {
   const { p } = c;
   const rt = retake ? retakeNote(p) : null;
+  const bd = breakdownOf(c, st?.grades ?? ({} as never), st?.ol);
   const src = sourceInfo(p);
   const extraNotes = [
     olCounted(p, st?.ol) ? `已將你嘅其他語言成績計入（城大換算表）` : olNote(p, st?.ol),
@@ -71,6 +73,27 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
         ))}
       </div>
       <ScoreBar c={c} />
+      {bd && (
+        <details className="mt-2 rounded-xl border border-[#E3EAEF] bg-white">
+          <summary className="cursor-pointer px-3 py-2 text-[13px] font-bold text-[#0E6188]">點樣計出 {fmt(c.score)} 分？</summary>
+          <div className="overflow-x-auto px-3 pb-3">
+            <table className="w-full min-w-[300px] border-collapse text-left text-[12px] leading-5 text-[#0F2D3B]">
+              <thead><tr className="text-[#5B6F7C]"><th className="py-1 font-bold">科目</th><th className="py-1 font-bold">等級</th><th className="py-1 text-right font-bold">分</th><th className="py-1 text-right font-bold">加權</th><th className="py-1 text-right font-bold">小計</th></tr></thead>
+              <tbody>
+                {bd.rows.map((r) => (
+                  <tr key={r.label + (r.extra ? "x" : "")} className="border-t border-[#EEF2F5]">
+                    <td className="py-1">{r.label}{r.extra && <span className="ml-1 text-[10px] text-[#8A6A2A]">額外</span>}</td><td className="py-1">{r.level}</td>
+                    <td className="py-1 text-right font-mono">{fmt(r.pts)}</td><td className="py-1 text-right font-mono">×{r.w}</td><td className="py-1 text-right font-mono font-bold">{fmt(r.sub)}</td>
+                  </tr>
+                ))}
+                {bd.bonus > 0 && <tr className="border-t border-[#EEF2F5]"><td className="py-1" colSpan={4}>第六科額外分（科大）</td><td className="py-1 text-right font-mono font-bold">{fmt(bd.bonus)}</td></tr>}
+                <tr className="border-t-2 border-[#0E6188]/30"><td className="py-1.5 font-black" colSpan={4}>總分（課程用呢個同 Median 比）</td><td className="py-1.5 text-right font-mono font-black text-[#0E6188]">{fmt(bd.total)}</td></tr>
+              </tbody>
+            </table>
+            <p className="mt-1 text-[11px] leading-5 text-[#6B7C88]">魚路會試晒你嘅科目組合，揀對你最高分嗰個計法，同大學「取最佳科目」嘅做法一樣。計分方法以大學公布為準。</p>
+          </div>
+        </details>
+      )}
       {(extraNotes.length > 0) && <ul className="mt-2 space-y-1 text-[12px] leading-5 text-[#6B7C88]">{extraNotes.map((n) => <li key={n}>ⓘ {n}</li>)}</ul>}
       <div className="mt-2 space-y-1.5 text-[13px] leading-6 text-[#506878]">
         {c.score !== null && c.verdict !== "nodata" && (

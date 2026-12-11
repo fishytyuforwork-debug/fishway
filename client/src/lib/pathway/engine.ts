@@ -88,7 +88,9 @@ function combos<T>(arr: T[], k: number): T[][] {
   return out;
 }
 
-export type ScoreResult = { score: number; used: SubjectKey[] } | null;
+export type ScorePart = { s: SubjectKey; pts: number; w: number; extra?: boolean };
+/** detail：每科「分 × 加權」，加上科大第六科 bonus（只有普通公式有，科大「揀較高」公式冇） */
+export type ScoreResult = { score: number; used: SubjectKey[]; detail?: { parts: ScorePart[]; bonus: number } } | null;
 
 const UST_PCT: Record<number, number> = { 8.5: 0.05, 7: 0.0412, 5.5: 0.0324, 4: 0.0235, 3: 0.0176 };
 /** 科大：每格由指定科目池揀一科，各有加權，再加第 6 科 bonus */
@@ -157,17 +159,19 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
       const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * w[b]! - pts[a]! * w[a]!);
       el.slice(f.cap).forEach((s) => (w[s] = 1));
     }
+    const parts: ScorePart[] = combo.map((s) => ({ s, pts: pts[s]!, w: w[s] ?? 1 }));
     let total = combo.reduce((sum, s) => sum + pts[s]! * (w[s] ?? 1), 0);
     let rest = subs
       .filter((s) => !cs.has(s) && !(f.xm && ((s === "MATH" && cs.has("M1M2")) || (s === "M1M2" && cs.has("MATH")))))
       .sort((a, b) => pts[b]! - pts[a]!);
     for (const [xk, xw, xmin] of f.x ?? []) {
-      rest.slice(0, xk).forEach((s) => { if (pts[s]! >= xmin) total += pts[s]! * xw; });
+      rest.slice(0, xk).forEach((s) => { if (pts[s]! >= xmin) { total += pts[s]! * xw; parts.push({ s, pts: pts[s]!, w: xw, extra: true }); } });
       rest = rest.slice(xk);
     }
-    if (f.bonus === "ust" && rest.length && f.ha_w) total += (UST_PCT[pts[rest[0]]!] ?? 0) * 8.5 * f.ha_w;
+    let bonus = 0;
+    if (f.bonus === "ust" && rest.length && f.ha_w) { bonus = (UST_PCT[pts[rest[0]]!] ?? 0) * 8.5 * f.ha_w; total += bonus; }
     total = Math.round(total * 100) / 100;
-    if (!best || total > best.score) best = { score: total, used: combo };
+    if (!best || total > best.score) best = { score: total, used: combo, detail: { parts, bonus: Math.round(bonus * 100) / 100 } };
   }
   return best;
 }
@@ -183,7 +187,7 @@ export function best5Raw(grades: Grades): number {
 
 export type Verdict = "sunny" | "edge" | "rainy" | "danger" | "blocked" | "nodata";
 export type ProgrammeCheck = {
-  p: Programme; score: number | null; used: SubjectKey[];
+  p: Programme; score: number | null; used: SubjectKey[]; detail?: { parts: ScorePart[]; bonus: number };
   verdict: Verdict; gapMedian: number; gapLQ: number; reason?: string; upgrade?: { s: SubjectKey; gain: number } | null;
 };
 
@@ -230,7 +234,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
       if (gain > 0 && (!upgrade || gain > upgrade.gain)) upgrade = { s, gain };
     });
   }
-  return { p, score, used, verdict, gapMedian, gapLQ, reason, upgrade };
+  return { p, score, used, detail: r?.detail, verdict, gapMedian, gapLQ, reason, upgrade };
 }
 
 export type Scenario = "expected" | "sunny" | "rainy";

@@ -5,6 +5,7 @@ import {
   type ProgrammeCheck, type Student,
 } from "@/lib/pathway/engine";
 import { ELECTIVE_OPTIONS, FIELD_LABEL, SUBJECT_LABEL, UNI_LABEL, UNI_ORDER, uniName, type SubjectKey } from "@/lib/pathway/subjects";
+import { TIERS, inTier, tierCounts, type Tier } from "@/lib/pathway/tiers";
 import TargetPlan from "./TargetPlan";
 import { Card, DataTags, ExtLink, FishSays, Seg, StepTitle, VerdictPill } from "./ui";
 
@@ -88,17 +89,24 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
   const [subj, setSubj] = useState<SubjectKey | "">("");
   const rainySt = applyScenario(st, "rainy");
 
-  const results = useMemo(() => {
+  const [tier, setTier] = useState<Tier>("ALL");
+  // 先按搜尋／院校／範疇篩，再逐個計；數字係成個篩選結果，唔係淨係顯示嗰 60 個
+  const checked = useMemo(() => {
     const kw = q.trim().toLowerCase();
     // 打咗課程名／Code 就搵晒所有範疇，唔好俾預設興趣範疇收埋課程
     const fld = kw ? "ALL" : field;
-    let ps = PROGRAMMES.filter((p) => (uni === "ALL" || p.u === uni) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    const ps = PROGRAMMES.filter((p) => (uni === "ALL" || p.u === uni) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    return ps.map((p) => checkProgramme(p, st));
+  }, [q, uni, st, field, subj]);
+  const counts = useMemo(() => tierCounts(checked), [checked]);
+
+  const results = useMemo(() => {
     if (mode === "suggest") {
-      return ps.map((p) => checkProgramme(p, st)).filter((c) => c.verdict === "sunny" || c.verdict === "edge")
+      return checked.filter((c) => c.verdict === "sunny" || c.verdict === "edge")
         .sort((a, b) => (a.verdict === b.verdict ? a.gapMedian - b.gapMedian : a.verdict === "sunny" ? -1 : 1)).slice(0, 40);
     }
-    return ps.slice(0, 60).map((p) => checkProgramme(p, st));
-  }, [q, uni, mode, st, field, subj]);
+    return checked.filter((c) => inTier(c, tier)).slice(0, 60);
+  }, [checked, mode, tier]);
 
   const mine = list.map((c) => PROGRAMME_MAP.get(c)).filter(Boolean).map((p) => ({ c: checkProgramme(p!, st), r: checkProgramme(p!, rainySt) }));
   const add = (code: string) => !list.includes(code) && list.length < 20 && setList([...list, code]);
@@ -139,8 +147,21 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
             <option value="">不限</option>
             {(["M1M2", ...ELECTIVE_OPTIONS, "CHI", "ENG", "MATH"] as SubjectKey[]).map((k) => <option key={k} value={k}>{SUBJECT_LABEL[k]}</option>)}
           </select>
-          <span className="font-normal text-[#8A989D]">{results.length}{mode === "search" && results.length === 60 ? "+" : ""} 個課程</span>
+          <span className="font-normal text-[#8A989D]">{mode === "search" ? <>{counts.n[tier]} 個課程{results.length < counts.n[tier] ? `（頭 ${results.length} 個）` : ""}</> : <>{results.length} 個課程</>}</span>
         </label>
+        {mode === "search" && st.grades && (
+          <div className="mt-3">
+            <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="按你嘅分數篩選">
+              {TIERS.map((x) => (
+                <button key={x.v} type="button" aria-pressed={tier === x.v} onClick={() => setTier(x.v)} disabled={x.v !== "ALL" && counts.n[x.v] === 0}
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold disabled:opacity-40 ${tier === x.v ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#D7E2E9] bg-white text-[#0E6188]"}`}>
+                  {x.label} <span className="font-mono">{counts.n[x.v]}</span>
+                </button>
+              ))}
+            </div>
+            {counts.uq > 0 && <p className="mt-1 text-[11px] text-[#6B7C88]">其中 {counts.uq} 個你已經高過 UQ。數字按目前嘅院校／範疇／關鍵字計，分數只作參考，唔代表取錄機會。</p>}
+          </div>
+        )}
         <ul className="mt-3 max-h-[420px] divide-y divide-[#0E6188]/8 overflow-y-auto">
           {results.map((c) => (
             <li key={c.p.c} className="flex items-center gap-3 py-2.5">

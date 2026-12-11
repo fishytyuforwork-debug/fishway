@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
-  applyScenario, checkProgramme, dataTags, fmt, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
+  applyScenario, checkProgramme, dataTags, fmt, LATEST_SCORE_YEAR, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
   type ProgrammeCheck, type Student,
 } from "@/lib/pathway/engine";
 import { ELECTIVE_OPTIONS, FIELD_LABEL, SUBJECT_LABEL, UNI_LABEL, UNI_ORDER, uniName, type SubjectKey } from "@/lib/pathway/subjects";
+import { applyExtra, inUnis, sortChecks, SORTS, type SortKey } from "@/lib/pathway/filters";
 import { TIERS, inTier, tierCounts, type Tier } from "@/lib/pathway/tiers";
 import TargetPlan from "./TargetPlan";
 import { Card, DataTags, ExtLink, FishSays, Seg, StepTitle, VerdictPill } from "./ui";
@@ -100,7 +101,10 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
 
 export default function DreamReality({ st, list, setList, embedded, defaultField }: { st: Student; list: string[]; setList: (l: string[]) => void; embedded?: boolean; defaultField?: string }) {
   const [q, setQ] = useState("");
-  const [uni, setUni] = useState("ALL");
+  const [unis, setUnis] = useState<string[]>([]);
+  const [latestOnly, setLatestOnly] = useState(false);
+  const [noInterview, setNoInterview] = useState(false);
+  const [sort, setSort] = useState<SortKey>("default");
   const [mode, setMode] = useState<"search" | "suggest">("search");
   const [field, setField] = useState(defaultField ?? "ALL");
   const [subj, setSubj] = useState<SubjectKey | "">("");
@@ -112,9 +116,9 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
     const kw = q.trim().toLowerCase();
     // 打咗課程名／Code 就搵晒所有範疇，唔好俾預設興趣範疇收埋課程
     const fld = kw ? "ALL" : field;
-    const ps = PROGRAMMES.filter((p) => (uni === "ALL" || p.u === uni) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
-    return ps.map((p) => checkProgramme(p, st));
-  }, [q, uni, st, field, subj]);
+    const ps = PROGRAMMES.filter((p) => inUnis(p.u, unis) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    return applyExtra(ps.map((p) => checkProgramme(p, st)), { latestOnly, noInterview });
+  }, [q, unis, st, field, subj, latestOnly, noInterview]);
   const counts = useMemo(() => tierCounts(checked), [checked]);
 
   const results = useMemo(() => {
@@ -122,8 +126,8 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
       return checked.filter((c) => c.verdict === "sunny" || c.verdict === "edge")
         .sort((a, b) => (a.verdict === b.verdict ? a.gapMedian - b.gapMedian : a.verdict === "sunny" ? -1 : 1)).slice(0, 40);
     }
-    return checked.filter((c) => inTier(c, tier)).slice(0, 60);
-  }, [checked, mode, tier]);
+    return sortChecks(checked.filter((c) => inTier(c, tier)), sort).slice(0, 60);
+  }, [checked, mode, tier, sort]);
 
   const mine = list.map((c) => PROGRAMME_MAP.get(c)).filter(Boolean).map((p) => ({ c: checkProgramme(p!, st), r: checkProgramme(p!, rainySt) }));
   const add = (code: string) => !list.includes(code) && list.length < 20 && setList([...list, code]);
@@ -142,10 +146,12 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
             className="h-11 w-full rounded-xl border border-[#0E6188]/15 bg-white pl-9 pr-3 text-sm text-[#0E6188] outline-none focus:border-[#1680B0] focus:ring-4 focus:ring-[#1680B0]/10" />
         </div>
         <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
-          {["ALL", ...UNI_ORDER].map((u) => (
-            <button key={u} type="button" onClick={() => setUni(u)}
-              className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${uni === u ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#0E6188]/15 bg-white text-[#0E6188]"}`}>
-              {u === "ALL" ? "全部" : UNI_LABEL[u]}
+          <button type="button" onClick={() => setUnis([])}
+            className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${unis.length === 0 ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#0E6188]/15 bg-white text-[#0E6188]"}`}>全部</button>
+          {UNI_ORDER.map((u) => (
+            <button key={u} type="button" aria-pressed={unis.includes(u)} onClick={() => setUnis(unis.includes(u) ? unis.filter((x) => x !== u) : [...unis, u])}
+              className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${unis.includes(u) ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#0E6188]/15 bg-white text-[#0E6188]"}`}>
+              {UNI_LABEL[u]}
             </button>
           ))}
         </div>
@@ -166,6 +172,14 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
           </select>
           <span className="font-normal text-[#8A989D]">{mode === "search" ? <>{counts.n[tier]} 個課程{results.length < counts.n[tier] ? `（頭 ${results.length} 個）` : ""}</> : <>{results.length} 個課程</>}</span>
         </label>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-[#4E6674]">
+          <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={latestOnly} onChange={(e) => setLatestOnly(e.target.checked)} className="size-4 accent-[#0E6188]" />只睇 {LATEST_SCORE_YEAR} 年分數</label>
+          <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={noInterview} onChange={(e) => setNoInterview(e.target.checked)} className="size-4 accent-[#0E6188]" />唔要面試／作品集</label>
+          {mode === "search" && <label className="inline-flex items-center gap-1.5">排序：
+            <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="排序" className="h-8 rounded-lg border border-[#1680B0]/20 bg-white px-2 text-xs text-[#1D4E89]">
+              {SORTS.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
+            </select></label>}
+        </div>
         {mode === "search" && st.grades && (
           <div className="mt-3">
             <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="按你嘅分數篩選">

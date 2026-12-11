@@ -17,7 +17,7 @@ function Sec({ n, title, children }: { n: number; title: string; children: React
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-white text-[#0F2D3B]">
+    <div className="min-h-screen bg-[#F3F9FC] text-[#0F2D3B]">
       <header className="sticky top-0 z-30 border-b border-[#E3EAEF] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[760px] items-center justify-between px-4 py-3">
           <a href="/" className="flex items-center gap-2 text-[17px] font-black text-[#0E6188]"><FishwayMark size={32} id="fw-privacy" />魚路 Fishway</a>
@@ -28,7 +28,7 @@ export default function Privacy() {
       <main className="mx-auto max-w-[760px] px-4 pb-20 pt-8">
         <PageTitle crumb="魚路 › 私隱政策" title="私隱政策" sub={`最後更新：${UPDATED}`} />
 
-        <div className="rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-[#F5F9FC] p-5">
+        <div className="rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-white p-5">
           <p className="text-[17px] font-black leading-8 text-[#0F2D3B]">一句講晒：你嘅資料只會儲喺你自己部機。Fish Sir 唔會收、唔會睇、唔會賣，乜都唔攞。</p>
           <p className="mt-2 text-[14px] leading-7 text-[#3F5566]">魚路冇帳戶、冇登入、冇伺服器資料庫，亦冇任何追蹤、廣告或者分析工具。</p>
         </div>

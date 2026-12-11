@@ -65,6 +65,7 @@ CI (`.github/workflows/ci.yml`) runs build, `pnpm check` (tsc) and `pnpm test` (
 
 ## Brand and design
 Editorial look, modelled on the Non JUPAS 資訊頻道 site Fish liked: white page, big bold black titles, thin borders, one accent colour.
+- Page background: very light blue `#F3F9FC` (cards, header and `Notice`/`FishSays` are white so they stand out; footer band `#E8F2F9`).
 - Colours: accent deep #0E6188 (buttons, active nav, links), ocean #1680B0 (small labels), cyan #3FC1D6, navy #0A2C3A, text #0F2D3B, muted #4E6674/#5B6F7C, borders #E3EAEF (inputs #D7E2E9), tinted panels #F5F9FC.
 - Type: Noto Sans TC only (no serif). Page titles use `<PageTitle crumb title sub action>` (30px mobile / 40px desktop, weight 900). Card headings are 17px/900.
 - Components in `ui.tsx`:

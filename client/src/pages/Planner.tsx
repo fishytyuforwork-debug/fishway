@@ -120,7 +120,7 @@ export default function Planner() {
   const name = s.profile.name;
 
   return (
-    <div className="min-h-screen bg-white text-[#0F2D3B]">
+    <div className="min-h-screen bg-[#F3F9FC] text-[#0F2D3B]">
       {/* Top bar：手機淨係 logo；電腦有文字導覽（參考編輯式網站） */}
       <header className="sticky top-0 z-40 border-b border-[#E3EAEF] bg-white/95 backdrop-blur print:hidden">
         <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 px-4 lg:h-[72px] lg:px-8">
@@ -158,7 +158,7 @@ export default function Planner() {
           )}
 
           {tab === "home" && resultsSeason && (
-            <button type="button" onClick={() => { setSchedView("results"); setTab("schedule"); }} className="mb-5 flex w-full items-center gap-3 rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-[#F5F9FC] p-4 text-left print:hidden">
+            <button type="button" onClick={() => { setSchedView("results"); setTab("schedule"); }} className="mb-5 flex w-full items-center gap-3 rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-white p-4 text-left print:hidden">
               <CalendarCheck className="size-6 shrink-0 text-[#0E6188]" />
               <span className="min-w-0 flex-1"><b className="block text-[15px] text-[#0F2D3B]">D-Day 模式已經開咗</b><span className="text-[13px] text-[#4E6674]">入真成績、睇三大選擇、跟死線做嘢 →</span></span>
             </button>
@@ -184,7 +184,7 @@ export default function Planner() {
 
         </main>
 
-        <footer className="mt-14 border-t border-[#E3EAEF] bg-[#F5F9FC] print:hidden">
+        <footer className="mt-14 border-t border-[#DCE9F1] bg-[#E8F2F9] print:hidden">
           <div className="mx-auto max-w-[1120px] px-4 py-8 lg:px-8">
             <nav className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[#4E6674]">
               <a href="https://www.jupas.edu.hk" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">JUPAS</a>

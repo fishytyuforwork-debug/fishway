@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Planner from "./pages/Planner";
+import Privacy from "./pages/Privacy";
 
 
 function Router() {
@@ -14,6 +15,7 @@ function Router() {
       {/* 舊連結照樣用得 */}
       <Route path={"/planner"} component={Planner} />
       <Route path={"/calculator"} component={Planner} />
+      <Route path={"/privacy"} component={Privacy} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

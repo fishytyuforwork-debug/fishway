@@ -3,6 +3,8 @@ import type { Level, SubjectKey } from "@/lib/pathway/subjects";
 import { APL_OPTIONS, OL_OPTIONS, type AplGrade } from "@/lib/pathway/extras";
 import { ELECTIVE_OPTIONS, LEVELS, SUBJECT_LABEL } from "@/lib/pathway/subjects";
 import { best5Raw, type Grades } from "@/lib/pathway/engine";
+import ScoreSets from "./ScoreSets";
+import type { ScoreData, ScoreSet } from "@/lib/pathway/scoresets";
 import { Card, FishSays, GradeChips, Seg, PageTitle } from "./ui";
 
 export type Source = "mock" | "school" | "f5" | "dse";
@@ -40,7 +42,7 @@ function LevelPicker({ value, onChange }: { value?: Level; onChange: (l: Level) 
   );
 }
 
-export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd, onSource, onDrops, ol, apl, onOl, onApl }: Props & { ol?: string; apl?: AplGrade; onOl: (v?: string) => void; onApl: (v?: AplGrade) => void }) {
+export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd, onSource, onDrops, ol, apl, onOl, onApl, sets, activeSet, onSets, onActiveSet, onLoadSet }: Props & { ol?: string; apl?: AplGrade; onOl: (v?: string) => void; onApl: (v?: AplGrade) => void; sets: ScoreSet[]; activeSet?: string; onSets: (s: ScoreSet[]) => void; onActiveSet: (id?: string) => void; onLoadSet: (d: ScoreData) => void }) {
   const electives = (Object.keys(grades) as SubjectKey[]).filter((s) => !["CHI", "ENG", "MATH", "M1M2"].includes(s));
   const unused = ELECTIVE_OPTIONS.filter((s) => !(s in grades));
   const set = (s: SubjectKey, l: Level) => onGrades({ ...grades, [s]: l });
@@ -50,6 +52,7 @@ export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd
     <div>
       <PageTitle crumb="魚路 › 成績" title="我嘅成績" sub="用 Mock／校內考試／F5 成績都得，最緊要誠實。放榜後入返真實成績再計一次。" />
       <div className="mb-3"><GradeChips grades={grades} csd={csd} /></div>
+      <ScoreSets cur={{ grades, csd, drops, source, ol, apl }} sets={sets} setSets={onSets} active={activeSet} setActive={onActiveSet} load={onLoadSet} />
       <Card>
         <div className="mb-5 flex flex-wrap items-center gap-3">
           <span className="text-sm font-bold text-[#0F2D3B]">成績來源</span>

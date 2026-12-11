@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
-import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, LayoutGrid, PenLine, RotateCcw, School, ShieldCheck, Smartphone, X } from "lucide-react";
+import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, LayoutGrid, PenLine, RotateCcw, School, Smartphone, X } from "lucide-react";
 import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
@@ -7,6 +7,7 @@ import type { EAppStatus } from "@/components/planner/EAppTab";
 import InstallHint, { canInstallHere, shouldAutoShowInstall } from "@/components/planner/InstallHint";
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import { privacyHref } from "@/lib/pathway/privacy";
+import { ShieldCheck } from "lucide-react";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
 import Dashboard from "@/components/planner/Dashboard";
 import JupasTab from "@/components/planner/JupasTab";

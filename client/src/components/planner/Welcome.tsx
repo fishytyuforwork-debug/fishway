@@ -5,7 +5,7 @@ import { Mascot } from "./ui";
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import { privacyHref } from "@/lib/pathway/privacy";
 
-export type Profile = { name: string; role: "student" | "parent"; year: "F5" | "F6" | "repeat" | ""; school: string; fields: string[]; goals: string[] };
+export type Profile = { name: string; role: "student" | "parent"; year: "F4" | "F5" | "F6" | "repeat" | ""; school: string; fields: string[]; goals: string[] };
 export const EMPTY_PROFILE: Profile = { name: "", role: "student", year: "", school: "", fields: [], goals: [] };
 
 export const GOALS: { v: string; label: string }[] = [
@@ -58,7 +58,7 @@ export default function Welcome({ initial, onDone, editing }: { initial: Profile
             <div>
               <span className={label}>{p.role === "parent" ? "子女年級" : "年級"}</span>
               <div className="flex flex-wrap gap-2">
-                {([["F5", "中五"], ["F6", "中六"], ["repeat", "重讀／自修"]] as const).map(([v, l]) => <Choice key={v} on={p.year === v} onClick={() => up("year", v)}>{l}</Choice>)}
+                {([["F4", "中四（先睇下）"], ["F5", "中五"], ["F6", "中六"], ["repeat", "重讀／自修"]] as const).map(([v, l]) => <Choice key={v} on={p.year === v} onClick={() => up("year", v)}>{l}</Choice>)}
               </div>
             </div>
             <div className="sm:col-span-2">

@@ -14,6 +14,7 @@ import { STATUS, type EAppChoice } from "@/lib/pathway/eapp";
 import { buildModel, SHORT, SRC } from "./model";
 import { MASCOT_SRC } from "@/lib/pathway/brand";
 import { GradeChips, Mascot, VerdictPill } from "./ui";
+import { guideHref } from "@/lib/pathway/privacy";
 
 const DOT: Record<string, string> = { open: "bg-[#5E9A6D]", maybe: "bg-[#E0A93B]", closed: "bg-[#D5DAE0]" };
 
@@ -60,7 +61,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
   const picks = profile.fields.length ? PROGRAMMES.filter((p) => p.fd?.some((f) => profile.fields.includes(f)) && !list.includes(p.c))
     .map((p) => checkProgramme(p, st)).filter((c) => c.verdict === "sunny" || c.verdict === "edge")
     .sort((a, b) => (a.verdict === b.verdict ? a.gapMedian - b.gapMedian : a.verdict === "sunny" ? -1 : 1)) : [];
-  const yearLabel = { F5: "中五", F6: "中六", repeat: "重讀", "": "" }[profile.year];
+  const yearLabel = { F4: "中四", F5: "中五", F6: "中六", repeat: "重讀", "": "" }[profile.year];
   const downloadPdf = async () => {
     setPdfMsg("整緊 PDF…");
     try {
@@ -96,6 +97,21 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
         </div>
         <div className="mt-4"><GradeChips grades={st.grades} csd={st.csd} onClick={() => onGo("grades")} /></div>
       </header>
+      {profile.year === "F4" && (
+        <div className="rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-white p-5">
+          <p className="text-[17px] font-black text-[#0F2D3B]">中四：先睇下之後會點</p>
+          <p className="mt-1 text-[13px] leading-6 text-[#4E6674]">未有 DSE 成績好正常。而家見到嘅分數係示範數字，你可以去「成績」入返校內試成績試玩，唔準都冇所謂，但唔好當真。</p>
+          <ol className="mt-3 space-y-2 text-[14px] leading-6 text-[#3F5566]">
+            <li><b className="text-[#0F2D3B]">中四：</b>認識 JUPAS 點運作、揀選修、睇下自己對邊啲範疇有興趣。</li>
+            <li><b className="text-[#0F2D3B]">中五：</b>用 Mock／校內成績試算，睇邊啲課程有機會，邊科要追。</li>
+            <li><b className="text-[#0F2D3B]">中六：</b>認真砌 20 個 Choice，準備自述（SLP）同面試，放榜後用真成績再計一次。</li>
+          </ol>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a href={guideHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="rounded-full bg-[#0E6188] px-4 py-2 text-[13px] font-bold text-white">睇 JUPAS 懶人包</a>
+            <button type="button" onClick={() => onGo("jupas")} className="rounded-full border border-[#D7E2E9] bg-white px-4 py-2 text-[13px] font-bold text-[#0E6188]">睇下有咩課程</button>
+          </div>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         {[
           ["預期 Best 5", "", model.best5, "grades"],

@@ -5,6 +5,7 @@ import {
   type ProgrammeCheck, type Student,
 } from "@/lib/pathway/engine";
 import { ELECTIVE_OPTIONS, FIELD_LABEL, SUBJECT_LABEL, UNI_LABEL, UNI_ORDER, uniName, type SubjectKey } from "@/lib/pathway/subjects";
+import TargetPlan from "./TargetPlan";
 import { Card, ExtLink, FishSays, Seg, StepTitle, VerdictPill } from "./ui";
 
 function ScoreBar({ c }: { c: ProgrammeCheck }) {
@@ -32,7 +33,7 @@ function ScoreBar({ c }: { c: ProgrammeCheck }) {
 import RETAKE from "@/data/retake.json";
 const RT_YEAR = RETAKE.year;
 
-export function ProgrammeCard({ c, rainy, onRemove, retake }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void; retake?: boolean }) {
+export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void; retake?: boolean; st?: Student }) {
   const { p } = c;
   const rt = retake ? retakeNote(p) : null;
   return (
@@ -69,6 +70,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake }: { c: ProgrammeChec
           <p key={n.label} className="rounded-xl bg-[#EAF5FA] px-3 py-2 text-[12px] leading-5 text-[#1E4A5F]"><b className="text-[#0E6188]">🎤 {n.label}</b>{n.detail && <>：{n.detail}</>}<span className="text-[#8A989D]">（上年安排）</span></p>
         ))}
         {c.upgrade && c.gapMedian > 0 && <p>📈 最抵追：<b>{SUBJECT_LABEL[c.upgrade.s]}</b> 升一級 = +{fmt(c.upgrade.gain)} 分</p>}
+        {st && c.verdict !== "sunny" && <TargetPlan p={p} st={st} />}
         {p.k !== "exact" && <p className="text-[12px] text-[#8A6A2A]">⚠ 估算：{p.n ?? "計分方法未完全公開"}</p>}
         {p.k === "exact" && p.n && <p className="text-[12px] text-[#6B7C88]">ℹ {p.n}</p>}
         <p className="text-[11px] text-[#8A989D]">{p.m != null ? `${p.y} 年收生數據` : "新課程／未有往年分數"} · 計分資料參考 <ExtLink href="https://jupascal.com">JUPASCal</ExtLink>，請同大學官網再對一次</p>
@@ -160,7 +162,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
       <h3 className="mb-2 text-xl font-black tracking-tight text-[#0F2D3B]">我嘅清單（{list.length}/20）</h3>
       {mine.length === 0 && <Card><p className="text-sm text-[#6B7C88]">撳上面嘅「＋」加入你心儀嘅課程，最多 20 個（即係 JUPAS 20 個 choice）。</p></Card>}
       <div className="grid gap-3 lg:grid-cols-2">
-        {mine.map(({ c, r }) => <ProgrammeCard key={c.p.c} c={c} rainy={r} retake={st.retake} onRemove={() => setList(list.filter((x) => x !== c.p.c))} />)}
+        {mine.map(({ c, r }) => <ProgrammeCard key={c.p.c} c={c} rainy={r} retake={st.retake} st={st} onRemove={() => setList(list.filter((x) => x !== c.p.c))} />)}
       </div>
       <div className="mt-4">
         <FishSays>Sunny Day 唔代表可以鬆懈；Rainy Day 都唔代表冇得救。睇清楚「最抵追」嗰科——好多時候一科升一級，已經可以由 LQ 跳上 Median。但如果全部科都想衝，壓力會好大，揀一兩科主攻就夠。</FishSays>

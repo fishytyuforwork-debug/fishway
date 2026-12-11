@@ -108,7 +108,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
                       <button type="button" onClick={() => move(i, 1)} aria-label="下移" className="text-[#8A989D] hover:text-[#0E6188]"><ArrowDown className="size-4" /></button>
                     </div>
                   </div>
-                  {open === c.p.c && <div className="mt-2"><ProgrammeCard c={c} rainy={checkProgramme(c.p, rainy)} retake={st.retake} onRemove={() => { setList(list.filter((x) => x !== c.p.c)); setOpen(null); }} /></div>}
+                  {open === c.p.c && <div className="mt-2"><ProgrammeCard c={c} rainy={checkProgramme(c.p, rainy)} retake={st.retake} st={st} onRemove={() => { setList(list.filter((x) => x !== c.p.c)); setOpen(null); }} /></div>}
                   </div>
                 );
               })}

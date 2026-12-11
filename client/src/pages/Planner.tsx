@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactElement } from "react";
+import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, LayoutGrid, PenLine, RotateCcw, School, Smartphone, X } from "lucide-react";
 import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
@@ -23,7 +23,7 @@ import { FishwayMark } from "@/components/planner/Logo";
 import { FishSays } from "@/components/planner/ui";
 
 type Tab = "home" | "grades" | "jupas" | "eapp" | "schedule" | "slp" | "guide";
-const TABS: { v: Tab; label: string; short?: string; Icon: (p: { className?: string }) => ReactElement }[] = [
+const TABS: { v: Tab; label: string; short?: string; Icon: ComponentType<{ className?: string }> }[] = [
   { v: "home", label: "儀表板", Icon: LayoutDashboard },
   { v: "grades", label: "成績", Icon: PenLine },
   { v: "jupas", label: "JUPAS", Icon: GraduationCap },

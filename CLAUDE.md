@@ -28,8 +28,11 @@ pnpm install
 pnpm dev                # http://localhost:3000
 pnpm run build:static   # what Vercel runs → dist/public
 pnpm check              # tsc
+pnpm test               # vitest (scoring + data checks)
 ```
-Vercel settings live in `vercel.json`. There is no `pnpm-lock.yaml` yet: commit the one the first successful install creates. `wouter` is pinned to 3.7.1 because `patches/wouter@3.7.1.patch` only applies to that version.
+Vercel settings live in `vercel.json`. CI and Vercel both install with `--frozen-lockfile`, so after changing `package.json` run `pnpm install` and commit the updated `pnpm-lock.yaml` in the same PR (use pnpm 10.4.1, the `packageManager` version). `wouter` is pinned to 3.7.1 because `patches/wouter@3.7.1.patch` only applies to that version.
+
+CI (`.github/workflows/ci.yml`) runs build, `pnpm check` (tsc) and `pnpm test` (vitest); all three must pass. Scoring tests live in `client/src/lib/pathway/engine.test.ts` and check the engine against official university figures. After a yearly data update, run `pnpm test`.
 
 ## Layout
 - `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.

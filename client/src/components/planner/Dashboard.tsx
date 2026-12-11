@@ -20,9 +20,9 @@ const DOT: Record<string, string> = { open: "bg-[#5E9A6D]", maybe: "bg-[#E0A93B]
 function Panel({ title, action, onAction, children }: { title: string; action?: string; onAction?: () => void; children: ReactNode }) {
   return (
     <section className="min-w-0 rounded-2xl border border-[#E3EAEF] bg-white p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-[17px] font-black tracking-tight text-[#0F2D3B]">{title.startsWith("Fish Sir") && <Mascot size={28} />}{title}</h2>
-        {action && <button type="button" onClick={onAction} className="inline-flex items-center text-xs font-bold text-[#1680B0]">{action}<ChevronRight className="size-3.5" /></button>}
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <h2 className="flex min-w-0 items-center gap-2 text-[17px] font-black tracking-tight text-[#0F2D3B]">{title.startsWith("Fish Sir") && <Mascot size={28} />}{title}</h2>
+        {action && <button type="button" onClick={onAction} className="inline-flex shrink-0 items-center whitespace-nowrap pt-1 text-xs font-bold text-[#1680B0]">{action}<ChevronRight className="size-3.5" /></button>}
       </div>
       {children}
     </section>
@@ -98,14 +98,14 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
       </header>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         {[
-          ["預期 Best 5", model.best5, "grades"],
-          [`Rainy Day（${model.rainyText}）`, model.rainy5, "grades"],
-          ["JUPAS 夠 Median", `${sunny}/${list.length}`, "jupas"],
-          ["E-APP 選擇", eapp.length, "eapp"],
-        ].map(([k, v, go]) => (
-          <button key={k as string} type="button" onClick={() => onGo(go as string)} className="min-w-0 rounded-2xl border border-[#E3EAEF] bg-white p-4 text-left transition hover:border-[#0E6188]/40">
-            <p className="truncate text-[12px] font-bold text-[#5B6F7C]">{k}</p>
-            <p className="mt-1 text-[32px] font-black leading-none tracking-tight text-[#0E6188]">{v}</p>
+          ["預期 Best 5", "", model.best5, "grades"],
+          ["Rainy Day", model.rainyText, model.rainy5, "grades"],
+          ["JUPAS 夠 Median", "", `${sunny}/${list.length}`, "jupas"],
+          ["E-APP 選擇", "", eapp.length, "eapp"],
+        ].map(([k, sub, v, go]) => (
+          <button key={k as string} type="button" onClick={() => onGo(go as string)} className="flex min-w-0 flex-col items-start justify-between gap-2 rounded-2xl border border-[#E3EAEF] bg-white p-4 text-left transition hover:border-[#0E6188]/40">
+            <p className="text-[12px] font-bold leading-4 text-[#5B6F7C]">{k}{sub ? <span className="block truncate font-normal text-[#8A989D]">{sub}</span> : null}</p>
+            <p className="text-[32px] font-black leading-none tracking-tight text-[#0E6188]">{v}</p>
           </button>
         ))}
       </div>

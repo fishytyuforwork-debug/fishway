@@ -4,7 +4,7 @@ import { applyScenario, naTags, rainyDesc, retakeNote } from "@/lib/pathway/engi
 import { ProgrammeCard } from "./DreamReality";
 import { checkProgramme, fmt, PROGRAMME_MAP, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { uniName } from "@/lib/pathway/subjects";
-import { Card, DataTags, FishSays, StepTitle, VerdictPill } from "./ui";
+import { Card, CheckMark, DataTags, FishSays, StepTitle, VerdictPill } from "./ui";
 
 export const BANDS = [
   { b: "A", from: 0, to: 3, hint: "約 82–90% 派位喺呢度發生" },
@@ -75,7 +75,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
         <h3 className="mb-2 text-sm font-bold text-[#0F2D3B]">Fish 嘅 Checklist</h3>
         <ul className="space-y-1.5">
           {checks.map((c) => (
-            <li key={c.text} className="flex gap-2 text-sm leading-6"><span>{c.ok ? "✅" : "⬜"}</span><span className={c.ok ? "text-[#2F5B3E]" : "text-[#506878]"}>{c.text}</span></li>
+            <li key={c.text} className="flex gap-2 text-sm leading-6"><CheckMark ok={c.ok} /><span className={c.ok ? "text-[#2F5B3E]" : "text-[#506878]"}>{c.text}</span></li>
           ))}
         </ul>
       </Card>}

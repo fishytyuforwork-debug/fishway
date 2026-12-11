@@ -4,7 +4,7 @@ import DROPPED from "@/data/dropped_programmes.json";
 import BandPlanner, { bandChecks, bandSummary } from "./BandPlanner";
 import DreamReality from "./DreamReality";
 import Compare from "./Compare";
-import { Card, Notice, Seg, PageTitle } from "./ui";
+import { Card, CheckMark, Notice, Seg, PageTitle } from "./ui";
 import ImportPdf from "./ImportPdf";
 import { FileUp } from "lucide-react";
 
@@ -56,7 +56,7 @@ export default function JupasTab({ st, interests, list, setList, happy, setHappy
           )}
           <Card className="!p-4">
             <ul className="grid gap-1.5 sm:grid-cols-2">
-              {checks.map((c) => <li key={c.text} className="flex gap-2 text-[13px] leading-5"><span>{c.ok ? "✅" : "⬜"}</span><span className={c.ok ? "text-[#2F5B3E]" : "text-[#506878]"}>{c.text}</span></li>)}
+              {checks.map((c) => <li key={c.text} className="flex gap-2 text-[13px] leading-5"><CheckMark ok={c.ok} /><span className={c.ok ? "text-[#2F5B3E]" : "text-[#506878]"}>{c.text}</span></li>)}
             </ul>
           </Card>
           <p className="text-[12px] text-[#6B7C88]">撳課程名睇詳細分數；▲▼ 調次序；♥ ＝ 甘心讀。</p>

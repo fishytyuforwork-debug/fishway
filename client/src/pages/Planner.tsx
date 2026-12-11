@@ -193,7 +193,7 @@ export default function Planner() {
               <a href="https://jupascal.com" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">JUPASCal</a>
               <a href="https://www.instagram.com/fishsirenglish/" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">FishEnglish</a>
               <a href={privacyHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="hover:text-[#0E6188]">私隱政策</a>
-              {canInstallHere() && <button type="button" onClick={() => setShowInstall(true)} className="hover:text-[#0E6188]">📱 加到主畫面</button>}
+              {canInstallHere() && <button type="button" onClick={() => setShowInstall(true)} className="inline-flex items-center gap-1 hover:text-[#0E6188]"><Smartphone className="size-3.5" />加到主畫面</button>}
             </nav>
             <p className="mt-4 text-[12px] leading-6 text-[#5B6F7C]">資料參考：JUPASCal、FishEnglish《擇路手記》及《DSE 放榜急救包》、JUPAS／Concourse。分數只作參考，唔代表取錄機會。</p>
             <p className="mt-1 text-[12px] leading-6 text-[#5B6F7C]">你入嘅資料只儲喺你部機，Fish Sir 唔會收集任何資料。</p>

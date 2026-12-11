@@ -16,6 +16,12 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
       - name: Build (same command Vercel runs)
         run: pnpm run build:static
-      - name: Type check (report only for now)
+      - name: Type check
         run: pnpm check
-        continue-on-error: true
+      - name: Tests
+        run: pnpm test
+      - name: Save lockfile (to commit it)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnpm-lock
+          path: pnpm-lock.yaml

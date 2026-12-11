@@ -3,6 +3,7 @@ import { PROGRAMME_MAP, type Student } from "@/lib/pathway/engine";
 import DROPPED from "@/data/dropped_programmes.json";
 import BandPlanner, { bandChecks, bandSummary } from "./BandPlanner";
 import DreamReality from "./DreamReality";
+import Compare from "./Compare";
 import { Card, Notice, Seg, PageTitle } from "./ui";
 import ImportPdf from "./ImportPdf";
 import { FileUp } from "lucide-react";
@@ -10,7 +11,7 @@ import { FileUp } from "lucide-react";
 export default function JupasTab({ st, interests, list, setList, happy, setHappy }: {
   st: Student; interests: string[]; list: string[]; setList: (l: string[]) => void; happy: string[]; setHappy: (h: string[]) => void;
 }) {
-  const [view, setView] = useState<"mine" | "find">(list.length ? "mine" : "find");
+  const [view, setView] = useState<"mine" | "find" | "compare">(list.length ? "mine" : "find");
   const { checks } = bandChecks(st, list, happy);
   const sum = bandSummary(st, list);
   const [imp, setImp] = useState(false);
@@ -22,12 +23,13 @@ export default function JupasTab({ st, interests, list, setList, happy, setHappy
       <PageTitle crumb="魚路 › JUPAS" title="JUPAS：Dream vs Reality" sub="每個課程用佢自己嘅計分方法計，同收生 Median 比（唔好用 LQ，會俾假希望）。" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅 20 個 choice（${list.length}）` }, { v: "find", label: "搵課程" }]} />
+          <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅 20 個 choice（${list.length}）` }, { v: "find", label: "搵課程" }, { v: "compare", label: "比較" }]} />
           <button type="button" onClick={() => setImp(true)} className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E2E9] bg-white px-4 py-2 text-[13px] font-bold text-[#0E6188] hover:border-[#0E6188]"><FileUp className="size-4" />匯入 PDF</button>
         </div>
       </div>
       {imp && <ImportPdf list={list} setList={(l) => { setList(l); setView("mine"); }} onClose={() => setImp(false)} />}
       {view === "find" && <DreamReality st={st} list={list} setList={setList} embedded defaultField={interests[0]} />}
+      {view === "compare" && <Compare st={st} list={list} />}
       {view === "mine" && (
         <>
           {gone.length > 0 && (

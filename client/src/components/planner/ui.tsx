@@ -1,6 +1,14 @@
 import type { ReactNode } from "react";
+import { Check } from "lucide-react";
 import { dataTags, type PathStatus, type Programme, type Verdict } from "@/lib/pathway/engine";
 import { MASCOT_SRC } from "@/lib/pathway/brand";
+
+/** 清單入面嘅 ✓／○（用線條 icon，唔用 emoji，同其他 icon 一致） */
+export function CheckMark({ ok }: { ok: boolean }) {
+  return ok
+    ? <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#3F8A57] text-white" aria-label="已達到"><Check className="size-3" strokeWidth={3} /></span>
+    : <span className="mt-0.5 size-4 shrink-0 rounded-full border-[1.5px] border-[#C5D3DC]" aria-label="未達到" />;
+}
 
 export function Mascot({ size = 40, className = "" }: { size?: number; className?: string }) {
   return <img src={MASCOT_SRC} alt="Fish Sir" width={size} height={size} className={`shrink-0 rounded-full border-2 border-white shadow-sm ${className}`} style={{ width: size, height: size }} />;
@@ -105,9 +113,9 @@ export function GradeChips({ grades, csd, onClick }: { grades: Record<string, st
   const order = ["CHI", "ENG", "MATH"];
   const keys = [...order.filter((k) => grades[k]), "CSD", ...Object.keys(grades).filter((k) => !order.includes(k) && grades[k])];
   return (
-    <button type="button" onClick={onClick} className="flex flex-wrap gap-1.5 text-left">
+    <button type="button" onClick={onClick} className="grid w-full grid-cols-4 gap-1.5 text-left sm:flex sm:flex-wrap">
       {keys.map((k) => (
-        <span key={k} className="flex min-w-[46px] flex-col items-center rounded-xl border border-[#E3EAEF] bg-white px-2 py-1.5 leading-tight">
+        <span key={k} className="flex w-full min-w-0 flex-col items-center rounded-xl sm:w-auto sm:min-w-[46px] border border-[#E3EAEF] bg-white px-2 py-1.5 leading-tight">
           <span className="text-[10px] font-bold text-[#1680B0]">{k === "CSD" ? "公社" : SHORT_SUBJ[k] ?? k}</span>
           <span className="text-sm font-bold text-[#0A2C3A]">{k === "CSD" ? (csd ? "A" : "U") : grades[k]}</span>
         </span>

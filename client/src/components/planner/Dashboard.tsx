@@ -10,9 +10,8 @@ import { deadlineEvents, fmtDate } from "@/lib/pathway/dates";
 import CalDownload from "./CalDownload";
 import { canvasesToPdf, inClaudeArtifact, saveFile } from "@/lib/pathway/pdf";
 import { bandLabel } from "./BandPlanner";
-import { STATUS, type EAppChoice } from "./EAppTab";
+import { STATUS, type EAppChoice } from "@/lib/pathway/eapp";
 import { buildModel, SHORT, SRC } from "./model";
-import { drawReport, loadMascot } from "./report";
 import { MASCOT_SRC } from "@/lib/pathway/brand";
 import { GradeChips, Mascot, VerdictPill } from "./ui";
 
@@ -65,6 +64,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
   const downloadPdf = async () => {
     setPdfMsg("整緊 PDF…");
     try {
+      const { drawReport, loadMascot } = await import("./report"); // 撳先載入，等首頁快啲
       const bytes = canvasesToPdf(drawReport(model, await loadMascot(MASCOT_SRC)));
       const r = await saveFile(`${name || "我"}嘅升學計劃.pdf`, bytes);
       setPdfMsg(r === "saved" ? "已儲存 ✓" : r === "declined" ? "" : "儲存唔到，試吓用電腦開");

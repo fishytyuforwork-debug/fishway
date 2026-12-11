@@ -35,7 +35,7 @@ Vercel settings live in `vercel.json`. CI and Vercel both install with `--frozen
 CI (`.github/workflows/ci.yml`) runs build, `pnpm check` (tsc) and `pnpm test` (vitest); all three must pass. Scoring tests live in `client/src/lib/pathway/engine.test.ts` and check the engine against official university figures. After a yearly data update, run `pnpm test`.
 
 ## Layout
-- `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it.
+- `client/src/pages/Planner.tsx`: app shell, state, localStorage (`fish-pathway-planner-v1`), share-link import. Routes `/`, `/planner` and `/calculator` all load it. The E-APP, 日程, 自述 and 升學指南 tabs are `lazy()` chunks (preloaded when idle) so the first screen downloads less; the dashboard's PDF code (`report.ts`) loads on click. Don't import values from those tab files into always-loaded code: put shared types/helpers in `lib/pathway/` (e.g. `eapp.ts`, `psplan.ts`).
 - `client/src/components/planner/`: Dashboard, Welcome (registration), GradeInput, JupasTab, BandPlanner, DreamReality (programme search), EAppTab, PlanB (升學指南), PathwayMap, ImportPdf, report.ts (canvas PDF), model.ts (dashboard model), Schedule.tsx (日程 tab: segments 面試 = Interviews.tsx, D-Day = ResultsDay.tsx; students see results day as "D-Day", official event names stay 「DSE 放榜」), SLPTab.tsx (自述 tab: 全攻略／計劃／範例／詞庫) + PSPlanner.tsx (6-step personal statement planner), Interviews.tsx (interview planner: date/time/mode/place, countdown, prep checklist, .ics), ResultsDay.tsx (real results, three plans, deadlines, checklist), WhatIf.tsx (成績 tab: 而家 vs 方案 B／C, shows which JUPAS choices change verdict; saved as `wi`), CalDownload.tsx (shared 加入日曆 .ics button), ui.tsx, Logo.tsx, InstallHint.tsx (home-screen reminder; `client/public/manifest.webmanifest` + `brand/apple-touch-icon.png`).
 - `client/src/lib/pathway/`:
   - engine.ts: scoring, verdicts, Sunny/Rainy scenarios, interview tags.
@@ -45,6 +45,7 @@ CI (`.github/workflows/ci.yml`) runs build, `pnpm check` (tsc) and `pnpm test` (
   - routes.ts: 內地文憑試收生計劃 and 台灣海外聯招 key dates (with sources), shown in 升學指南 › 內地／台灣 with 加入日曆. **Update by hand every year.**
   - pdf.ts: PDF save and import.
   - share.ts: `#plan=` share links.
+  - eapp.ts: E-APP choice types, status labels and checklist (no catalogue data). psplan.ts: personal-statement plan type and `EMPTY_PS`.
   - slp.ts: SLP／自述 content from Fish's booklet《SLP の全方位攻略》: dimensions, misconceptions, cliché list, adjectives → fields, lexicon, sentence starters, 9 sample essays. Edit wording here.
   - brand.ts.
 - `client/src/data/`: **generated, don't hand-edit.** Rebuild with `pnpm data:update` (`scripts/jupas-data/update_all.py`) from `scripts/jupas-data/raw/`.

@@ -71,7 +71,7 @@ function load(): State {
 
 function fromPlan(p: SharePlan): State {
   return {
-    ...DEFAULT, grades: p.g, csd: p.c, drops: p.d ?? {}, source: (p.src as Source) ?? "mock", list: p.l, happy: p.h ?? [],
+    ...DEFAULT, grades: p.g, csd: p.c, drops: p.d ?? {}, ol: p.ol, apl: p.ap, source: (p.src as Source) ?? "mock", list: p.l, happy: p.h ?? [],
     eapp: (p.e ?? []).map((e, i) => ({ id: `share-${i}`, inst: e.i, title: e.t, status: e.st as EAppStatus, sssdp: !!e.s })),
     ivs: (p.iv ?? []).map((x, i) => ({ id: `share-iv-${i}`, src: "other" as const, title: x.t, inst: x.i, date: x.d, time: x.tm, mode: (x.m as Interview["mode"]) ?? "face", place: x.p, prep: [] })),
     profile: { ...EMPTY_PROFILE, name: p.n, year: (p.y as Profile["year"]) ?? "", school: p.s ?? "", fields: p.f ?? [], goals: p.o ?? [] },

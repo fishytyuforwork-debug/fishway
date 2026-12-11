@@ -45,7 +45,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
   const bd = breakdownOf(c, st?.grades ?? ({} as never), st?.ol);
   const src = sourceInfo(p);
   const extraNotes = [
-    olCounted(p, st?.ol) ? `已將你嘅其他語言成績計入（城大換算表）` : olNote(p, st?.ol),
+    olCounted(p, st?.ol) ? `已將你嘅其他語言成績計入（按${uniName(p)}嘅官方換算表）` : olNote(p, st?.ol),
     aplNote(p, st?.apl),
   ].filter((x): x is string => !!x);
   const url = officialUrl(p);

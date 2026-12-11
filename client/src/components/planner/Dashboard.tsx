@@ -39,7 +39,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
   const [paste, setPaste] = useState("");
   const plan: SharePlan = {
     v: 1, n: name, y: profile.year || undefined, s: profile.school || undefined, f: profile.fields, o: profile.goals,
-    g: st.grades, c: st.csd, d: st.drops, l: list, h: happy, src: source,
+    g: st.grades, c: st.csd, d: st.drops, ...(st.ol ? { ol: st.ol } : {}), ...(st.apl ? { ap: st.apl } : {}), l: list, h: happy, src: source,
     e: eapp.map((e) => ({ i: e.inst, t: e.title, st: e.status, ...(e.sssdp ? { s: 1 as const } : {}) })),
     iv: ivs.map((x) => ({ t: x.title, i: x.inst, d: x.date, tm: x.time, m: x.mode, p: x.place })),
   };

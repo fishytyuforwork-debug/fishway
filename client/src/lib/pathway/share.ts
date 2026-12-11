@@ -15,6 +15,8 @@ export type SharePlan = {
   g: Grades;
   c: boolean;           // 中學文憑 CSD
   d?: Partial<Record<SubjectKey, 1 | 2>>;
+  ol?: string;          // 其他語言（Cat C）
+  ap?: "d2" | "d1" | "at"; // 應用學習
   l: string[];          // JUPAS 次序
   h?: string[];         // 甘心讀
   e?: { i: string; t: string; st: string; s?: 1 }[]; // E-APP

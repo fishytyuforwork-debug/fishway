@@ -4,7 +4,7 @@
  */
 import type { Level, SubjectKey } from "./subjects";
 import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
-import { OL_SCORED_UNIS, olLevel } from "./extras";
+import { olLevel } from "./extras";
 import programmesRaw from "@/data/programmes.json";
 import RETAKE from "@/data/retake.json";
 
@@ -200,7 +200,7 @@ export function meets332A33(st: Student) {
 
 export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 其他語言：只喺有核實換算表嘅大學計分（見 extras.ts）
-  const olLv = OL_SCORED_UNIS.includes(p.u) ? olLevel(st.ol) : undefined;
+  const olLv = olLevel(p.u, st.ol);
   const grades: Grades = olLv ? { ...st.grades, OL: olLv } : st.grades;
   const r = scoreFor(p.f, grades);
   const score = r?.score ?? null;

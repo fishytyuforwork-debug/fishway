@@ -1,6 +1,6 @@
 import json,re,sys,collections,os
 """JUPASCal Unified Data → client/src/data/programmes.json
-用法：python3 convert_jupascal.py <jupascal_unified.json> <out programmes.json> <cuhk_weights.json> [scores_overrides.json] [cityu_2027.json]
+用法：python3 convert_jupascal.py <jupascal_unified.json> <out programmes.json> <cuhk_weights.json> [scores_overrides.json] [cityu_2027.json] [programme_changes.json]
 interview_translations.json 要放喺 jupascal_unified.json 同一個資料夾。平時唔使直接行：用 update_all.py。
 """
 SRC=sys.argv[1]; OUT=sys.argv[2]; CU27=sys.argv[3]
@@ -79,9 +79,25 @@ def cityu_formula(c):
   if g: f['g']=g
   if c.get('maths_as_one'): f['xm']=1
   return f
+# 每年課程改動：新課程、停辦課程、計分方法改動（raw/programme_changes.json）
+CH=json.load(open(sys.argv[6])) if len(sys.argv)>6 and os.path.exists(sys.argv[6]) else {}
+DROP=CH.get('drop',{}); FCH=CH.get('formula',{})
+def apply_change(code,f,note):
+  c=FCH.get(code)
+  if not c: return False
+  if c.get('set_w'):
+    w=f.setdefault('w',{})
+    for name,v in c['set_w'].items():
+      k=key(name)
+      if not k: raise SystemExit(f'programme_changes.json：{code} 認唔到科目「{name}」')
+      if float(v)==1: w.pop(k,None)
+      else: w[k]=float(v)
+  if c.get('note'): note.append(c['note']); return True
+  return False
 out=[];stats=collections.Counter()
 for x in d:
   inst=x['institution']; code=x['jupas_code']
+  if code in DROP: stats['dropped']+=1; continue
   title=x['name_en']; zh=x.get('name_zh') or ''
   ss=0; prov=None
   if inst=='SSSDP':
@@ -146,6 +162,7 @@ for x in d:
     note.append('2027 城大新計分方法；分數係 2026 收生用新方法重計')
   if code in OVR:
     o=OVR[code]; m,l,q,year=o['m'],o['l'],o.get('q'),o.get('y',2026)
+  if apply_change(code,f,note): calc='est'
   if u=='HKBU': calc='profile'; note.append(f"官方平均加權分 {sc.get('mean')}；Median／LQ 由收生學生科目等級推算")
   if u=='CUHK' and code in ('JS4070','JS4100','JS4109','JS4903'): note.append('⚠ 2027 計分方法有改動，分數只作粗略參考'); calc='est'
   if ss and x.get('tuition_fee_first_year'): note.append(f"SSSDP 資助課程 · 首年學費 {x['tuition_fee_first_year']}")
@@ -178,6 +195,41 @@ for x in d:
   if note: rec['n']='；'.join(note)
   out.append({k:v for k,v in rec.items() if v not in (None,'')})
   stats[u]+=1
+import copy
+BY={r['c']:r for r in out}
+for a in CH.get('add',[]):
+  code=a['code']
+  if code in BY: raise SystemExit(f'programme_changes.json：{code} 已經喺 JUPASCal 資料入面，唔使 add')
+  note=[]; m=l=None; year=2026
+  src=a.get('formula_from')
+  if src=='cityu_2027.json':
+    f=cityu_formula(C27[code]); r=C27[code].get('ref_2026') or {}
+    if r.get('median') is not None and r.get('lq') is not None: m,l=r['median'],r['lq']
+  elif src:
+    f=copy.deepcopy(BY[src]['f'])
+  else:
+    f={'scale':a.get('scale','85'),'n':5}
+    w={}
+    for name,v in (a.get('weights') or {}).items():
+      k=key(name)
+      if not k: raise SystemExit(f'programme_changes.json：{code} 認唔到科目「{name}」')
+      if float(v)!=1: w[k]=max(float(v),w.get(k,0))
+    if w: f['w']=w
+    for name in a.get('must') or []: f.setdefault('must',[]).append([key(name)])
+  rq={}
+  req=a.get('req') or {}
+  for kk in ('CHI','ENG','MATH'):
+    if req.get(kk) and req[kk]>{'CHI':3,'ENG':3,'MATH':2}[kk]: rq[kk]=req[kk]
+  if req.get('one_of'):
+    names,g=req['one_of']; rq['el']=[{'s':sorted({key(z) for z in names if key(z)}),'g':g}]
+  note.append('2027 新課程，未有往年分數')
+  if a.get('note'): note.append(a['note'])
+  apply_change(code,f,note)
+  rec={'u':a['u'],'c':code,'t':a['en'],'z':a.get('zh',''),'f':f,'m':m,'l':l,'y':year,'k':'est' if a.get('note') else 'exact','rq':rq or None,'fd':fields(a['en']) or None,'n':'；'.join(note)}
+  out.append({k:v for k,v in rec.items() if v not in (None,'')}); stats[a['u']]+=1; stats['added']+=1
+out.sort(key=lambda r:r['c'])
+missing_drop=[c for c in DROP if c not in {x['jupas_code'] for x in d}]
+if missing_drop: print('  ⚠ drop 入面有啲 code 本身唔喺 JUPASCal 資料：',missing_drop)
 json.dump(out,open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print(stats,len(out),sum(1 for x in out if 'm' not in x),'without scores')
 print(collections.Counter(x.get('pv') for x in out if x['u']=='SSSDP'))

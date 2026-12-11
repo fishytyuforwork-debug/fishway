@@ -1,0 +1,52 @@
+{
+ "_about": "每年 JUPAS 目錄出咗之後更新：add＝新課程，drop＝今年冇開嘅課程，formula＝計分方法改動。科目用英文全名（例如 English Language、Mathematics (Compulsory Part)、Mathematics Extended Part (M1/M2)、Combined Science）。",
+ "drop": {
+  "JS2020": "2027 年併入 JS2010（浸大文學士／社會科學學士）",
+  "JS2610": "2027 年併入 JS2010（浸大文學士／社會科學學士）",
+  "JS2060": "2027 年拆做 JS2030（音樂文學士）同 JS2050（創意產業音樂學士）",
+  "JS3011": "2027 年拆做 JS3923（應用生物兼生物科技）同 JS3997（化學科技）",
+  "JS9775": "JUPAS 2027 冇呢個課程"
+ },
+ "add": [
+  {"code": "JS1063", "u": "CityU", "en": "Bachelor of Laws and Bachelor of Science in Computer Science (Stream: Artificial Intelligence) (Double Degree)", "zh": "法律學學士與理學士(計算機科學) (專修: 人工智能)(雙學位)",
+   "formula_from": "cityu_2027.json", "req": {"ENG": 5, "MATH": 3, "one_of": [["Biology", "Chemistry", "Information and Communication Technology", "Physics", "Mathematics Extended Part (M1/M2)"], 3]}},
+  {"code": "JS1120", "u": "CityU", "en": "Social and Arts Global Excellence (SAGE) [Features: Any major in the College of Liberal Arts and Social Sciences (except for BSocSc Social Work) / Non-local experience / Interdisciplinary]", "zh": "卓越全球人文社科課程 [特點: 自由選擇學院內任何一個主修科(社會科學學士(社會工作)除外) / 海外體驗 / 跨領域學習]",
+   "formula_from": "cityu_2027.json"},
+  {"code": "JS2010", "u": "HKBU", "en": "Bachelor of Arts (Hons) / Bachelor of Social Sciences (Hons)", "zh": "文學士(榮譽) / 社會科學學士(榮譽)",
+   "scale": "7", "note": "浸大未公布 2027 計分比重，暫時用最佳五科計"},
+  {"code": "JS2030", "u": "HKBU", "en": "Bachelor of Arts (Hons) in Music", "zh": "音樂文學士(榮譽)",
+   "scale": "7", "note": "浸大未公布 2027 計分比重，暫時用最佳五科計"},
+  {"code": "JS2050", "u": "HKBU", "en": "Bachelor of Music (Hons) in Creative Industries", "zh": "創意產業音樂學士(榮譽)",
+   "scale": "7", "note": "浸大未公布 2027 計分比重，暫時用最佳五科計"},
+  {"code": "JS3923", "u": "PolyU", "en": "BSc (Hons) in Applied Biology with Biotechnology", "zh": "應用生物兼生物科技(榮譽)理學士",
+   "scale": "85", "src": "PolyU 2027_JS3923_SW.pdf",
+   "weights": {"Biology": 10, "Combined Science": 10, "English Language": 10, "Chemistry": 7, "Chinese Language": 7, "Integrated Science": 7, "Mathematics (Compulsory Part)": 7, "Mathematics Extended Part (M1/M2)": 7, "Physics": 7,
+     "Business, Accounting and Financial Studies": 5, "Chinese History": 5, "Chinese Literature": 5, "Design and Applied Technology": 5, "Economics": 5, "Ethics and Religious Studies": 5, "Geography": 5, "Health Management and Social Care": 5, "History": 5, "Information and Communication Technology": 5, "Literature in English": 5, "Music": 5, "Physical Education": 5, "Technology and Living": 5, "Tourism and Hospitality Studies": 5, "Visual Arts": 5}},
+  {"code": "JS3997", "u": "PolyU", "en": "BSc (Hons) in Chemical Technology", "zh": "化學科技(榮譽)理學士",
+   "scale": "85", "src": "PolyU 2027_JS3997_SW.pdf",
+   "weights": {"Chemistry": 10, "Combined Science": 10, "English Language": 10, "Mathematics (Compulsory Part)": 10, "Physics": 10, "Biology": 7, "Chinese Language": 7, "Integrated Science": 7, "Mathematics Extended Part (M1/M2)": 7,
+     "Business, Accounting and Financial Studies": 5, "Chinese History": 5, "Chinese Literature": 5, "Design and Applied Technology": 5, "Economics": 5, "Ethics and Religious Studies": 5, "Geography": 5, "Health Management and Social Care": 5, "History": 5, "Information and Communication Technology": 5, "Literature in English": 5, "Music": 5, "Physical Education": 5, "Technology and Living": 5, "Tourism and Hospitality Studies": 5, "Visual Arts": 5}},
+  {"code": "JS4472", "u": "CUHK", "en": "Robotics", "zh": "機器人學",
+   "scale": "85", "src": "cuhk_weights.json (2027)",
+   "weights": {"Mathematics (Compulsory Part)": 1.75, "Mathematics Extended Part (M1/M2)": 1.75, "Physics": 1.75, "Biology": 1.25, "Chemistry": 1.25, "Design and Applied Technology": 1.25, "Information and Communication Technology": 1.25},
+   "req": {"MATH": 4, "one_of": [["Biology", "Chemistry", "Information and Communication Technology", "Design and Applied Technology", "Physics", "Mathematics Extended Part (M1/M2)"], 3]}},
+  {"code": "JS5712", "u": "HKUST", "en": "BSc in Individualized Interdisciplinary Major", "zh": "理學士（跨學科自選主修）",
+   "formula_from": "JS5812", "src": "HKUST Admissions 2027：同 JS5812 一樣：English x 2 + Math x 2 + Best 3 other subjects", "req": {"ENG": 4, "MATH": 3}},
+  {"code": "JS6133", "u": "HKU", "en": "Bachelor of Arts Elite Programme", "zh": "文學士精英課程",
+   "formula_from": "JS6054", "src": "HKU JUPAS Admissions Information 2027：2 x Eng + Best 4 Subjects with Weighting 1（同 JS6054）"},
+  {"code": "JS6365", "u": "HKU", "en": "Bachelor of Engineering in Robotics Engineering", "zh": "工學學士(機器人工程學)",
+   "scale": "85", "must": ["English Language", "Mathematics (Compulsory Part)"], "src": "HKU JUPAS Admissions Information 2027：Eng + Math + Best 3 Subjects",
+   "req": {"ENG": 4, "MATH": 4, "one_of": [["Biology", "Chemistry", "Physics", "Combined Science"], 3]}},
+  {"code": "JS6743", "u": "HKU", "en": "Bachelor of Social Sciences Elite Programme", "zh": "社會科學學士精英課程",
+   "scale": "85", "src": "HKU JUPAS Admissions Information 2027：Best 5 Subjects"},
+  {"code": "JS9210", "u": "HKMU", "en": "Bachelor of Business Administration with Honours in World Business", "zh": "全球商業榮譽工商管理學士",
+   "scale": "7", "note": "都會大學未公布 2027 計分比重，暫時用最佳五科計"}
+ ],
+ "formula": {
+  "JS3000": {"set_w": {"English Language": 10, "Mathematics (Compulsory Part)": 10}, "src": "PolyU 2027_JS3000_SW.pdf（2027 英文、數學升到 10，其他 7；未有往年分數）"},
+  "JS8012": {"set_w": {"Geography": 1.75}, "src": "EdUHK 2026 Admission Scores Reference：2026 分數已用 2027 新比重重計（地理 x1.75）"},
+  "JS8702": {"set_w": {"Physics": 1.6, "Mathematics (Compulsory Part)": 1.4, "Mathematics Extended Part (M1/M2)": 1.4}, "src": "EdUHK 2026 Admission Scores Reference：2026 分數已用 2027 新比重重計"},
+  "JS6298": {"note": "⚠ 2027 計分方法有改動（英文、數學唔再加權），分數只作粗略參考", "src": "HKU JUPAS Admissions Information 2027"},
+  "JS6274": {"note": "⚠ 2027 計分方法有改動（中文都會 x2），分數只作粗略參考", "src": "HKU JUPAS Admissions Information 2027"}
+ }
+}

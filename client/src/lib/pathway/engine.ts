@@ -4,13 +4,14 @@
  */
 import type { Level, SubjectKey } from "./subjects";
 import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
+import { OL_SCORED_UNIS, olLevel } from "./extras";
 import programmesRaw from "@/data/programmes.json";
 import RETAKE from "@/data/retake.json";
 
 export type Grades = Partial<Record<SubjectKey, Level>>;
 /** drops：學生自己估「可能跌幾多級」嘅科目；冇填就當每科跌一級 */
 /** retake：重讀／自修生（用多過一屆成績） */
-export type Student = { grades: Grades; csd: boolean; drops?: Partial<Record<SubjectKey, 1 | 2>>; retake?: boolean };
+export type Student = { grades: Grades; csd: boolean; drops?: Partial<Record<SubjectKey, 1 | 2>>; retake?: boolean; ol?: string; apl?: "d2" | "d1" | "at" };
 
 type Must = SubjectKey[] | { s: SubjectKey[]; k: number };
 export type Formula = {
@@ -194,7 +195,9 @@ export function meets332A33(st: Student) {
 }
 
 export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
-  const grades = st.grades;
+  // 其他語言：只喺有核實換算表嘅大學計分（見 extras.ts）
+  const olLv = OL_SCORED_UNIS.includes(p.u) ? olLevel(st.ol) : undefined;
+  const grades: Grades = olLv ? { ...st.grades, OL: olLv } : st.grades;
   const r = scoreFor(p.f, grades);
   const score = r?.score ?? null;
   const used = r?.used ?? [];
@@ -217,6 +220,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   let upgrade: ProgrammeCheck["upgrade"] = null;
   if (score !== null) {
     (Object.keys(grades) as SubjectKey[]).forEach((s) => {
+      if (s === "OL") return;
       const lv = grades[s]!;
       const idx = LEVELS.indexOf(lv);
       if (idx <= 0) return;

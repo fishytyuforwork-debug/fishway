@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Heart } from "lucide-react";
 import { applyScenario, naTags, rainyDesc, retakeNote } from "@/lib/pathway/engine";
 import { ProgrammeCard } from "./DreamReality";
+import Backups from "./Backups";
 import { checkProgramme, fmt, PROGRAMME_MAP, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { uniName } from "@/lib/pathway/subjects";
 import { Card, CheckMark, DataTags, FishSays, StepTitle, VerdictPill } from "./ui";
@@ -108,7 +109,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
                       <button type="button" onClick={() => move(i, 1)} aria-label="下移" className="text-[#8A989D] hover:text-[#0E6188]"><ArrowDown className="size-4" /></button>
                     </div>
                   </div>
-                  {open === c.p.c && <div className="mt-2"><ProgrammeCard c={c} rainy={checkProgramme(c.p, rainy)} retake={st.retake} st={st} onRemove={() => { setList(list.filter((x) => x !== c.p.c)); setOpen(null); }} /></div>}
+                  {open === c.p.c && <div className="mt-2"><ProgrammeCard c={c} rainy={checkProgramme(c.p, rainy)} retake={st.retake} st={st} onRemove={() => { setList(list.filter((x) => x !== c.p.c)); setOpen(null); }} /><Backups st={st} c={c} list={list} setList={(l) => { setList(l); setOpen(null); }} /></div>}
                   </div>
                 );
               })}

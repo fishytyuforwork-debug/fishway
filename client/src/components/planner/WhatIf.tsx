@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { LEVELS, SUBJECT_LABEL, uniName, type Level, type SubjectKey } from "@/lib/pathway/subjects";
 import { PROGRAMME_MAP, VERDICT_LABEL, best5Raw, checkProgramme, fmt, type Grades, type Student, type Verdict } from "@/lib/pathway/engine";
-import { Card, Notice, VerdictPill } from "./ui";
+import { Card, DataTags, Notice, VerdictPill } from "./ui";
 
 /** 「如果…會點？」：而家成績 vs 方案 B／C，睇邊個 choice 嘅判斷會變 */
 const ORDER: SubjectKey[] = ["CHI", "ENG", "MATH", "M1M2"];
@@ -100,7 +100,7 @@ export default function WhatIf({ st, list, happy, sets, setSets, onGo }: Props) 
           <ul className="mt-3 divide-y divide-[#EEF2F5] rounded-xl border border-[#E3EAEF]">
             {rows.map(({ c, p, r, changed }, idx) => (
               <li key={c} className={`px-3 py-2.5 ${changed ? "bg-[#FFFBF3]" : ""}`}>
-                <p className="text-[13px] leading-5 text-[#0F2D3B]"><span className="mr-1 font-mono text-[11px] text-[#8A989D]">{list.length ? `#${idx + 1}` : ""} {c}</span><b>{p.t}</b> <span className="text-[12px] text-[#4E6674]">· {uniName(p)}</span></p>
+                <p className="text-[13px] leading-5 text-[#0F2D3B]"><span className="mr-1 font-mono text-[11px] text-[#8A989D]">{list.length ? `#${idx + 1}` : ""} {c}</span><b>{p.t}</b> <span className="text-[12px] text-[#4E6674]">· {uniName(p)}</span> <DataTags p={p} /></p>
                 <div className="mt-1.5 grid grid-cols-3 gap-1.5">
                   {r.map((x, k) => (
                     <div key={k} className={`min-w-0 rounded-lg px-1.5 py-1 text-center ${k > 0 && x.verdict !== r[0].verdict ? "ring-2 ring-[#E8A04A]" : ""}`}>

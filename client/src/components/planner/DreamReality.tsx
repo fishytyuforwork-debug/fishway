@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
-  applyScenario, checkProgramme, fmt, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
+  applyScenario, checkProgramme, dataTags, fmt, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
   type ProgrammeCheck, type Student,
 } from "@/lib/pathway/engine";
 import { ELECTIVE_OPTIONS, FIELD_LABEL, SUBJECT_LABEL, UNI_LABEL, UNI_ORDER, uniName, type SubjectKey } from "@/lib/pathway/subjects";
 import TargetPlan from "./TargetPlan";
-import { Card, ExtLink, FishSays, Seg, StepTitle, VerdictPill } from "./ui";
+import { Card, DataTags, ExtLink, FishSays, Seg, StepTitle, VerdictPill } from "./ui";
 
 function ScoreBar({ c }: { c: ProgrammeCheck }) {
   const { score } = c;
@@ -40,7 +40,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
     <Card className="!p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] font-bold tracking-wide text-[#1680B0]">{uniName(p)} · {p.c}{p.ss ? " · SSSDP" : ""}</p>
+          <p className="font-mono text-[10px] font-bold tracking-wide text-[#1680B0]">{uniName(p)} · {p.c}{p.ss ? " · SSSDP" : ""} <DataTags p={p} className="ml-1 font-sans" /></p>
           <h3 className="mt-0.5 font-bold leading-snug text-[#0E6188]">{p.z || p.t}</h3>
           {p.z && <p className="text-[12px] text-[#6B7C88]">{p.t}</p>}
         </div>
@@ -65,6 +65,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
           <p>{c.gapMedian > 0 ? <>距離 Median 仲差 <b className="text-[#A24527]">{fmt(c.gapMedian)}</b> 分</> : <>高過 Median <b className="text-[#2F5B3E]">{fmt(-c.gapMedian)}</b> 分</>}
             {c.used.length > 0 && <> · 計分用咗：{c.used.map((s) => SUBJECT_LABEL[s]).join("、")}</>}</p>
         )}
+        {dataTags(p).map((d) => <p key={d.label} className="rounded-xl bg-[#FFF8E8] px-3 py-2 text-[12px] leading-5 text-[#7A5A12]"><b>{d.label}</b>：{d.hint}</p>)}
         {rt && <p className="rounded-xl bg-[#FBEBDD] px-3 py-2 text-[12px] leading-5 text-[#7A3E12]"><b>🔁 重考生注意</b>：{rt.detail}<span className="text-[#A0785A]">（{RT_YEAR} 年安排，以大學最新公布為準）</span></p>}
         {naTags(p).map((n) => (
           <p key={n.label} className="rounded-xl bg-[#EAF5FA] px-3 py-2 text-[12px] leading-5 text-[#1E4A5F]"><b className="text-[#0E6188]">🎤 {n.label}</b>{n.detail && <>：{n.detail}</>}<span className="text-[#8A989D]">（上年安排）</span></p>
@@ -144,7 +145,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
           {results.map((c) => (
             <li key={c.p.c} className="flex items-center gap-3 py-2.5">
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[10px] text-[#1680B0]">{uniName(c.p)} · {c.p.c}</p>
+                <p className="font-mono text-[10px] text-[#1680B0]">{uniName(c.p)} · {c.p.c} <DataTags p={c.p} className="ml-1 font-sans" /></p>
                 <p className="truncate text-sm font-semibold text-[#0F2D3B]">{c.p.z || c.p.t}</p>
                 {c.p.z && <p className="truncate text-[11px] text-[#506878]">{c.p.t}</p>}
                 <p className="text-[11px] text-[#6B7C88]">你 {fmt(c.score)} · Median {fmt(c.p.m)}{c.p.k !== "exact" ? " · 估算" : ""}{subj && subjectLink(c.p, subj) ? ` · ${SUBJECT_LABEL[subj]}${subjectLink(c.p, subj) === "req" ? "：入學要求" : "：計分加重"}` : ""}{naTags(c.p).length ? ` · 🎤 ${naTags(c.p).map((n) => n.label).join("／")}` : ""}{st.retake && retakeNote(c.p) ? ` · 🔁 ${retakeNote(c.p)!.short}` : ""}</p>

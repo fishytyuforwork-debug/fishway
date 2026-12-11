@@ -55,6 +55,17 @@ export function unmetReq(p: Programme, grades: Grades): string[] {
 
 export const PROGRAMMES = programmesRaw as Programme[];
 export const PROGRAMME_MAP = new Map(PROGRAMMES.map((p) => [p.c, p]));
+/** 最新收生分數年份（例如 2026） */
+export const LATEST_SCORE_YEAR = Math.max(...PROGRAMMES.filter((p) => p.m != null).map((p) => p.y));
+export type DataTag = { label: string; tone: "new" | "old" | "warn"; hint: string };
+/** 課程卡上面嘅提示：新課程、舊年分數、計分方法改咗 */
+export function dataTags(p: Programme): DataTag[] {
+  const out: DataTag[] = [];
+  if (p.n?.includes("2027 新課程")) out.push({ label: "2027 新課程", tone: "new", hint: "今年新開，未有往年收生分數" });
+  else if (p.m != null && p.y < LATEST_SCORE_YEAR) out.push({ label: `${p.y} 年分數`, tone: "old", hint: `大學未公布 ${LATEST_SCORE_YEAR} 年分數，用緊 ${p.y} 年數字，比較時要預留空間` });
+  if (p.n?.includes("計分方法有改動")) out.push({ label: "計分有改動", tone: "warn", hint: "2027 計分方法改咗，往年分數只作粗略參考" });
+  return out;
+}
 
 const SCALE: Record<"85" | "7", Record<string, number>> = {
   "85": { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1 },

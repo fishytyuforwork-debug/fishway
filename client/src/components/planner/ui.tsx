@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PathStatus, Verdict } from "@/lib/pathway/engine";
+import { dataTags, type PathStatus, type Programme, type Verdict } from "@/lib/pathway/engine";
 import { MASCOT_SRC } from "@/lib/pathway/brand";
 
 export function Mascot({ size = 40, className = "" }: { size?: number; className?: string }) {
@@ -56,6 +56,18 @@ const VERDICT_STYLE: Record<Verdict, string> = {
   blocked: "bg-[#ECEFF3] text-[#4E6674]",
   nodata: "bg-[#EAF5FA] text-[#6B7C88]",
 };
+const TAG_STYLE = { new: "bg-[#E7F1E5] text-[#2F5B3E]", old: "bg-[#FFF4D9] text-[#7A5A12]", warn: "bg-[#FBEBDD] text-[#A4581F]" } as const;
+/** 細細粒提示：2027 新課程／2025 年分數／計分有改動（長撳或者 hover 睇解釋） */
+export function DataTags({ p, className = "" }: { p: Programme; className?: string }) {
+  const tags = dataTags(p);
+  if (!tags.length) return null;
+  return (
+    <span className={`inline-flex flex-wrap gap-1 align-middle ${className}`}>
+      {tags.map((t) => <span key={t.label} title={t.hint} className={`inline-block whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-bold ${TAG_STYLE[t.tone]}`}>{t.label}</span>)}
+    </span>
+  );
+}
+
 export function VerdictPill({ v, label }: { v: Verdict; label: string }) {
   return <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[11px] font-bold ${VERDICT_STYLE[v]}`}>{label}</span>;
 }

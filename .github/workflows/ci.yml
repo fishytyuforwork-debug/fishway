@@ -13,12 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - name: Build (same command Vercel runs)
         run: pnpm run build:static
       - name: Type check
         run: pnpm check
       - name: Tests
         run: pnpm test
-      - name: Print lockfile (temporary, to commit it)
-        run: echo "LOCKB64:$(gzip -9c pnpm-lock.yaml | base64 -w0)"

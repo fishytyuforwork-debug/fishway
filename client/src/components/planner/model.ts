@@ -1,7 +1,8 @@
-import { applyScenario, rainyDesc, best5Raw, checkProgramme, fmt, pathways, PROGRAMME_MAP, type ProgrammeCheck, type PathResult, type Student } from "@/lib/pathway/engine";
+import { applyScenario, rainyDesc, best5Raw, checkProgramme, pathways, PROGRAMME_MAP, type Programme, type ProgrammeCheck, type PathResult, type Student } from "@/lib/pathway/engine";
 import { SUBJECT_LABEL, type SubjectKey } from "@/lib/pathway/subjects";
 import { upcoming } from "@/lib/pathway/dates";
 import { bandChecks } from "./BandPlanner";
+import { focusSubjects } from "@/lib/pathway/target";
 import { eappChecks, type EAppChoice } from "@/lib/pathway/eapp";
 
 export const SRC: Record<string, string> = { mock: "Mock", school: "校內試", f5: "中五成績", dse: "DSE 真實成績" };
@@ -23,8 +24,15 @@ export function buildModel(st: Student, name: string, source: string, list: stri
   if (!list.length) actions.push({ t: "揀幾個 Dream Programme，睇清楚差幾多分", go: "jupas" });
   if (list.length && rainySafe === 0) actions.push({ t: "Rainy Day 下冇一個 JUPAS 課程夠 LQ：而家就報一兩個 E-APP 課程做 Shield", go: "eapp" });
   if (!eapp.length && list.length) actions.push({ t: "加一兩個 E-APP 副學位／SSSDP 課程做後備", go: "eapp" });
-  const up = checks.map((x) => x.c.upgrade).find(Boolean);
-  if (up) actions.push({ t: `主攻 ${SUBJECT_LABEL[up.s]}：升一級對你嘅 choice 最有幫助（+${fmt(up.gain)} 分）`, go: "grades" });
+  // 主攻：睇成個清單，唔係淨係第一個課程。列最多 3 科（升一級幫到最多 choice 嗰啲）
+  const focus = focusSubjects(st, list.map((c) => PROGRAMME_MAP.get(c)).filter(Boolean) as Programme[]).filter((f) => f.helps > 0).slice(0, 3);
+  if (focus.length) {
+    const same = focus.every((f) => f.helps === focus[0].helps);
+    const what = same
+      ? `${focus.map((f) => SUBJECT_LABEL[f.s]).join("、")}（每科升一級，都幫到 ${focus[0].helps} 個 choice）`
+      : focus.map((f) => `${SUBJECT_LABEL[f.s]}（幫到 ${f.helps} 個 choice）`).join("、");
+    actions.push({ t: `主攻 ${what}：升咗就有課程由唔夠變夠 Median 或者近啲`, go: "grades" });
+  }
   const badBand = bc.find((x) => !x.ok); if (list.length && badBand) actions.push({ t: badBand.text, go: "jupas" });
   const badE = ec.find((x) => !x.ok); if (eapp.length && badE) actions.push({ t: badE.text, go: "eapp" });
   actions.push({ t: "同老師／屋企人傾一次，唔使一個人決定晒", go: "guide" });

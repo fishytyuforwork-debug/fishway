@@ -1,8 +1,9 @@
 import { useState } from "react";
-import type { Student } from "@/lib/pathway/engine";
+import { PROGRAMME_MAP, type Student } from "@/lib/pathway/engine";
+import DROPPED from "@/data/dropped_programmes.json";
 import BandPlanner, { bandChecks, bandSummary } from "./BandPlanner";
 import DreamReality from "./DreamReality";
-import { Card, Seg, PageTitle } from "./ui";
+import { Card, Notice, Seg, PageTitle } from "./ui";
 import ImportPdf from "./ImportPdf";
 import { FileUp } from "lucide-react";
 
@@ -13,6 +14,9 @@ export default function JupasTab({ st, interests, list, setList, happy, setHappy
   const { checks } = bandChecks(st, list, happy);
   const sum = bandSummary(st, list);
   const [imp, setImp] = useState(false);
+  // 舊清單入面今年冇開（或者改咗 Code）嘅課程
+  const gone = list.filter((c) => !PROGRAMME_MAP.has(c));
+  const why = DROPPED as Record<string, string>;
   return (
     <div className="space-y-4">
       <PageTitle crumb="魚路 › JUPAS" title="JUPAS：Dream vs Reality" sub="每個課程用佢自己嘅計分方法計，同收生 Median 比（唔好用 LQ，會俾假希望）。" />
@@ -26,6 +30,18 @@ export default function JupasTab({ st, interests, list, setList, happy, setHappy
       {view === "find" && <DreamReality st={st} list={list} setList={setList} embedded defaultField={interests[0]} />}
       {view === "mine" && (
         <>
+          {gone.length > 0 && (
+            <Notice>
+              <p className="text-[14px] font-bold text-[#0F2D3B]">你清單入面有 {gone.length} 個課程今年冇開</p>
+              <ul className="mt-1 space-y-0.5 text-[13px] leading-6 text-[#3F5566]">
+                {gone.map((c) => <li key={c}><b className="font-mono">{c}</b>：{why[c] ?? "JUPAS 今年冇呢個課程，可能改咗 Code"}</li>)}
+              </ul>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" onClick={() => setList(list.filter((c) => PROGRAMME_MAP.has(c)))} className="rounded-full bg-[#0E6188] px-4 py-1.5 text-[13px] font-bold text-white">移除呢 {gone.length} 個</button>
+                <button type="button" onClick={() => setView("find")} className="rounded-full border border-[#D7E2E9] bg-white px-4 py-1.5 text-[13px] font-bold text-[#0E6188]">去搵新課程</button>
+              </div>
+            </Notice>
+          )}
           {sum && (
             <div className={`flex gap-3 rounded-[20px] border p-4 ${sum.tone === "good" ? "border-[#9CCBA8] bg-[#EEF8F1]" : "border-[#F0B7A8] bg-[#FDF1EE]"}`}>
               <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white ${sum.tone === "good" ? "bg-[#3F8A57]" : "bg-[#C2492F]"}`}>{sum.tone === "good" ? "✓" : "!"}</span>

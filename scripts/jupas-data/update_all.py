@@ -31,6 +31,7 @@ RAW_FILES = {
     "cuhk_weights.json": "中大新一年計分比重（冇改就用返舊）",
     "scores_overrides.json": "各大學最新公布嘅收生分數（你自己加）",
     "cityu_2027.json": "城大新一年計分方法＋用新方法重計嘅參考分數（城大 JUPAS 計分機資料）",
+    "programme_changes.json": "今年新課程、停辦課程、計分方法改動（對住 JUPAS 目錄同各大學公布）",
     "sssdp_subdegree.json": "教育局 SSSDP 副學位名單（新聞稿）",
     "eapp_programmes.json": "E-APP 課程目錄",
     "eapp_gapfill.json": "目錄冇嘅院校（VTC、UOW），由院校官網整理",
@@ -74,7 +75,12 @@ def main() -> None:
     shutil.copyfile(os.path.join(RAW, "sssdp_subdegree.json"), os.path.join(DATA, "sssdp_subdegree.json"))
     print("    sssdp_subdegree.json ← sssdp_subdegree.json")
     run("convert_jupascal.py", os.path.join(RAW, "jupascal_unified.json"), os.path.join(DATA, "programmes.json"),
-        os.path.join(RAW, "cuhk_weights.json"), os.path.join(RAW, "scores_overrides.json"), os.path.join(RAW, "cityu_2027.json"))
+        os.path.join(RAW, "cuhk_weights.json"), os.path.join(RAW, "scores_overrides.json"), os.path.join(RAW, "cityu_2027.json"),
+        os.path.join(RAW, "programme_changes.json"))
+    ch = load("programme_changes.json", RAW)
+    with open(os.path.join(DATA, "dropped_programmes.json"), "w", encoding="utf-8") as f:
+        json.dump(ch.get("drop", {}), f, ensure_ascii=False, indent=1)
+    print("    dropped_programmes.json ← programme_changes.json（今年冇開嘅課程，提學生移除）")
     run("convert_eapp.py", os.path.join(RAW, "eapp_programmes.json"), os.path.join(DATA, "sssdp_subdegree.json"),
         os.path.join(DATA, "eapp_programmes.json"), os.path.join(RAW, "eapp_gapfill.json"))
     run("convert_retake.py", os.path.join(RAW, "retake.json"), os.path.join(DATA, "retake.json"))
@@ -83,14 +89,14 @@ def main() -> None:
     progs = load("programmes.json")
     years: dict[str, Counter] = {}
     for p in progs:
-        years.setdefault(p["u"], Counter())[p.get("y")] += 1
+        years.setdefault(p["u"], Counter())[p.get("y") if p.get("m") is not None else None] += 1
     no_score = sum(1 for p in progs if p.get("m") is None)
     print(f"  JUPAS 課程：{len(progs)} 個（{no_score} 個未有往年分數）")
     latest: dict[str, int] = {}
     for u, c in sorted(years.items()):
         ys = [y for y in c if y]
         latest[u] = max(ys) if ys else 0
-        detail = "、".join(f"{y or '冇'} 年 {n} 個" for y, n in sorted(c.items(), key=lambda kv: (kv[0] or 0)))
+        detail = "、".join((f"{y} 年 {n} 個" if y else f"未有分數 {n} 個") for y, n in sorted(c.items(), key=lambda kv: (kv[0] or 0)))
         print(f"    {u:6} 分數：{detail}")
         if u != "SSSDP" and latest[u] and latest[u] < cycle - 2:
             warn(f"{u} 最新分數係 {latest[u]} 年，舊過兩年：記得加入 scores_overrides.json")

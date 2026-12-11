@@ -3,14 +3,26 @@ import { X } from "lucide-react";
 import { applyScenario, checkProgramme, fmt, naTags, unmetReq, PROGRAMME_MAP, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { SUBJECT_LABEL, uniName, type SubjectKey } from "@/lib/pathway/subjects";
 import { Card, FishSays, VerdictPill } from "./ui";
+import { compareData, compareHtml, compareText } from "@/lib/pathway/comparedata";
+import { inClaudeArtifact } from "@/lib/pathway/pdf";
 
-const MAX = 3;
+const MAX = 6;
 
-/** 揀 2–3 個課程並排比較 */
+/** 揀 2–6 個課程並排比較，可以複製文字或列印／存成 PDF */
 export default function Compare({ st, list }: { st: Student; list: string[] }) {
   const valid = list.filter((c) => PROGRAMME_MAP.has(c));
   const [pick, setPick] = useState<string[]>(() => valid.slice(0, 2));
   const chosen = pick.filter((c) => valid.includes(c));
+  const [msg, setMsg] = useState("");
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(compareText(compareData(st, chosen))); setMsg("已複製，可以貼去 WhatsApp"); } catch { setMsg("複製唔到，請用列印"); }
+    setTimeout(() => setMsg(""), 3000);
+  };
+  const print = () => {
+    const w = window.open("", "_blank");
+    if (!w) { setMsg("瀏覽器擋咗新視窗，請容許後再試"); setTimeout(() => setMsg(""), 3000); return; }
+    w.document.write(compareHtml(compareData(st, chosen))); w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  };
   const toggle = (c: string) => setPick(chosen.includes(c) ? chosen.filter((x) => x !== c) : chosen.length < MAX ? [...chosen, c] : chosen);
 
   if (valid.length < 2) {
@@ -52,7 +64,7 @@ export default function Compare({ st, list }: { st: Student; list: string[] }) {
   return (
     <div className="space-y-3">
       <Card className="!p-4">
-        <p className="text-[14px] font-bold text-[#0F2D3B]">揀 2–3 個課程比較（{chosen.length}/{MAX}）</p>
+        <p className="text-[14px] font-bold text-[#0F2D3B]">揀 2–{MAX} 個課程比較（{chosen.length}/{MAX}）</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {valid.map((code) => {
             const p = PROGRAMME_MAP.get(code)!; const on = chosen.includes(code);
@@ -97,6 +109,13 @@ export default function Compare({ st, list }: { st: Student; list: string[] }) {
             </table>
           </div>
         </Card>
+      )}
+      {cols.length >= 2 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={copy} className="rounded-full border border-[#D7E2E9] bg-white px-4 py-2 text-[13px] font-bold text-[#0E6188]">複製比較（文字）</button>
+          {!inClaudeArtifact() && <button type="button" onClick={print} className="rounded-full bg-[#0E6188] px-4 py-2 text-[13px] font-bold text-white">列印／存成 PDF</button>}
+          {msg && <span role="status" className="text-[12px] text-[#4E6674]">{msg}</span>}
+        </div>
       )}
       <p className="text-[12px] text-[#6B7C88]">分數只作參考，唔代表取錄機會。各課程計分方法唔同，「你嘅分」唔可以直接互相比高低，要同各自嘅 Median 比。</p>
       <FishSays>兩個課程分數差唔多，就睇你邊個讀得落去：課程內容、出路、面試準唔準備到。分數係門檻，唔係答案。</FishSays>

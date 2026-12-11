@@ -34,7 +34,7 @@ export function PageTitle({ crumb, title, sub, action }: { crumb?: string; title
 
 /** 淺底提示框，頂邊一條主色線 */
 export function Notice({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-[#F5F9FC] p-4 text-[14px] leading-6 text-[#1E4A5F] sm:p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-white p-4 text-[14px] leading-6 text-[#1E4A5F] sm:p-5 ${className}`}>{children}</div>;
 }
 
 export function StepTitle({ no, kicker, title, sub }: { no: string; kicker: string; title: string; sub?: ReactNode }) {
@@ -49,7 +49,7 @@ export function StepTitle({ no, kicker, title, sub }: { no: string; kicker: stri
 
 export function FishSays({ children }: { children: ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-[#F5F9FC] p-4 text-sm leading-6 text-[#1E4A5F]">
+    <div className="flex gap-3 rounded-2xl border border-[#E3EAEF] border-t-[3px] border-t-[#0E6188] bg-white p-4 text-sm leading-6 text-[#1E4A5F]">
       <Mascot size={40} />
       <p><b className="mr-1 text-[#0E6188]">Fish Sir 提你：</b>{children}</p>
     </div>
@@ -92,7 +92,7 @@ export function PathBadge({ s }: { s: PathStatus }) {
 
 export function Seg<T extends string>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="inline-flex max-w-full flex-wrap gap-1 rounded-xl bg-[#EEF4F8] p-1">
+    <div className="inline-flex max-w-full flex-wrap gap-1 rounded-xl bg-[#E4EFF6] p-1">
       {options.map((o) => (
         <button key={o.v} type="button" onClick={() => onChange(o.v)}
           className={`rounded-lg px-3.5 py-2 text-[13px] font-bold transition ${value === o.v ? "bg-white text-[#0E6188] shadow-[0_1px_3px_rgba(15,45,59,0.12)]" : "text-[#5B6F7C] hover:text-[#0F2D3B]"}`}>

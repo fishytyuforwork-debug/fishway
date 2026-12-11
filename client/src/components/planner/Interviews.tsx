@@ -214,7 +214,7 @@ export default function Interviews({ ivs, setIvs, list, eapp }: { ivs: Interview
       {msg && <p className="text-[12px] text-[#2F6B45]">{msg}</p>}
 
       {(missing.length > 0 || eappIv.length > 0) && !edit && (
-        <div className="rounded-2xl border-t-[3px] border-[#0E6188] bg-[#F5F9FC] p-4">
+        <div className="rounded-2xl border-t-[3px] border-[#0E6188] bg-white p-4">
           <p className="text-[13px] font-bold text-[#0F2D3B]">呢啲 choice 可能要面試，收到通知就入日期：</p>
           <ul className="mt-2 space-y-1.5">
             {missing.map((p) => (

@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import { FIELD_LABEL } from "@/lib/pathway/subjects";
 import { FishwayLogo } from "./Logo";
 import { Mascot } from "./ui";
+import { inClaudeArtifact } from "@/lib/pathway/pdf";
+import { privacyHref } from "@/lib/pathway/privacy";
 
 export type Profile = { name: string; role: "student" | "parent"; year: "F5" | "F6" | "repeat" | ""; school: string; fields: string[]; goals: string[] };
 export const EMPTY_PROFILE: Profile = { name: "", role: "student", year: "", school: "", fields: [], goals: [] };
@@ -79,7 +81,7 @@ export default function Welcome({ initial, onDone, editing }: { initial: Profile
 
           <div className="mt-6 flex items-start gap-3 rounded-2xl bg-[#EAF6FB] p-3 text-[13px] leading-5 text-[#1E4A5F]">
             <Mascot size={40} />
-            <p>資料只會儲存喺你部機度，唔會上載。未肯定嘅可以之後喺儀表板「改資料」再揀。</p>
+            <p>資料只會儲存喺你部機度，唔會上載，Fish Sir 亦唔會收集。<a href={privacyHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="font-bold text-[#0E6188] underline">私隱政策</a>。未肯定嘅可以之後喺儀表板「改資料」再揀。</p>
           </div>
 
           <button type="submit" disabled={!ok}

@@ -6,6 +6,7 @@ JUPAS × E-APP pathway dashboard for HKDSE F5–F6 students and their parents, b
 - Students on phones first (test at 390px wide), parents second.
 - All UI text is in **Cantonese**, in the booklet tone: warm, direct, a bit playful ("唔係唱衰自己，係俾自己有底"). Keep English programme names as they are.
 - The mascot (Fish Sir) gives tips through `<FishSays>`. Use it sparingly.
+- Privacy: the app collects nothing. All student data stays in the browser (localStorage); share links carry data in the `#` part. The policy page is `/privacy` (`client/src/pages/Privacy.tsx`), linked from the footer, the 「更多」 sheet and the welcome screen. **If any change would send or store data anywhere else (analytics, accounts, a server, a new third-party service), update the privacy page in the same PR and tell Fish.**
 - Footer wording is fixed: 「資料參考：JUPASCal、FishEnglish《擇路手記》及《DSE 放榜急救包》、JUPAS／Concourse。分數只作參考，唔代表取錄機會。」
 
 ## How we work: every change is a PR

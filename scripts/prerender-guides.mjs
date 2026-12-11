@@ -28,11 +28,12 @@ function page({ path, title, desc, body }) {
   writeFileSync(join(out, "index.html"), h);
 }
 
-const REF = "資料參考：JUPASCal、JUPAS 官網同各大學公布嘅計分方法。分數只作參考，唔代表取錄機會。";
+const REF = "資料參考：JUPASCal、JUPAS 官網同各大學公布嘅計分方法。請以大學官方資料為準。";
+const DISCLAIMER = "此乃根據 2025、2026 年收生分數及 2027 年入學要求自動估算，僅供參考，並非保證——實際取錄機會仍視乎學額、面試及其他申請人的情況。";
 for (const g of guides) {
   const body = `<main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:sans-serif"><h1>${esc(g.title)}</h1><p>${esc(g.lead)}</p>` +
     g.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.p.map((t) => `<p>${esc(t)}</p>`).join("")}`).join("") +
-    `<p>${esc(REF)}</p><p><a href="/">用魚路計我嘅分</a></p></main>`;
+    `<p>${esc(REF)}</p><p>${esc(DISCLAIMER)}</p><p><a href="/">用魚路計我嘅分</a></p></main>`;
   page({ path: `/guide/${g.slug}`, title: `${g.title}｜魚路 Fishway`, desc: g.desc, body });
 }
 page({

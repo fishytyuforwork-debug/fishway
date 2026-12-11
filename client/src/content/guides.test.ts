@@ -17,6 +17,12 @@ describe("懶人包內容", () => {
   it("冇寫到好似保證取錄", () => {
     for (const g of GUIDES) expect(/保證(取錄|入)|一定(取錄|派到)/.test(JSON.stringify(g))).toBe(false);
   });
+  it("頁面有估算免責字眼", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync("client/src/pages/Guide.tsx", "utf8");
+    expect(src.includes("僅供參考，並非保證")).toBe(true);
+    expect(src.includes("學額、面試及其他申請人")).toBe(true);
+  });
   it("標題同描述長度啱搜尋顯示", () => {
     for (const g of GUIDES) { expect(g.title.length <= 40).toBe(true); expect(g.desc.length <= 110).toBe(true); }
   });

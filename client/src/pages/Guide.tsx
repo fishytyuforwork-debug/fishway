@@ -7,7 +7,8 @@ import GUIDES from "@/content/guides.json";
 import NotFound from "./NotFound";
 
 const SITE = "魚路 Fishway";
-const REF = "資料參考：JUPASCal、JUPAS 官網同各大學公布嘅計分方法。分數只作參考，唔代表取錄機會，請以大學官方資料為準。";
+const REF = "資料參考：JUPASCal、JUPAS 官網同各大學公布嘅計分方法。請以大學官方資料為準。";
+const DISCLAIMER = "此乃根據 2025、2026 年收生分數及 2027 年入學要求自動估算，僅供參考，並非保證——實際取錄機會仍視乎學額、面試及其他申請人的情況。";
 
 function useMeta(title: string, desc: string) {
   useEffect(() => {
@@ -42,6 +43,7 @@ function Refs({ sources }: { sources: { t: string; u: string }[] }) {
         {sources.map((s) => <li key={s.u}><a href={s.u} target="_blank" rel="noreferrer" className="font-bold text-[#0E6188] underline-offset-2 hover:underline">{s.t}</a></li>)}
       </ul>
       <p className="mt-3 text-[12px] leading-5 text-[#5B6F7C]">{REF}</p>
+      <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">{DISCLAIMER}</p>
     </div>
   );
 }
@@ -60,6 +62,7 @@ export function GuideIndex() {
         ))}
       </div>
       <p className="mt-6 text-[12px] leading-5 text-[#5B6F7C]">{REF}</p>
+      <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">{DISCLAIMER}</p>
     </Shell>
   );
 }

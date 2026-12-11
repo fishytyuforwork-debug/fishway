@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Planner from "./pages/Planner";
 import Privacy from "./pages/Privacy";
+import OfflineNote from "./components/planner/OfflineNote";
 
 
 function Router() {
@@ -37,6 +38,7 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
+          <OfflineNote />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

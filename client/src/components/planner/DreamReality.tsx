@@ -84,6 +84,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
           <p>{src.formula}（整理自 <ExtLink href="https://jupascal.com">JUPASCal</ExtLink>）</p>
           {url && <p><ExtLink href={url}>官方 JUPAS 課程頁</ExtLink>：入學要求、收生資料以大學公布為準</p>}
           <p>魚路資料更新：{DS.updated}</p>
+          <p>此乃根據 2025、2026 年收生分數及 2027 年入學要求自動估算，僅供參考，並非保證——實際取錄機會仍視乎學額、面試及其他申請人的情況。</p>
         </div>
       </div>
     </Card>

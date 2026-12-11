@@ -4,7 +4,7 @@ import { applyScenario, naTags, rainyDesc, retakeNote } from "@/lib/pathway/engi
 import { ProgrammeCard } from "./DreamReality";
 import { checkProgramme, fmt, PROGRAMME_MAP, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { uniName } from "@/lib/pathway/subjects";
-import { Card, FishSays, StepTitle, VerdictPill } from "./ui";
+import { Card, DataTags, FishSays, StepTitle, VerdictPill } from "./ui";
 
 export const BANDS = [
   { b: "A", from: 0, to: 3, hint: "約 82–90% 派位喺呢度發生" },
@@ -98,7 +98,7 @@ export default function BandPlanner({ st, list, setList, happy, setHappy, embedd
                     <span className="w-7 font-mono text-xs font-bold text-[#1680B0]">{b.b}{i - b.from + 1}</span>
                     <button type="button" onClick={() => setOpen(open === c.p.c ? null : c.p.c)} className="min-w-0 flex-1 text-left">
                       <p className="flex items-center gap-1 text-sm font-semibold text-[#0F2D3B]"><span className="truncate">{c.p.z || c.p.t}</span><ChevronDown className={`size-3.5 shrink-0 text-[#8A989D] transition ${open === c.p.c ? "rotate-180" : ""}`} /></p>
-                      <p className="text-[11px] text-[#6B7C88]">{uniName(c.p)} · {c.p.c} · 你 {fmt(c.score)} / M {fmt(c.p.m)}{naTags(c.p).length > 0 && <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#E0EFF6] px-1.5 py-0.5 font-bold text-[#0E6188]">🎤 {naTags(c.p)[0].label}</span>}{st.retake && retakeNote(c.p) && <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#FBEBDD] px-1.5 py-0.5 font-bold text-[#A4581F]">🔁 {retakeNote(c.p)!.short}</span>}</p>
+                      <p className="text-[11px] text-[#6B7C88]">{uniName(c.p)} · {c.p.c} · 你 {fmt(c.score)} / M {fmt(c.p.m)}<DataTags p={c.p} className="ml-1.5" />{naTags(c.p).length > 0 && <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#E0EFF6] px-1.5 py-0.5 font-bold text-[#0E6188]">🎤 {naTags(c.p)[0].label}</span>}{st.retake && retakeNote(c.p) && <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#FBEBDD] px-1.5 py-0.5 font-bold text-[#A4581F]">🔁 {retakeNote(c.p)!.short}</span>}</p>
                     </button>
                     <VerdictPill v={c.verdict} label={VERDICT_LABEL[c.verdict].split(" ")[0]} />
                     <button type="button" onClick={() => toggle(c.p.c)} aria-label="甘心讀" title="甘心讀"

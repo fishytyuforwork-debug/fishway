@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  PROGRAMMES, PROGRAMME_MAP, applyScenario, best5Raw, checkProgramme, meets332A33, scoreFor,
+  LATEST_SCORE_YEAR, PROGRAMMES, PROGRAMME_MAP, applyScenario, dataTags, best5Raw, checkProgramme, meets332A33, scoreFor,
   type Grades, type Programme, type Student,
 } from "./engine";
 import { LEVELS, SUBJECT_LABEL } from "./subjects";
@@ -81,6 +81,14 @@ describe("Sunny／Rainy Day", () => {
   it("Sunny：每科升一級，5** 唔會再升", () =>
     expect(applyScenario({ ...st, grades: { CHI: "5**", ENG: "4" } }, "sunny").grades).toEqual({ CHI: "5**", ENG: "5" }));
   it("最佳五科（7 分制）", () => expect(best5Raw({ CHI: "5**", ENG: "5*", MATH: "5", PHY: "4", CHEM: "3", BIO: "2" })).toBe(25));
+});
+
+describe("課程提示（DataTags）", () => {
+  it("新課程有「2027 新課程」", () => expect(dataTags(P("JS6365")).map((t) => t.label)).toContain("2027 新課程"));
+  it("舊年分數有年份提示", () => expect(dataTags(P("JS2110")).map((t) => t.label)).toContain(`2025 年分數`));
+  it("計分改動有提示", () => expect(dataTags(P("JS6298")).map((t) => t.label)).toContain("計分有改動"));
+  it("最新分數年份", () => expect(LATEST_SCORE_YEAR).toBe(2026));
+  it("一般課程冇提示", () => expect(dataTags(P("JS4032"))).toEqual([]));
 });
 
 describe("資料檢查（programmes.json）", () => {

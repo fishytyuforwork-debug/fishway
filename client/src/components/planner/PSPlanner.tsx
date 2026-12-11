@@ -5,13 +5,8 @@ import { FIELD_LABEL, uniName } from "@/lib/pathway/subjects";
 import { ADJECTIVES, adjectivesFor, CLICHES, DIRECTIONS, FINAL_CHECK, OPENINGS, PS_WORDS, SCENARIOS, STARTERS, wordCount } from "@/lib/pathway/slp";
 import { Card, Notice } from "./ui";
 
-export type PSExp = { id: string; title: string; q: [boolean, boolean, boolean] };
-export type PSPlan = {
-  target?: string; traits: string[]; proofs: Record<string, string>; exps: PSExp[]; main?: string;
-  story: { like?: string; situation?: string; action?: string; result?: string; change?: string; future?: string };
-  opening?: string; openText?: string; ending?: string; draft?: string; checks: string[];
-};
-export const EMPTY_PS: PSPlan = { traits: [], proofs: {}, exps: [], story: {}, checks: [] };
+export { EMPTY_PS, type PSExp, type PSPlan } from "@/lib/pathway/psplan";
+import { EMPTY_PS, type PSExp, type PSPlan } from "@/lib/pathway/psplan";
 
 const input = "w-full min-w-0 rounded-xl border border-[#D7E2E9] bg-white px-3 py-2.5 text-[15px] leading-6 text-[#0F2D3B] outline-none placeholder:text-[#9AA7B0] focus:border-[#0E6188] sm:text-sm";
 const lab = "mb-1 block text-[13px] font-bold text-[#0F2D3B]";

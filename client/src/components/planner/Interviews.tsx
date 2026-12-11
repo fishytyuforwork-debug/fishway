@@ -4,7 +4,7 @@ import { naTags, PROGRAMME_MAP } from "@/lib/pathway/engine";
 import { uniName } from "@/lib/pathway/subjects";
 import { buildIcs } from "@/lib/pathway/ics";
 import { saveFile } from "@/lib/pathway/pdf";
-import type { EAppChoice } from "./EAppTab";
+import type { EAppChoice } from "@/lib/pathway/eapp";
 import { Card, FishSays, Seg } from "./ui";
 
 export type IvMode = "face" | "group" | "online" | "video";

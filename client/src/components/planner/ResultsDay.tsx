@@ -8,7 +8,7 @@ import { fmtDateTime, RESULTS_DAY, RESULTS_EVENTS } from "@/lib/pathway/dates";
 import { buildIcs } from "@/lib/pathway/ics";
 import { saveFile } from "@/lib/pathway/pdf";
 import { bandLabel } from "./BandPlanner";
-import { STATUS, type EAppChoice } from "./EAppTab";
+import { STATUS, type EAppChoice } from "@/lib/pathway/eapp";
 import { Card, FishSays, PathBadge, VerdictPill } from "./ui";
 import A from "@/data/admissions.json";
 

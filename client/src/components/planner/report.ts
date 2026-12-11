@@ -6,7 +6,7 @@ import { fmt, VERDICT_LABEL, type Verdict, type PathStatus } from "@/lib/pathway
 import { uniName } from "@/lib/pathway/subjects";
 import { fmtDate } from "@/lib/pathway/dates";
 import { bandLabel } from "./BandPlanner";
-import { STATUS } from "./EAppTab";
+import { STATUS } from "@/lib/pathway/eapp";
 import { SHORT, SRC, type PlanModel } from "./model";
 
 const W = 1240, H = 1754, M = 80; // A4 @ 150dpi

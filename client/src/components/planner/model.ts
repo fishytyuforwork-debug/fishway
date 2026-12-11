@@ -2,7 +2,7 @@ import { applyScenario, rainyDesc, best5Raw, checkProgramme, fmt, pathways, PROG
 import { SUBJECT_LABEL, type SubjectKey } from "@/lib/pathway/subjects";
 import { upcoming } from "@/lib/pathway/dates";
 import { bandChecks } from "./BandPlanner";
-import { eappChecks, type EAppChoice } from "./EAppTab";
+import { eappChecks, type EAppChoice } from "@/lib/pathway/eapp";
 
 export const SRC: Record<string, string> = { mock: "Mock", school: "校內試", f5: "中五成績", dse: "DSE 真實成績" };
 export const SHORT: Record<string, string> = { ugc: "資助學士", sssdp: "SSSDP／自資學士", subdeg: "副學士／HD", dfs: "基礎文憑", mainland: "內地", taiwan: "台灣", overseas: "海外" };

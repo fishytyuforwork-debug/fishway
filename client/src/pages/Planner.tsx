@@ -2,19 +2,30 @@ import { useEffect, useMemo, useState, type ReactElement } from "react";
 import { CalendarCheck, Compass, FileText, GraduationCap, LayoutDashboard, LayoutGrid, PenLine, RotateCcw, School, Smartphone, X } from "lucide-react";
 import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
+import { lazy, Suspense } from "react";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
-import type { EAppStatus } from "@/components/planner/EAppTab";
+import type { EAppChoice, EAppStatus } from "@/lib/pathway/eapp";
 import InstallHint, { canInstallHere, shouldAutoShowInstall } from "@/components/planner/InstallHint";
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
 import Dashboard from "@/components/planner/Dashboard";
 import JupasTab from "@/components/planner/JupasTab";
-import EAppTab, { type EAppChoice } from "@/components/planner/EAppTab";
-import PlanB from "@/components/planner/PlanB";
-import Schedule from "@/components/planner/Schedule";
-import SLPTab from "@/components/planner/SLPTab";
+// 唔係一開就要用嘅分頁：撳先載入（E-APP 課程目錄、自述內容等），首頁快啲出
+const EAppTab = lazy(() => import("@/components/planner/EAppTab"));
+const PlanB = lazy(() => import("@/components/planner/PlanB"));
+const Schedule = lazy(() => import("@/components/planner/Schedule"));
+const SLPTab = lazy(() => import("@/components/planner/SLPTab"));
+/** 首頁出咗之後，趁閒先靜靜雞載入其他分頁，撳落去就唔使等 */
+function preloadTabs() {
+  const go = () => { void import("@/components/planner/EAppTab"); void import("@/components/planner/Schedule"); void import("@/components/planner/SLPTab"); void import("@/components/planner/PlanB"); };
+  const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(go); else setTimeout(go, 1500);
+}
+function TabLoading() {
+  return <div className="flex items-center justify-center gap-2 py-16 text-[14px] text-[#5B6F7C]" role="status"><span className="size-4 animate-spin rounded-full border-2 border-[#D7E2E9] border-t-[#0E6188]" />載入緊…</div>;
+}
 import WhatIf from "@/components/planner/WhatIf";
-import { EMPTY_PS, type PSPlan } from "@/components/planner/PSPlanner";
+import { EMPTY_PS, type PSPlan } from "@/lib/pathway/psplan";
 import type { Interview } from "@/components/planner/Interviews";
 import { RESULTS_DAY, RESULTS_EVENTS } from "@/lib/pathway/dates";
 import DS from "@/data/data_status.json";
@@ -82,6 +93,7 @@ export default function Planner() {
   const keepPlan = () => { setViewing(null); };
   const backToMine = () => { if (viewing) setS(viewing.own); setViewing(null); setTab("home"); };
   useEffect(() => { window.scrollTo({ top: 0 }); }, [tab]);
+  useEffect(() => { const id = setTimeout(preloadTabs, 2000); return () => clearTimeout(id); }, []);
   const up = <K extends keyof State>(k: K, v: State[K]) => setS((o) => ({ ...o, [k]: v }));
   const st: Student = useMemo(() => ({ grades: s.grades, csd: s.csd, drops: s.drops, retake: s.profile.year === "repeat" }), [s.grades, s.csd, s.drops, s.profile.year]);
   const go = (t: string) => { if (t === "results" || t === "interviews") { setSchedView(t === "results" ? "results" : "iv"); setTab("schedule"); } else setTab(t as Tab); };
@@ -159,12 +171,14 @@ export default function Planner() {
             </>
           )}
           {tab === "jupas" && <JupasTab st={st} interests={s.profile.fields} list={s.list} setList={(l) => up("list", l)} happy={s.happy} setHappy={(h) => up("happy", h)} />}
+          <Suspense fallback={<TabLoading />}>
           {tab === "eapp" && <EAppTab st={st} list={s.eapp} setList={(l) => up("eapp", l)} />}
           {tab === "schedule" && <Schedule key={schedView} initial={schedView} ivs={s.ivs ?? []} setIvs={(l) => up("ivs", l)}
             results={{ st, actual: s.actual, setActual: (g) => up("actual", g), onUseActual: () => { if (s.actual) { up("grades", { ...s.actual }); up("source", "dse"); } },
               list: s.list, setList: (l) => up("list", l), eapp: s.eapp, interests: s.profile.fields, done: s.rdDone ?? [], setDone: (d) => up("rdDone", d), onGo: go }} />}
           {tab === "slp" && <SLPTab ps={{ ...EMPTY_PS, ...(s.ps ?? {}) }} setPs={(p) => up("ps", p)} list={s.list} fields={s.profile.fields} />}
           {tab === "guide" && <PlanB st={st} onGo={go} />}
+          </Suspense>
 
         </main>
 

@@ -32,11 +32,15 @@ function ScoreBar({ c }: { c: ProgrammeCheck }) {
 }
 
 import RETAKE from "@/data/retake.json";
+import DS from "@/data/data_status.json";
+import { officialUrl, sourceInfo } from "@/lib/pathway/source";
 const RT_YEAR = RETAKE.year;
 
 export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void; retake?: boolean; st?: Student }) {
   const { p } = c;
   const rt = retake ? retakeNote(p) : null;
+  const src = sourceInfo(p);
+  const url = officialUrl(p);
   return (
     <Card className="!p-4">
       <div className="flex items-start justify-between gap-3">
@@ -75,7 +79,14 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
         {st && c.verdict !== "sunny" && <TargetPlan p={p} st={st} />}
         {p.k !== "exact" && <p className="text-[12px] text-[#8A6A2A]">⚠ 估算：{p.n ?? "計分方法未完全公開"}</p>}
         {p.k === "exact" && p.n && <p className="text-[12px] text-[#6B7C88]">ℹ {p.n}</p>}
-        <p className="text-[11px] text-[#8A989D]">{p.m != null ? `${p.y} 年收生數據` : "新課程／未有往年分數"} · 計分資料參考 <ExtLink href="https://jupascal.com">JUPASCal</ExtLink>，請同大學官網再對一次</p>
+        <div className="rounded-xl border border-[#E3EAEF] bg-[#F8FBFD] px-3 py-2 text-[11px] leading-5 text-[#6B7C88]">
+          <p className="font-bold text-[#4E6674]">資料來源</p>
+          <p>分數：{src.scores}</p>
+          <p>{src.formula}（整理自 <ExtLink href="https://jupascal.com">JUPASCal</ExtLink>）</p>
+          {url && <p><ExtLink href={url}>官方 JUPAS 課程頁</ExtLink>：入學要求、收生資料以大學公布為準</p>}
+          <p>魚路資料更新：{DS.updated}</p>
+          <p>此乃根據 2025、2026 年收生分數及 2027 年入學要求自動估算，僅供參考，並非保證——實際取錄機會仍視乎學額、面試及其他申請人的情況。</p>
+        </div>
       </div>
     </Card>
   );

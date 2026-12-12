@@ -4,6 +4,8 @@ import { Link, useRoute } from "wouter";
 import { FishwayMark } from "@/components/planner/Logo";
 import { PageTitle } from "@/components/planner/ui";
 import GUIDES from "@/content/guides.json";
+import DS from "@/data/data_status.json";
+import { GuideTool } from "@/components/planner/GuideTools";
 import NotFound from "./NotFound";
 
 const SITE = "魚路 Fishway";
@@ -42,14 +44,14 @@ function Refs({ sources }: { sources: { t: string; u: string }[] }) {
       <ul className="mt-2 space-y-1 text-[13px] leading-6 text-[#3F5566]">
         {sources.map((s) => <li key={s.u}><a href={s.u} target="_blank" rel="noreferrer" className="font-bold text-[#0E6188] underline-offset-2 hover:underline">{s.t}</a></li>)}
       </ul>
-      <p className="mt-3 text-[12px] leading-5 text-[#5B6F7C]">{REF}</p>
+      <p className="mt-3 text-[12px] leading-5 text-[#5B6F7C]">{REF}（資料更新：{DS.updated}）</p>
       <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">{DISCLAIMER}</p>
     </div>
   );
 }
 
 export function GuideIndex() {
-  useMeta(`JUPAS 懶人包｜${SITE}`, "JUPAS 計分換算、Median／LQ、Band A 策略、Best 5、M1／M2、放榜後改選：用廣東話講清楚嘅 JUPAS 懶人包。");
+  useMeta(`JUPAS 懶人包｜${SITE}`, "JUPAS 計分換算、Median／LQ、Band A、Best 5、M1／M2、放榜後改選、覆核、重讀、副學位：用廣東話講清楚嘅 JUPAS 懶人包。");
   return (
     <Shell>
       <PageTitle crumb="魚路 › 懶人包" title="JUPAS 懶人包" sub="用廣東話講清楚 JUPAS 常見問題。數據參考 JUPASCal 同 JUPAS 官方計分資料。" />
@@ -81,6 +83,7 @@ export default function Guide() {
           <div className="mt-2 space-y-3 text-[15px] leading-7 text-[#3F5566]">{s.p.map((t) => <p key={t}>{t}</p>)}</div>
         </section>
       ))}
+      <GuideTool name={"tool" in g ? (g as { tool?: string }).tool : undefined} />
       <Refs sources={g.sources} />
       <div className="mt-6 flex flex-wrap gap-2">
         <a href="/" className="rounded-full bg-[#0E6188] px-4 py-2 text-[14px] font-bold text-white">用魚路計我嘅分</a>

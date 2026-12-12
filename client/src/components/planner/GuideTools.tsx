@@ -204,7 +204,7 @@ function Timeline() {
   );
 }
 
-const TOOLS: Record<string, () => JSX.Element> = { gap: Gap, check332: Check332, band: Band, best5: Best5, m1m2: M1M2, appeal: Appeal, combine: Combine, a22222: A22222, timeline: Timeline };
+const TOOLS: Record<string, () => React.ReactElement> = { gap: Gap, check332: Check332, band: Band, best5: Best5, m1m2: M1M2, appeal: Appeal, combine: Combine, a22222: A22222, timeline: Timeline };
 export function GuideTool({ name }: { name?: string }) {
   const T = name ? TOOLS[name] : undefined;
   return T ? <T /> : null;

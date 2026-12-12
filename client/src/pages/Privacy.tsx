@@ -4,7 +4,7 @@ import { FishwayMark } from "@/components/planner/Logo";
 import { PageTitle } from "@/components/planner/ui";
 
 /** 私隱政策＋免責聲明（/privacy） */
-const UPDATED = "2026 年 12 月 11 日";
+const UPDATED = "2026 年 12 月 12 日";
 
 function Sec({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
@@ -45,6 +45,9 @@ export default function Privacy() {
 
         <Sec n={3} title="分享連結、PDF、日曆檔">
           <p><b className="text-[#0F2D3B]">分享連結</b>：你嘅計劃係寫喺條連結入面（「#」後面嗰段），呢段唔會傳去我哋嘅伺服器。不過你將條連結傳俾邊個，邊個就睇到入面嘅成績同選擇，傳之前諗清楚。</p>
+          <p><b className="text-[#0F2D3B]">家長摘要連結</b>：同分享連結一樣，計劃寫喺「#」後面，唔會傳去我哋嘅伺服器。收到嘅人打開條連結，喺自己部機計出摘要，唔會儲落去。</p>
+          <p><b className="text-[#0F2D3B]">成績組合</b>：你儲嘅幾組成績（例如 Mock、放榜預測）都只儲喺你部機嘅瀏覽器。</p>
+          <p><b className="text-[#0F2D3B]">畀意見</b>：撳掣只會預填一段文字（類型、頁面名、資料更新日，唔包你嘅成績或者名），再由你自己決定去 Instagram 或 WhatsApp send 俾 Fish Sir。魚路自己唔會傳送任何嘢。你一撳開 Instagram 或 WhatsApp，就受佢哋嘅私隱政策約束。</p>
           <p><b className="text-[#0F2D3B]">下載 PDF、加入日曆</b>：檔案喺你部機度整，直接儲落你部機。</p>
           <p><b className="text-[#0F2D3B]">冇網都用得</b>：魚路會將網站本身嘅檔案（版面、程式、圖、字型）儲喺你部機嘅瀏覽器快取，等你冇網都開到。呢個快取只係網站檔案，唔包你入嘅資料，亦唔會傳任何嘢出去；清除瀏覽器資料就會刪走。</p>
           <p><b className="text-[#0F2D3B]">匯入 JUPAS PDF</b>：個 PDF 喺你部機度讀，唔會上載。第一次用嘅時候，瀏覽器會由 cdnjs（Cloudflare）下載一個開源 PDF 閱讀工具。</p>

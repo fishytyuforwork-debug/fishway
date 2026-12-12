@@ -4,11 +4,14 @@ import type { Grades, Student } from "@/lib/pathway/engine";
 import type { SubjectKey } from "@/lib/pathway/subjects";
 import { lazy, Suspense } from "react";
 import { clearHash, planInHash, type SharePlan } from "@/lib/pathway/share";
+import { isParentLink } from "@/lib/pathway/parent";
+import ParentView from "@/components/planner/ParentView";
+import Feedback from "@/components/planner/Feedback";
 import type { EAppChoice, EAppStatus } from "@/lib/pathway/eapp";
 import InstallHint, { canInstallHere, shouldAutoShowInstall } from "@/components/planner/InstallHint";
 import { inClaudeArtifact } from "@/lib/pathway/pdf";
 import { guideHref, privacyHref } from "@/lib/pathway/privacy";
-import { BookOpen, ShieldCheck } from "lucide-react";
+import { BookOpen, MessageCircle, ShieldCheck } from "lucide-react";
 import type { AplGrade } from "@/lib/pathway/extras";
 import type { ScoreSet } from "@/lib/pathway/scoresets";
 import GradeInput, { type Source } from "@/components/planner/GradeInput";
@@ -84,6 +87,8 @@ export default function Planner() {
   const [tab, setTab] = useState<Tab>(s.onboarded ? "home" : "grades");
   const [editProfile, setEditProfile] = useState(false);
   const [incoming, setIncoming] = useState<SharePlan | null>(() => planInHash());
+  const [parentMode, setParentMode] = useState(() => typeof location !== "undefined" && isParentLink(location.hash));
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [viewing, setViewing] = useState<{ name: string; own: State } | null>(null);
   // 睇緊人哋嘅計劃時唔好蓋咗自己嘅資料
   useEffect(() => { if (viewing) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } }, [s, viewing]);
@@ -103,6 +108,9 @@ export default function Planner() {
   const go = (t: string) => { if (t === "results" || t === "interviews") { setSchedView(t === "results" ? "results" : "iv"); setTab("schedule"); } else setTab(t as Tab); };
 
   const installSheet = <InstallHint open={showInstall && !incoming} onClose={() => setShowInstall(false)} registered={s.registered} />;
+  if (incoming && parentMode) {
+    return <ParentView plan={incoming} onOpenFull={() => { setParentMode(false); openPlan(incoming); }} onClose={() => { setIncoming(null); setParentMode(false); clearHash(); }} />;
+  }
   if (incoming) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F3F9FC] p-5 text-[#0F2D3B]">
@@ -196,6 +204,7 @@ export default function Planner() {
               <a href="https://www.instagram.com/fishsirenglish/" target="_blank" rel="noreferrer" className="hover:text-[#0E6188]">FishEnglish</a>
               <a href={guideHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="hover:text-[#0E6188]">JUPAS 懶人包</a>
               <a href={privacyHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" className="hover:text-[#0E6188]">私隱政策</a>
+              <button type="button" onClick={() => setFeedbackOpen(true)} className="inline-flex items-center gap-1 hover:text-[#0E6188]"><MessageCircle className="size-3.5" />畀意見</button>
               {canInstallHere() && <button type="button" onClick={() => setShowInstall(true)} className="inline-flex items-center gap-1 hover:text-[#0E6188]"><Smartphone className="size-3.5" />加到主畫面</button>}
             </nav>
             <p className="mt-4 text-[12px] leading-6 text-[#5B6F7C]">資料參考：JUPASCal、FishEnglish《擇路手記》及《DSE 放榜急救包》、JUPAS／Concourse。分數只作參考，唔代表取錄機會。</p>
@@ -237,12 +246,14 @@ export default function Planner() {
               {canInstallHere() && <button type="button" onClick={() => { setMoreOpen(false); setShowInstall(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><Smartphone className="size-5 text-[#0E6188]" />加到主畫面</button>}
               <a href={guideHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" onClick={() => setMoreOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><BookOpen className="size-5 text-[#0E6188]" />JUPAS 懶人包</a>
               <a href={privacyHref()} target={inClaudeArtifact() ? "_blank" : undefined} rel="noreferrer" onClick={() => setMoreOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><ShieldCheck className="size-5 text-[#0E6188]" />私隱政策（資料只儲喺你部機）</a>
+              <button type="button" onClick={() => { setMoreOpen(false); setFeedbackOpen(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#0F2D3B]"><MessageCircle className="size-5 text-[#0E6188]" />畀意見 Fish Sir</button>
               <button type="button" onClick={() => { setMoreOpen(false); if (window.confirm("清除所有輸入？")) { setS(DEFAULT); setTab("grades"); } }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] font-bold text-[#8E3B3B]"><RotateCcw className="size-5" />重新開始（清除資料）</button>
             </div>
           </div>
         </div>
       )}
       {installSheet}
+      <Feedback open={feedbackOpen} onClose={() => setFeedbackOpen(false)} page={TABS.find((t) => t.v === tab)?.label ?? tab} />
     </div>
   );
 }

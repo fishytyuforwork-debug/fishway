@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ChevronRight, Copy, FileDown, Link2, PenLine, Printer } from "lucide-react";
 import { planFromText, shareUrl, type SharePlan } from "@/lib/pathway/share";
+import { parentUrl } from "@/lib/pathway/parent";
 import { IV_MODE, nextInterviews, whenText, type Interview } from "./Interviews";
 import { checkProgramme, fmt, naTags, retakeNote, PROGRAMMES, VERDICT_LABEL, type Student } from "@/lib/pathway/engine";
 import { FIELD_LABEL } from "@/lib/pathway/subjects";
@@ -50,6 +51,15 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
       if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { await navigator.share({ title: text, text, url }); return; }
       await navigator.clipboard.writeText(`${text}\n${url}`); setLinkMsg("連結已複製 ✓ 貼落 WhatsApp 俾 Fish Sir");
     } catch { setLinkMsg("複製唔到，試吓用「Copy 文字」"); }
+    setTimeout(() => setLinkMsg(""), 3000);
+  };
+  const shareParent = async () => {
+    const url = parentUrl(shareUrl(plan));
+    const text = `${name || "我"}嘅升學計劃・家長摘要（魚路 Fishway）`;
+    try {
+      if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { await navigator.share({ title: text, text, url }); return; }
+      await navigator.clipboard.writeText(`${text}\n${url}`); setLinkMsg("家長摘要連結已複製 ✓");
+    } catch { setLinkMsg("複製唔到"); }
     setTimeout(() => setLinkMsg(""), 3000);
   };
   const openPasted = () => { const p = planFromText(paste); if (p) { onOpenPlan(p); setPaste(""); } else setLinkMsg("呢條唔似魚路分享連結"); };
@@ -226,6 +236,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
 
           <div className="grid grid-cols-2 gap-2 print:hidden">
             {!viewing && <button type="button" onClick={shareLink} className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0A2C3A] py-3 text-sm font-bold text-white shadow"><Link2 className="size-4" />{linkMsg || "分享連結俾 Fish Sir／家長"}</button>}
+            {!viewing && <button type="button" onClick={shareParent} className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#0A2C3A]/20 py-3 text-sm font-bold text-[#0A2C3A]"><Link2 className="size-4" />分享家長摘要（一頁睇晒重點）</button>}
             <button type="button" onClick={downloadPdf} className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1680B0] py-3 text-sm font-bold text-white shadow"><FileDown className="size-4" />{pdfMsg || "下載 PDF 升學計劃"}</button>
             <button type="button" onClick={copy} className={`${inClaudeArtifact() ? "col-span-2 " : ""}inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#0E6188]/15 bg-white py-2.5 text-sm font-bold text-[#0E6188]`}><Copy className="size-4" />{copied ? "已複製 ✓" : "Copy 文字俾家長"}</button>
             {!inClaudeArtifact() && <button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#0E6188]/15 bg-white py-2.5 text-sm font-bold text-[#0E6188]"><Printer className="size-4" />列印</button>}

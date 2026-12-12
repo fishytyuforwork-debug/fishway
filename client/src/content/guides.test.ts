@@ -26,4 +26,17 @@ describe("懶人包內容", () => {
   it("標題同描述長度啱搜尋顯示", () => {
     for (const g of GUIDES) { expect(g.title.length <= 40).toBe(true); expect(g.desc.length <= 110).toBe(true); }
   });
+  it("每篇都有小工具，而且工具真係存在", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync("client/src/components/planner/GuideTools.tsx", "utf8");
+    for (const g of GUIDES) {
+      const t = (g as { tool?: string }).tool;
+      expect(!!t).toBe(true);
+      expect(src.includes(`${t}:`)).toBe(true);
+    }
+  });
+  it("預渲染頁都有資料更新日", async () => {
+    const fs = await import("node:fs");
+    expect(fs.readFileSync("scripts/prerender-guides.mjs", "utf8").includes("資料更新")).toBe(true);
+  });
 });

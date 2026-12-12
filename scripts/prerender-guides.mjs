@@ -28,16 +28,17 @@ function page({ path, title, desc, body }) {
   writeFileSync(join(out, "index.html"), h);
 }
 
+const updated = JSON.parse(readFileSync("client/src/data/data_status.json", "utf8")).updated;
 const REF = "資料參考：JUPASCal、JUPAS 官網同各大學公布嘅計分方法。請以大學官方資料為準。";
 const DISCLAIMER = "此乃根據 2025、2026 年收生分數及 2027 年入學要求自動估算，僅供參考，並非保證——實際取錄機會仍視乎學額、面試及其他申請人的情況。";
 for (const g of guides) {
   const body = `<main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:sans-serif"><h1>${esc(g.title)}</h1><p>${esc(g.lead)}</p>` +
     g.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.p.map((t) => `<p>${esc(t)}</p>`).join("")}`).join("") +
-    `<p>${esc(REF)}</p><p>${esc(DISCLAIMER)}</p><p><a href="/">用魚路計我嘅分</a></p></main>`;
+    `<p>${esc(REF)}（資料更新：${updated}）</p><p>${esc(DISCLAIMER)}</p><p><a href="/">用魚路計我嘅分</a></p></main>`;
   page({ path: `/guide/${g.slug}`, title: `${g.title}｜魚路 Fishway`, desc: g.desc, body });
 }
 page({
-  path: "/guide", title: "JUPAS 懶人包｜魚路 Fishway", desc: "JUPAS 計分換算、Median／LQ、Band A 策略、Best 5、M1／M2、放榜後改選。",
+  path: "/guide", title: "JUPAS 懶人包｜魚路 Fishway", desc: "JUPAS 計分換算、Median／LQ、Band A 策略、Best 5、M1／M2、放榜後改選、覆核、重讀同副學位。",
   body: `<main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:sans-serif"><h1>JUPAS 懶人包</h1><ul>${guides.map((g) => `<li><a href="/guide/${g.slug}">${esc(g.title)}</a></li>`).join("")}</ul></main>`,
 });
 

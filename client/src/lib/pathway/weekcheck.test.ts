@@ -19,10 +19,10 @@ describe("放榜前一星期清單", () => {
     expect(t.includes("07/16")).toBe(true);
   });
   it("日數同組別", () => {
-    const d = new Date("2027-07-14T08:30:00+08:00");
-    expect(daysToResults(new Date("2027-07-07T20:00:00+08:00"), d)).toBe(7);
-    expect(daysToResults(new Date("2027-07-14T01:00:00+08:00"), d)).toBe(0);
-    expect(daysToResults(new Date("2027-07-15T10:00:00+08:00"), d)).toBe(-1);
+    const d = new Date(2027, 6, 14, 8, 30);
+    expect(daysToResults(new Date(2027, 6, 7, 20, 0), d)).toBe(7);
+    expect(daysToResults(new Date(2027, 6, 14, 1, 0), d)).toBe(0);
+    expect(daysToResults(new Date(2027, 6, 15, 10, 0), d)).toBe(-1);
     expect(activeGroup(7)).toBe("week");
     expect(activeGroup(3)).toBe("days3");
     expect(activeGroup(1)).toBe("night");

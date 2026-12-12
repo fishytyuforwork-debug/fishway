@@ -11,6 +11,7 @@ import { bandLabel } from "./BandPlanner";
 import { STATUS, type EAppChoice } from "@/lib/pathway/eapp";
 import { Card, FishSays, PathBadge, VerdictPill } from "./ui";
 import A from "@/data/admissions.json";
+import { activeGroup, daysToResults, WEEK_CHECKS, WEEK_GROUPS } from "@/lib/pathway/weekcheck";
 
 const POST = A.jupas.programme_choices.post_results_modification_period;
 const RANK = { sunny: 0, edge: 1, rainy: 2, danger: 3, nodata: 4, blocked: 5 } as const;
@@ -79,6 +80,18 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
       alarms: e.id === "jupas-modify" ? ["-P1D", "-PT1H"] : ["-P1D", "-PT2H"],
     }));
     const r = await saveFile(ids ? `Fishway-${ids[0]}.ics` : "Fishway-D-Day提醒.ics", new TextEncoder().encode(buildIcs(ev)), "text/calendar");
+    setMsg(r === "saved" ? "已下載，打開個檔就加到日曆 ✓" : r === "declined" ? "" : "下載唔到，試吓用 Safari／Chrome 開");
+    setTimeout(() => setMsg(""), 3500);
+  };
+  const wkDays = daysToResults(now, RESULTS_DAY);
+  const nowGroup = activeGroup(wkDays);
+  const addWeekCal = async () => {
+    const d = (n: number, h: number, m = 0) => new Date(RESULTS_DAY.getFullYear(), RESULTS_DAY.getMonth(), RESULTS_DAY.getDate() - n, h, m);
+    const ev = [
+      { id: "wk-7", title: "魚路｜放榜前一星期：開始預備", start: d(7, 19), end: d(7, 19, 30), note: "打開魚路 D-Day 頁，睇「放榜前一星期」清單。", alarms: ["-PT1H"] },
+      { id: "wk-1", title: "魚路｜放榜前一晚：最後檢查", start: d(1, 20), end: d(1, 20, 30), note: "手機叉電、文件、現金、Plan A／B／C。", alarms: ["-PT1H"] },
+    ];
+    const r = await saveFile("Fishway-放榜前提醒.ics", new TextEncoder().encode(buildIcs(ev)), "text/calendar");
     setMsg(r === "saved" ? "已下載，打開個檔就加到日曆 ✓" : r === "declined" ? "" : "下載唔到，試吓用 Safari／Chrome 開");
     setTimeout(() => setMsg(""), 3500);
   };
@@ -218,6 +231,34 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
           })}
         </ul>
         <p className="mt-2 text-[11px] text-[#8A989D]">日期跟 JUPAS／E-APP {A.dataset.academic_year} 公布；覆核／覆評截止以考評局公布為準。撳 📅 會下載日曆檔，iPhone 打開就可以加入「日曆」，前一日同幾個鐘前會提你。</p>
+      </Card>
+
+      {/* 放榜前一星期 */}
+      <Card className="!p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[17px] font-black text-[#0F2D3B]">放榜前一星期 <span className="text-[12px] font-semibold text-[#6B7C88]">{WEEK_CHECKS.filter((c) => done.includes(c.id)).length}/{WEEK_CHECKS.length}</span></p>
+          <button type="button" onClick={addWeekCal} className="inline-flex items-center gap-1 rounded-full border border-[#D7E2E9] px-3 py-1.5 text-[12px] font-bold text-[#0E6188]"><CalendarPlus className="size-3.5" />加提醒（前 7 日、前一晚）</button>
+        </div>
+        <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">跟 Fish《DSE 放榜急救包》嘅準備清單改編。{wkDays > 7 ? `而家距離放榜仲有 ${wkDays} 日，可以慢慢預備。` : wkDays > 0 ? "而家就係準備期，逐樣打剔。" : ""}</p>
+        <div className="mt-2 space-y-3">
+          {WEEK_GROUPS.map((g) => (
+            <div key={g.key}>
+              <p className={`text-[12px] font-black ${g.key === nowGroup && wkDays <= 7 && wkDays > 0 ? "text-[#0E6188]" : "text-[#6B7C88]"}`}>{g.label}{g.key === nowGroup && wkDays <= 7 && wkDays > 0 ? "（而家）" : ""}</p>
+              <ul className="mt-1 space-y-1">
+                {WEEK_CHECKS.filter((c) => c.group === g.key).map((c) => (
+                  <li key={c.id}>
+                    <button type="button" onClick={() => toggle(c.id)} className="flex w-full items-start gap-2 rounded-lg px-1 py-1 text-left hover:bg-[#F3F9FC]">
+                      <span className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded border ${done.includes(c.id) ? "border-[#0E6188] bg-[#0E6188] text-white" : "border-[#0E6188]/30"}`}>{done.includes(c.id) && <Check className="size-3" />}</span>
+                      <span className={`text-[13px] leading-5 ${done.includes(c.id) ? "text-[#8A989D] line-through" : "text-[#1E4A5F]"}`}>{c.text}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {msg && <p className="mt-2 text-[12px] text-[#2F6B45]">{msg}</p>}
+        <p className="mt-2 text-[11px] text-[#8A989D]">只係準備提示，唔係官方要求。金額同日子以 JUPAS、院校同考評局公布為準。</p>
       </Card>
 
       {/* Checklist */}

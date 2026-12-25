@@ -223,6 +223,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
+  if (!grades.CHI || !grades.ENG || !grades.MATH) { verdict = "nodata"; reason = "中、英或數學成績未填，暫時不能判斷入學要求"; }
   if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   // 邊科升一級最有用
   let upgrade: ProgrammeCheck["upgrade"] = null;

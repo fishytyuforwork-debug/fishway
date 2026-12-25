@@ -18,10 +18,10 @@ export function eappChecks(st: Student, list: EAppChoice[]) {
   const deposits = list.filter((c) => c.status === "deposit").length;
   const out: { ok: boolean; text: string }[] = [
     { ok: list.length > 0, text: "至少揀一兩個 E-APP 課程做 Shield（唔好等放榜先撲）" },
-    { ok: list.length === 0 || list.some((c) => c.status !== "plan") || +new Date() > +EAPP_MAIN_END, text: `首輪截止 ${fmtDate(EAPP_MAIN_END)}：早報早面試，院校通常先處理首輪` },
-    { ok: ad, text: "成績達到 22222（五科 2 級包括中英）——SSSDP 資助都要求呢個" },
-    { ok: hkcc <= 3, text: `HKCC 最多報 3 個（而家 ${hkcc} 個）` },
-    { ok: deposits <= 1, text: "留位費每間 $5,000，建議只交一間" },
+    { ok: list.length === 0 || list.some((c) => c.status !== "plan") || +new Date() > +EAPP_MAIN_END, text: `首輪截止 ${fmtDate(EAPP_MAIN_END)}：院校一般先處理首輪申請，面試安排以院校通知為準` },
+    { ok: ad, text: "參考：五科 2 級包括中英；個別課程及資助要求請向院校核實" },
+    { ok: true, text: `已選 ${hkcc} 個 HKCC 課程；選擇上限請向院校核實` },
+    { ok: deposits <= 1, text: "留位費、付款期限及退款安排因院校而異，付款前請核實" },
   ];
   return out;
 }

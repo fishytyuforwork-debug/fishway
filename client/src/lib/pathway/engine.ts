@@ -362,7 +362,7 @@ export function pathways(st: Student): PathResult[] {
 }
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
-  sunny: "較有把握", edge: "較為進取", rainy: "風險較高", danger: "危險", blocked: "未達要求", nodata: "未有往年分數",
+  sunny: "達往年中位數", edge: "介乎往年下四分位與中位數", rainy: "低於往年下四分位", danger: "低於往年下四分位", blocked: "未達已檢查要求", nodata: "未有往年分數",
 };
 
 /** 詳細解釋（滑鼠停留／卡片內用） */

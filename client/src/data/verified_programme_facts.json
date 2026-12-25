@@ -19,5 +19,19 @@
     "fees": "2027/28 首年學費 $112,260；符合 SSSDP 資助資格並扣除資助後為 $65,480。其後年度學費可作調整。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV08/",
     "verified": "2026-12-25"
+  },
+  "JSSA03": {
+    "name": "Bachelor of Science (Honours) in Physiotherapy",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科甲類選修 2 級。英文 4 級及生物或物理 3 級為優先考慮條件。",
+    "fees": "2027/28 首年學費 $168,720；符合 SSSDP 資助資格並扣除資助後為 $87,270。其後年度資助有待檢討。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA03/",
+    "verified": "2026-12-25"
+  },
+  "JSST05": {
+    "name": "Bachelor of Science (Honours) in Physiotherapy",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。英文及指定理科達 4 級為優先考慮條件；面試邀請優先考慮部分 Band A 申請人。",
+    "fees": "2027/28 首年學費 $171,250；符合資格扣除資助後為 $89,800（待最終批准）。另收每年 $20,000 臨床實習費，可能按年調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST05/",
+    "verified": "2026-12-25"
   }
 }

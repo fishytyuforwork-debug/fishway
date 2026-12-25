@@ -221,9 +221,9 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   if (p.u === "SSSDP" && p.pv !== "HKMU" && verdict !== "blocked") {
     verdict = "nodata"; reason = "院校一般入學要求需要核實";
   }
-  if ((st.ol || st.apl) && verdict !== "blocked") { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
+  if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   // 邊科升一級最有用
   let upgrade: ProgrammeCheck["upgrade"] = null;
   if (score !== null) {

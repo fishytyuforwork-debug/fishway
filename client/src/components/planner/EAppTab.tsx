@@ -51,7 +51,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
   return (
     <div className="space-y-4">
-      <PageTitle crumb="魚路 › E-APP" title="E-APP 副學位／自資課程" sub="一個 account 報 JUPAS 以外嘅 460+ 個課程。冇數量限制，每間院校報名費約 $150–250。" />
+      <PageTitle crumb="魚路 › E-APP" title="E-APP 副學位／自資課程" sub="瀏覽 JUPAS 以外嘅課程。院校可限制課程選擇數目；報名費及安排請向院校核實。" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅選擇 ${list.length}` }, { v: "browse", label: "瀏覽課程" }]} />
       </div>
@@ -64,7 +64,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "mine" && (
         <div className="space-y-2">
-          {list.length === 0 && <FishSays>未有 E-APP 選擇！E-APP 首輪已經開咗，去「瀏覽課程」揀（有 400 幾個高級文憑、副學士、自資學士，包括 SSSDP 資助課程），搵唔到就喺下面自己加。早報早面試，當係一面 Shield。</FishSays>}
+          {list.length === 0 && <FishSays>未有 E-APP 選擇！E-APP 首輪已經開咗，去「瀏覽課程」揀（有 400 幾個高級文憑、副學士、自資學士，包括 SSSDP 資助課程），搵唔到就喺下面自己加。院校一般先處理首輪申請，面試安排以院校通知為準。</FishSays>}
           {list.map((c) => (
             <div key={c.id} className="rounded-2xl border border-[#0E6188]/10 bg-white p-3">
               <div className="flex items-start gap-2">
@@ -148,7 +148,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                     {p.fee && <div><dt className="inline font-bold">學費：</dt><dd className="inline">{p.fee}</dd></div>}
                     {p.req && <div><dt className="inline font-bold">入學要求：</dt><dd className="inline">{p.req}</dd></div>}
                     {p.co && <div><dt className="inline font-bold">有條件取錄：</dt><dd className="inline">{p.co}</dd></div>}
-                    {!p.fee && !p.req && <p className="text-[#8A989D]">目錄未有詳細資料，去院校網頁或 Concourse 查。</p>}
+                    {(!p.fee || !p.req || !p.u) && <p className="text-[#8A989D]">部分資料未齊，請向院校核實學費、入學要求及報名途徑。</p>}
                     {p.u && <p><ExtLink href={p.u}>院校課程網頁</ExtLink></p>}
                   </dl>
                 )}

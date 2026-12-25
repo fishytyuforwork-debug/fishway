@@ -131,3 +131,12 @@ describe("資料檢查（programmes.json）", () => {
   it("等級表由高到低", () => expect(LEVELS[0]).toBe("5**"));
 });
 
+
+
+describe("HKMU general entrance requirement", () => {
+  const hkmu: Programme = { u: "HKMU", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, y: 2026, k: "exact" };
+  const student: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", PHY: "2", CHEM: "2" }, csd: true };
+  it("accepts 332A22 for the general check", () => expect(checkProgramme(hkmu, student).verdict).toBe("nodata"));
+  it("still checks programme-specific requirements", () => expect(checkProgramme({ ...hkmu, rq: { ENG: 4 } }, student).verdict).toBe("blocked"));
+  it("does not accept fewer than two level-2 electives", () => expect(checkProgramme(hkmu, { ...student, grades: { ...student.grades, CHEM: "1" } }).verdict).toBe("blocked"));
+});

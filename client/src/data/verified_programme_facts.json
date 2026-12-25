@@ -1,0 +1,23 @@
+{
+  "JSSA01": {
+    "name": "Bachelor of Nursing (Honours)",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科甲類選修 2 級；生物為優先考慮科目。",
+    "fees": "2027/28 首年學費 $126,720；符合 SSSDP 資助資格並扣除資助後為 $37,100。其後年度資助有待檢討。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA01/",
+    "verified": "2026-12-25"
+  },
+  "JSSA02": {
+    "name": "Bachelor of Science (Honours) in Artificial Intelligence and Digital Entertainment",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。應用學習及其他語言有特定認可及數目限制，請核對官方資料。",
+    "fees": "2027/28 首年學費 $87,880；符合 SSSDP 資助資格並扣除資助後為 $41,100。其後年度資助有待檢討。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA02/",
+    "verified": "2026-12-25"
+  },
+  "JSSV08": {
+    "name": "Bachelor of Science (Honours) in Surveying",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。合資格非華語申請人之中文替代資格請參閱官方安排。",
+    "fees": "2027/28 首年學費 $112,260；符合 SSSDP 資助資格並扣除資助後為 $65,480。其後年度學費可作調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV08/",
+    "verified": "2026-12-25"
+  }
+}

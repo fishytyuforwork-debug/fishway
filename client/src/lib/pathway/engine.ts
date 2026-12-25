@@ -212,7 +212,8 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   let verdict: Verdict = score === null ? "blocked" : !hasData ? "nodata" : score >= p.m! ? "sunny" : score >= p.l! ? "edge" : score >= p.l! * 0.92 ? "rainy" : "danger";
   let reason: string | undefined;
   if (score === null) reason = "缺少課程指定科目";
-  const basic = meets332A33(st);
+  const hkmuBasic = (p.u === "HKMU" || p.pv === "HKMU") && atLeast(grades.CHI, 3) && atLeast(grades.ENG, 3) && atLeast(grades.MATH, 2) && st.csd && (Object.keys(grades) as SubjectKey[]).filter((s) => !CORE.has(s) && atLeast(grades[s], 2)).length >= 2;
+  const basic = meets332A33(st) || hkmuBasic;
   if (!basic) {
     const flexOk = (p.u === "HKMU" || p.pv === "HKMU") && p.n?.includes("彈性") && atLeast(grades.CHI, 2) && atLeast(grades.ENG, 2) && st.csd &&
       (Object.keys(grades) as SubjectKey[]).some((s) => levelNum(grades[s]) >= 6);
@@ -316,7 +317,7 @@ export function pathways(st: Student): PathResult[] {
   res.push({
     key: "sssdp", title: "SSSDP／自資學士",
     status: sf ? "open" : (chi >= 2 && eng >= 2 && hasStar) ? "maybe" : "closed",
-    detail: sf ? "一般要求約 332A22。SSSDP 課程經 JUPAS 報（Band B／C 好位），其他自資學士經 E-APP。"
+    detail: sf ? "一般要求約 332A22。報名途徑視乎課程及學額：請核對 JUPAS、E-APP 或院校官方資料。"
       : (chi >= 2 && eng >= 2 && hasStar) ? "HKMU 部分課程接受中／英 Level 2 + 另一科 5* 或以上（要 Band A + 面試）。"
       : "通常要中英 3 級。可以先讀副學士／高級文憑再銜接。",
   });
@@ -326,7 +327,7 @@ export function pathways(st: Student): PathResult[] {
   res.push({
     key: "subdeg", title: "副學士／高級文憑（E-APP）",
     status: ad ? "open" : "closed",
-    detail: ad ? "達到 22222（五科 2 級，包括中英）。E-APP 首輪 3/12/2026 至 18/5/2027，越早報越早有面試。"
+    detail: ad ? "達到 22222（五科 2 級，包括中英）。各院校要求及面試安排可能不同，請向院校核實。"
       : "未夠 22222。可以考慮基礎文憑（DFS）或應用教育文憑，讀完再銜接副學位。",
   });
   // 4. DFS / 應用教育文憑

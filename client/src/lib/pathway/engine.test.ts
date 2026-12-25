@@ -140,3 +140,14 @@ describe("HKMU general entrance requirement", () => {
   it("still checks programme-specific requirements", () => expect(checkProgramme({ ...hkmu, rq: { ENG: 4 } }, student).verdict).toBe("blocked"));
   it("does not accept fewer than two level-2 electives", () => expect(checkProgramme(hkmu, { ...student, grades: { ...student.grades, CHEM: "1" } }).verdict).toBe("blocked"));
 });
+
+
+describe("Unverified SSSDP provider requirements", () => {
+  it("does not reject a student solely using the UGC general threshold", () => {
+    const p: Programme = { u: "SSSDP", pv: "SFU", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, m: 20, l: 15, y: 2026, k: "exact" };
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", PHY: "2", CHEM: "2" }, csd: true };
+    const result = checkProgramme(p, st);
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("核實");
+  });
+});

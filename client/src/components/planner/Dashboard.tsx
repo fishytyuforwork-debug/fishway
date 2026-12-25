@@ -142,7 +142,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
           {profile.fields.length > 0 && (
             <Panel title={`按你嘅興趣：${profile.fields.map((f) => FIELD_LABEL[f]).join("、")}`} action="搵更多" onAction={() => onGo("jupas")}>
               {picks.length === 0 && <p className="text-sm text-[#6B7C88]">以而家成績，呢啲範疇未有課程夠 LQ。睇吓 E-APP 同 SSSDP，或者揀一科主攻。</p>}
-              <p className="mb-2 text-[12px] text-[#6B7C88]">{picks.length} 個課程較有把握或較為進取（未加入你嘅清單）</p>
+              <p className="mb-2 text-[12px] text-[#6B7C88]">{picks.length} 個課程達到往年下四分位或以上（未加入你嘅清單；不代表取錄機會）</p>
               <ul className="divide-y divide-[#0E6188]/8">
                 {picks.slice(0, 4).map((c) => (
                   <li key={c.p.c} className="flex items-center gap-2 py-2">

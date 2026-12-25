@@ -220,6 +220,9 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
     if (!flexOk && p.u === "SSSDP" && p.pv !== "HKMU") { verdict = "nodata"; reason = "院校一般入學要求需要核實"; }
     else if (!flexOk) { verdict = "blocked"; reason = "未達已檢查嘅一般要求，彈性收生及其他資格請向院校核實"; }
   }
+  if (p.u === "SSSDP" && p.pv !== "HKMU" && verdict !== "blocked") {
+    verdict = "nodata"; reason = "院校一般入學要求需要核實";
+  }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
   // 邊科升一級最有用

@@ -165,3 +165,14 @@ describe("Pathway uncertainty", () => {
     expect(pathways(st).find((p) => p.key === "subdeg")?.status).toBe("maybe");
   });
 });
+
+
+describe("Incomplete grade input", () => {
+  it("requests missing core grades instead of declaring failure", () => {
+    const p: Programme = { u: "TEST", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, m: 20, l: 15, y: 2026, k: "exact" };
+    const st: Student = { grades: { ENG: "4", MATH: "3", BIO: "3", CHEM: "3" }, csd: true };
+    const result = checkProgramme(p, st);
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("未填");
+  });
+});

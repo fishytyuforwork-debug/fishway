@@ -135,7 +135,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
           <Card className="min-w-0 !p-4">
             <p className="text-[11px] font-bold text-[#1680B0]">Plan A · 衝 JUPAS</p>
             <p className="mt-0.5 text-[17px] font-black text-[#0F2D3B]">改 choice（{fmtDateTime(new Date(POST.start))} – {fmtDateTime(new Date(POST.end))}）</p>
-            <p className="mt-1 text-[12px] text-[#506878]">{rows.length ? `${rows.length} 個 choice 入面，${okAll} 個仍然夠 LQ 或以上；Band A 有 ${safeA} 個較有把握。` : "未排 JUPAS choice。"}</p>
+            <p className="mt-1 text-[12px] text-[#506878]">{rows.length ? `${rows.length} 個 choice 入面，${okAll} 個仍然夠 LQ 或以上；Band A 有 ${safeA} 個達往年中位數（並非取錄保證）。` : "未排 JUPAS choice。"}</p>
             <ul className="mt-2 divide-y divide-[#0E6188]/8">
               {rows.slice(0, 6).map((r, i) => {
                 const moved = RANK[r.now.verdict] - RANK[r.was.verdict];
@@ -151,7 +151,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
             </ul>
             {rows.length > 6 && <button type="button" onClick={() => onGo("jupas")} className="mt-1 text-[12px] font-bold text-[#1680B0]">睇晒 {rows.length} 個 →</button>}
             {P("ugc").status !== "open" && <p className="mt-2 rounded-lg bg-[#FFF8E6] px-3 py-2 text-[12px] leading-5 text-[#7A5A12]"><b>{P("ugc").status === "maybe" ? "要靠彈性收生：" : "未達資助學士門檻："}</b>{P("ugc").detail}{P("ugc").status === "closed" && " 呢個時候 Plan B 同 Plan C 更加重要。"}</p>}
-            {rows.length > 0 && safeA === 0 && P("ugc").status === "open" && <p className="mt-2 rounded-lg bg-[#FBEBDD] px-3 py-2 text-[12px] leading-5 text-[#7A3E12]">Band A 冇一個「較有把握」。可以考慮將一個夠 Median 嘅課程放入 A3，或者加入下面嘅建議。</p>}
+            {rows.length > 0 && safeA === 0 && P("ugc").status === "open" && <p className="mt-2 rounded-lg bg-[#FBEBDD] px-3 py-2 text-[12px] leading-5 text-[#7A3E12]">Band A 冇課程達到往年中位數。可以參考其他選擇，但請按興趣、要求同個人情況排序；往年分數不保證取錄。</p>}
             {ideas.length > 0 && (
               <div className="mt-3">
                 <p className="text-[12px] font-bold text-[#0F2D3B]">可以考慮加入嘅課程</p>

@@ -33,5 +33,26 @@
     "fees": "2027/28 首年學費 $171,250；符合資格扣除資助後為 $89,800（待最終批准）。另收每年 $20,000 臨床實習費，可能按年調整。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST05/",
     "verified": "2026-12-25"
+  },
+  "JSSV05": {
+    "name": "Bachelor of Engineering (Honours) in Civil Engineering",
+    "requirements": "中 3、英 3、數 2、公民達標，以及生物、化學、物理或數學延伸部分其中一科 2 級。",
+    "fees": "2027/28 首年學費 $121,630；符合 SSSDP 資助資格並扣除資助後為 $40,180。課程正進行重新評審，學費可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV05/",
+    "verified": "2026-12-25"
+  },
+  "JSSU55": {
+    "name": "Bachelor of Science with Honours in Physiotherapy",
+    "requirements": "中 3、英 3、數 2、公民達標，以及兩科選修 2 級。生物、物理為優先考慮科目；另有溝通及身體能力要求，請參閱官方資料。",
+    "fees": "2027/28 預計首年學費 $187,910；符合 SSSDP 資助資格並扣除資助後為 $98,290。資助資格須經教育局批准。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU55/",
+    "verified": "2026-12-25"
+  },
+  "JSST02": {
+    "name": "Bachelor of Science (Honours) in Medical Laboratory Science",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。指定理科 2 級為優先考慮條件；請參閱院校對科學基礎、色覺及臨床工作的說明。",
+    "fees": "2027/28 首年學費 $159,170；符合 SSSDP 資助資格並扣除資助後為 $77,720，須經教育局最終批准。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST02/",
+    "verified": "2026-12-25"
   }
 }

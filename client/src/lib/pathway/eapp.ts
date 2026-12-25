@@ -1,5 +1,5 @@
 /** E-APP 清單：類型、狀態標籤、檢查（唔使載入成個 E-APP 課程目錄都用得） */
-import { pathways, type Student } from "./engine";
+import type { Student } from "./engine";
 import { EAPP_MAIN_END, fmtDate } from "./dates";
 
 export type EAppStatus = "plan" | "applied" | "interview" | "offer" | "deposit";
@@ -12,14 +12,13 @@ export const STATUS: { v: EAppStatus; label: string; cls: string }[] = [
   { v: "deposit", label: "已留位", cls: "bg-[#0E6188] text-white" },
 ];
 
-export function eappChecks(st: Student, list: EAppChoice[]) {
-  const ad = pathways(st).find((p) => p.key === "subdeg")!.status === "open";
+export function eappChecks(_st: Student, list: EAppChoice[]) {
   const hkcc = list.filter((c) => /Community College/.test(c.inst) && /Polytechnic/.test(c.inst)).length;
   const deposits = list.filter((c) => c.status === "deposit").length;
   const out: { ok: boolean; text: string }[] = [
     { ok: list.length > 0, text: "至少揀一兩個 E-APP 課程做 Shield（唔好等放榜先撲）" },
     { ok: list.some((c) => c.status !== "plan"), text: `首輪截止 ${fmtDate(EAPP_MAIN_END)}；魚路狀態由你自行記錄，請到 E-APP 核實申請已提交及查看其他輪次。` },
-    { ok: ad, text: "參考：五科 2 級包括中英；個別課程及資助要求請向院校核實" },
+    { ok: false, text: "入學要求及資助資格因課程而異，請逐個向院校核實。" },
     { ok: true, text: `已選 ${hkcc} 個 HKCC 課程；選擇上限請向院校核實` },
     { ok: deposits <= 1, text: "留位費、付款期限及退款安排因院校而異，付款前請核實" },
   ];

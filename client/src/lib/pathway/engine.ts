@@ -63,7 +63,7 @@ export type DataTag = { label: string; tone: "new" | "old" | "warn"; hint: strin
 export function dataTags(p: Programme): DataTag[] {
   const out: DataTag[] = [];
   if (p.n?.includes("2027 新課程")) out.push({ label: "2027 新課程", tone: "new", hint: "今年新開，未有往年收生分數" });
-  else if (p.m != null && p.y < LATEST_SCORE_YEAR) out.push({ label: `${p.y} 年分數`, tone: "old", hint: `大學未公布 ${LATEST_SCORE_YEAR} 年分數，用緊 ${p.y} 年數字，比較時要預留空間` });
+  else if (p.m != null && p.y < LATEST_SCORE_YEAR) out.push({ label: `${p.y} 年分數`, tone: "old", hint: `魚路目前使用 ${p.y} 年數字；請查看院校有否較新公布。` });
   if (p.n?.includes("計分方法有改動")) out.push({ label: "計分有改動", tone: "warn", hint: "2027 計分方法改咗，往年分數只作粗略參考" });
   return out;
 }
@@ -217,7 +217,8 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   if (!basic) {
     const flexOk = (p.u === "HKMU" || p.pv === "HKMU") && p.n?.includes("彈性") && atLeast(grades.CHI, 2) && atLeast(grades.ENG, 2) && st.csd &&
       (Object.keys(grades) as SubjectKey[]).some((s) => levelNum(grades[s]) >= 6);
-    if (!flexOk) { verdict = "blocked"; reason = "未達大學基本要求 332A33"; }
+    if (!flexOk && p.u === "SSSDP" && p.pv !== "HKMU") { verdict = "nodata"; reason = "院校一般入學要求需要核實"; }
+    else if (!flexOk) { verdict = "blocked"; reason = "未達已檢查嘅一般要求，彈性收生及其他資格請向院校核實"; }
   }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
@@ -362,13 +363,13 @@ export function pathways(st: Student): PathResult[] {
 }
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
-  sunny: "達往年中位數", edge: "介乎往年下四分位與中位數", rainy: "低於往年下四分位", danger: "低於往年下四分位", blocked: "未達已檢查要求", nodata: "未有往年分數",
+  sunny: "達往年中位數", edge: "介乎往年下四分位與中位數", rainy: "低於往年下四分位", danger: "低於往年下四分位", blocked: "未達已檢查要求", nodata: "資料不足，請核實",
 };
 
 /** 詳細解釋（滑鼠停留／卡片內用） */
 export const VERDICT_HINT: Record<Verdict, string> = {
   sunny: "你嘅分數達到或高過往年 Median", edge: "你嘅分數喺往年 LQ 至 Median 之間", rainy: "略低過往年 LQ",
-  danger: "明顯低過往年 LQ", blocked: "未達入學要求", nodata: "新課程或冇公布分數",
+  danger: "明顯低過往年 LQ", blocked: "未達入學要求", nodata: "往年分數或入學要求資料不足，請向院校核實",
 };
 
 export function fmt(n: number | null | undefined) {

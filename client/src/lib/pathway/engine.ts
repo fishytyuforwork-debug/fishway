@@ -4,7 +4,6 @@
  */
 import type { Level, SubjectKey } from "./subjects";
 import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
-import { olLevel } from "./extras";
 import programmesRaw from "@/data/programmes.json";
 import RETAKE from "@/data/retake.json";
 
@@ -200,8 +199,7 @@ export function meets332A33(st: Student) {
 
 export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 其他語言：只喺有核實換算表嘅大學計分（見 extras.ts）
-  const olLv = olLevel(p.u, st.ol);
-  const grades: Grades = olLv ? { ...st.grades, OL: olLv } : st.grades;
+  const grades: Grades = st.grades;
   const r = scoreFor(p.f, grades);
   const score = r?.score ?? null;
   const used = r?.used ?? [];
@@ -223,6 +221,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   if (p.u === "SSSDP" && p.pv !== "HKMU" && verdict !== "blocked") {
     verdict = "nodata"; reason = "院校一般入學要求需要核實";
   }
+  if ((st.ol || st.apl) && verdict !== "blocked") { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
   // 邊科升一級最有用

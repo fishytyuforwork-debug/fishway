@@ -302,7 +302,6 @@ export function pathways(st: Student): PathResult[] {
   const all = (Object.keys(g) as SubjectKey[]).map((s) => ({ s, v: levelNum(g[s]) }));
   const electives = all.filter((x) => !CORE.has(x.s)).map((x) => x.v).sort((a, b) => b - a);
   const chi = levelNum(g.CHI), eng = levelNum(g.ENG), math = levelNum(g.MATH);
-  const hasStar = all.some((x) => x.v >= 6);
   const res: PathResult[] = [];
 
   // 1. 資助學士
@@ -315,23 +314,22 @@ export function pathways(st: Student): PathResult[] {
       : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
       : "未達 332A33（中3 英3 數2 公民達標 + 兩科選修 3）。唔代表冇路，睇埋下面其他選擇。",
   });
-  // 2. 自資學士 / SSSDP 學士
-  const sf = chi >= 3 && eng >= 3 && math >= 2 && st.csd && electives[0] >= 2 && electives[1] >= 2;
+  // 2. 自資學士 / SSSDP 學士：各課程要求不同，不能用單一門檻排除整條路
+  const sf = chi >= 3 && eng >= 3 && math >= 2 && st.csd && (electives[0] ?? 0) >= 2;
   res.push({
     key: "sssdp", title: "SSSDP／自資學士",
-    status: sf ? "open" : (chi >= 2 && eng >= 2 && hasStar) ? "maybe" : "closed",
-    detail: sf ? "一般要求約 332A22。報名途徑視乎課程及學額：請核對 JUPAS、E-APP 或院校官方資料。"
-      : (chi >= 2 && eng >= 2 && hasStar) ? "HKMU 部分課程接受中／英 Level 2 + 另一科 5* 或以上（要 Band A + 面試）。"
-      : "通常要中英 3 級。可以先讀副學士／高級文憑再銜接。",
+    status: "maybe",
+    detail: sf ? "部分課程列出 332A2 作一般要求；個別課程可能要求更多選修或指定科目，請核對院校資料。"
+      : "院校及課程要求不同，部分設有彈性收生或接受其他資格；請逐個核實，唔好只靠單一門檻排除選擇。",
   });
   // 3. 副學士 / 高級文憑
   const five2 = all.filter((x) => x.v >= 2).length + (st.csd ? 1 : 0);
   const ad = chi >= 2 && eng >= 2 && five2 >= 5;
   res.push({
     key: "subdeg", title: "副學士／高級文憑（E-APP）",
-    status: ad ? "open" : "closed",
-    detail: ad ? "達到 22222（五科 2 級，包括中英）。各院校要求及面試安排可能不同，請向院校核實。"
-      : "未夠 22222。可以考慮基礎文憑（DFS）或應用教育文憑，讀完再銜接副學位。",
+    status: "maybe",
+    detail: ad ? "已輸入成績符合五科 2 級（包括中英）呢項參考；院校對公民科、其他資格及個別課程有不同規則，請向院校核實。"
+      : "未符合魚路嘅五科 2 級參考；院校可能接受其他資格，請核實要求，亦可了解基礎文憑及其他銜接路徑。",
   });
   // 4. DFS / 應用教育文憑
   res.push({

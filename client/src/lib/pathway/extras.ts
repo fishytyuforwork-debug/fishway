@@ -36,11 +36,11 @@ const OL_NOTE: Record<string, string> = {
 };
 /** 你有其他語言成績，但呢間大學未計入：提示原因 */
 export function olNote(p: { u: string }, ol?: string): string | null {
-  if (!ol || OL_SCORED_UNIS.includes(p.u)) return null;
-  return `${OL_NOTE[p.u] ?? "呢間大學嘅其他語言換算表未核對"}。魚路暫時未計入分數，請睇官方入學要求。`;
+  if (!ol) return null;
+  return "其他語言暫未計入分數或資格判斷；各課程要求及換算不同，請向院校核實。";
 }
 /** 已經計入分數 */
-export const olCounted = (p: { u: string }, ol?: string) => !!ol && olScore(p.u, ol) !== undefined;
+export const olCounted = (_p: { u: string }, _ol?: string) => false;
 
 const APL_NOTE: Record<string, (g: AplGrade) => string> = {
   PolyU: (g) => (g === "d2" ? "理大：相關應用學習科目 Distinction (II) 當 Level 4" : g === "d1" ? "理大：相關應用學習科目 Distinction (I) 當 Level 3" : "理大：Attained 唔計分") + "（要視乎課程是否接受該科）",

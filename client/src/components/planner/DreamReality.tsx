@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import verifiedFacts from "@/data/verified_programme_facts.json";
+const VERIFIED = verifiedFacts as Record<string, { name: string; requirements: string; fees: string; source: string; verified: string }>;
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
   applyScenario, checkProgramme, dataTags, fmt, LATEST_SCORE_YEAR, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
@@ -41,6 +43,7 @@ const RT_YEAR = RETAKE.year;
 
 export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: ProgrammeCheck; rainy: ProgrammeCheck; onRemove?: () => void; retake?: boolean; st?: Student }) {
   const { p } = c;
+  const verified = VERIFIED[p.c];
   const rt = retake ? retakeNote(p) : null;
   const bd = breakdownOf(c, st?.grades ?? ({} as never), st?.ol);
   const src = sourceInfo(p);
@@ -54,11 +57,12 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-mono text-[10px] font-bold tracking-wide text-[#1680B0]">{uniName(p)} · {p.c}{p.ss ? " · SSSDP" : ""} <DataTags p={p} className="ml-1 font-sans" /></p>
-          <h3 className="mt-0.5 font-bold leading-snug text-[#0E6188]">{p.z || p.t}</h3>
-          {p.z && <p className="text-[12px] text-[#6B7C88]">{p.t}</p>}
+          <h3 className="mt-0.5 font-bold leading-snug text-[#0E6188]">{verified?.name || p.z || p.t}</h3>
+          {p.z && !verified && <p className="text-[12px] text-[#6B7C88]">{p.t}</p>}
         </div>
         {onRemove && <button type="button" onClick={onRemove} aria-label="移除" className="rounded-lg p-1.5 text-[#8A989D] hover:bg-[#FFF0E9] hover:text-[#A24527]"><Trash2 className="size-4" /></button>}
       </div>
+      {verified && <div className="mt-3 rounded-xl bg-[#F5F9FC] p-3 text-[12px] leading-5 text-[#1E4A5F]"><p className="font-bold">2027/28 官方課程資料</p><p>入學要求：{verified.requirements}</p><p>學費：{verified.fees}</p><p>核對日期：{verified.verified} · <ExtLink href={verified.source}>JUPAS 課程資料</ExtLink></p><p>資料可能更新；資格、完整要求及計分方法以院校最新公布為準。</p></div>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <VerdictPill v={c.verdict} label={c.verdict === "blocked" ? `✕ ${c.reason}` : VERDICT_LABEL[c.verdict]} />
         <span className="text-[11px] text-[#6B7C88]">Rainy Day：</span>
@@ -109,8 +113,8 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
         ))}
         {c.upgrade && c.gapMedian > 0 && <p>📈 最抵追：<b>{SUBJECT_LABEL[c.upgrade.s]}</b> 升一級 = +{fmt(c.upgrade.gain)} 分</p>}
         {st && c.verdict !== "sunny" && <TargetPlan p={p} st={st} />}
-        {p.k !== "exact" && <p className="text-[12px] text-[#8A6A2A]">⚠ 估算：{p.n ?? "計分方法未完全公開"}</p>}
-        {p.k === "exact" && p.n && <p className="text-[12px] text-[#6B7C88]">ℹ {p.n}</p>}
+        {!verified && p.k !== "exact" && <p className="text-[12px] text-[#8A6A2A]">⚠ 估算：{p.n ?? "計分方法未完全公開"}</p>}
+        {!verified && p.k === "exact" && p.n && <p className="text-[12px] text-[#6B7C88]">ℹ {p.n}</p>}
         <div className="rounded-xl border border-[#E3EAEF] bg-[#F8FBFD] px-3 py-2 text-[11px] leading-5 text-[#6B7C88]">
           <p className="font-bold text-[#4E6674]">資料來源</p>
           <p>分數：{src.scores}</p>
@@ -141,7 +145,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
     const kw = q.trim().toLowerCase();
     // 打咗課程名／Code 就搵晒所有範疇，唔好俾預設興趣範疇收埋課程
     const fld = kw ? "ALL" : field;
-    const ps = PROGRAMMES.filter((p) => inUnis(p.u, unis) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    const ps = PROGRAMMES.filter((p) => inUnis(p.u, unis) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || (VERIFIED[p.c]?.name.toLowerCase().includes(kw) ?? false) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
     return applyExtra(ps.map((p) => checkProgramme(p, st)), { latestOnly, noInterview });
   }, [q, unis, st, field, subj, latestOnly, noInterview]);
   const counts = useMemo(() => tierCounts(checked), [checked]);
@@ -223,8 +227,8 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
             <li key={c.p.c} className="flex items-center gap-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="font-mono text-[10px] text-[#1680B0]">{uniName(c.p)} · {c.p.c} <DataTags p={c.p} className="ml-1 font-sans" /></p>
-                <p className="truncate text-sm font-semibold text-[#0F2D3B]">{c.p.z || c.p.t}</p>
-                {c.p.z && <p className="truncate text-[11px] text-[#506878]">{c.p.t}</p>}
+                <p className="truncate text-sm font-semibold text-[#0F2D3B]">{VERIFIED[c.p.c]?.name || c.p.z || c.p.t}</p>
+                {c.p.z && !VERIFIED[c.p.c] && <p className="truncate text-[11px] text-[#506878]">{c.p.t}</p>}
                 <p className="text-[11px] text-[#6B7C88]">你 {fmt(c.score)} · Median {fmt(c.p.m)}{c.p.k !== "exact" ? " · 估算" : ""}{subj && subjectLink(c.p, subj) ? ` · ${SUBJECT_LABEL[subj]}${subjectLink(c.p, subj) === "req" ? "：入學要求" : "：計分加重"}` : ""}{naTags(c.p).length ? ` · 🎤 ${naTags(c.p).map((n) => n.label).join("／")}` : ""}{st.retake && retakeNote(c.p) ? ` · 🔁 ${retakeNote(c.p)!.short}` : ""}</p>
               </div>
               <VerdictPill v={c.verdict} label={VERDICT_LABEL[c.verdict].split(" ")[0]} />

@@ -72,6 +72,8 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
           </div>
         ))}
       </div>
+      <p className="mt-2 text-[11px] text-[#506878]">往年收生分數：{p.y} 年{p.k !== "exact" ? "（估算或成績組合，未必可直接比較）" : ""}。計算只作參考，請核對院校最新要求及計分方法。</p>
+      {c.verdict === "nodata" && c.reason && <p className="mt-1 text-[12px] text-[#A24527]">{c.reason}；請到院校官網核實。</p>}
       <ScoreBar c={c} />
       {bd && (
         <details className="mt-2 rounded-xl border border-[#E3EAEF] bg-white">

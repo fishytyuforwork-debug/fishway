@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  LATEST_SCORE_YEAR, PROGRAMMES, PROGRAMME_MAP, applyScenario, dataTags, best5Raw, checkProgramme, meets332A33, scoreFor,
+  LATEST_SCORE_YEAR, PROGRAMMES, PROGRAMME_MAP, applyScenario, dataTags, best5Raw, checkProgramme, meets332A33, pathways, scoreFor,
   type Grades, type Programme, type Student,
 } from "./engine";
 import { LEVELS, SUBJECT_LABEL } from "./subjects";
@@ -149,5 +149,19 @@ describe("Unverified SSSDP provider requirements", () => {
     const result = checkProgramme(p, st);
     expect(result.verdict).toBe("nodata");
     expect(result.reason).toContain("核實");
+  });
+});
+
+
+describe("Pathway uncertainty", () => {
+  it("does not close SSSDP for a student with one level-2 elective", () => {
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", BIO: "2" }, csd: true };
+    const route = pathways(st).find((p) => p.key === "sssdp");
+    expect(route?.status).toBe("maybe");
+    expect(route?.detail).toContain("332A2");
+  });
+  it("does not claim all sub-degree requirements are verified", () => {
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "3", BIO: "3" }, csd: true };
+    expect(pathways(st).find((p) => p.key === "subdeg")?.status).toBe("maybe");
   });
 });

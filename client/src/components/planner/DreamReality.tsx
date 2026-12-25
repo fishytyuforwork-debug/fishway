@@ -203,7 +203,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
         </label>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-[#4E6674]">
           <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={latestOnly} onChange={(e) => setLatestOnly(e.target.checked)} className="size-4 accent-[#0E6188]" />只睇 {LATEST_SCORE_YEAR} 年分數</label>
-          <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={noInterview} onChange={(e) => setNoInterview(e.target.checked)} className="size-4 accent-[#0E6188]" />唔要面試／作品集</label>
+          <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={noInterview} onChange={(e) => setNoInterview(e.target.checked)} className="size-4 accent-[#0E6188]" />排除已記錄面試／作品集（未記錄不代表無要求）</label>
           {mode === "search" && <label className="inline-flex items-center gap-1.5">排序：
             <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="排序" className="h-8 rounded-lg border border-[#1680B0]/20 bg-white px-2 text-xs text-[#1D4E89]">
               {SORTS.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}

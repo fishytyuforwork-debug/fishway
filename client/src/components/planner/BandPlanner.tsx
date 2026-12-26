@@ -49,7 +49,7 @@ export function bandChecks(st: Student, list: string[], happy: string[]) {
   out.push({ ok: list.length > 0 && list.every((c) => happy.includes(c)), text: "每一個 choice 都剔咗「甘心讀」——Band C–E 都唔可以亂填" });
   if (st.retake) {
     const hc = cs.filter((c) => c.p.u === "HKU" || c.p.u === "CUHK");
-    if (hc.length) out.push({ ok: false, text: `你係重考生：${hc.length} 個港大／中大 choice 用多屆成績可能扣分（港大重考科扣 10%，中大部分課程會調整）。計分要預留位` });
+    if (hc.length) out.push({ ok: false, text: `你係重考生：${hc.length} 個港大／中大 choice 嘅多屆成績計法可能不同，魚路未計算；請核對院校及課程最新安排` });
   }
   const preIv = cs.slice(0, 6).filter((c) => naTags(c.p).some((n) => n.pre));
   if (preIv.length) out.push({ ok: false, text: `Band A–B 有 ${preIv.length} 個課程有放榜前面試／作品集（${preIv.map((c) => c.p.c).join("、")}）：留意 email，及早準備` });

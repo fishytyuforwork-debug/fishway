@@ -117,7 +117,8 @@ function scoreSlotSet(f: Formula, slots: NonNullable<Formula["alts"]>[number], g
     }
     const sl = slots[i];
     const cands = subs.filter((s) => !used.includes(s) && (!sl.p || sl.p.includes(s)));
-    if (!cands.length) { rec(i + 1, used, total); return; }
+    // Every required slot must be filled; skipping one produces a partial total.
+    if (!cands.length) return;
     for (const s of cands) rec(i + 1, [...used, s], total + pts[s]! * (sl.w[s] ?? 1));
   };
   rec(0, [], 0);
@@ -215,7 +216,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 低過 LQ 但喺 LQ 嘅 92% 以內＝風險較高；再低＝危險
   let verdict: Verdict = score === null ? "blocked" : !hasData ? "nodata" : score >= p.m! ? "sunny" : score >= p.l! ? "edge" : score >= p.l! * 0.92 ? "rainy" : "danger";
   let reason: string | undefined;
-  if (score === null) reason = "缺少課程指定科目";
+  if (score === null) { verdict = "nodata"; reason = "未能填滿計分公式所需科目，請核對已輸入成績及課程要求"; }
   const basic332A22 = atLeast(grades.CHI, 3) && atLeast(grades.ENG, 3) && atLeast(grades.MATH, 2) && st.csd && (Object.keys(grades) as SubjectKey[]).filter((s) => !CORE.has(s) && atLeast(grades[s], 2)).length >= 2;
   // Lingnan, EdUHK and HKMU publish 332A22 as their general entrance requirement for 2027.
   const institutionBasic = (p.u === "LingU" || p.u === "EdUHK" || p.u === "HKMU" || p.pv === "HKMU") && DATA_STATUS.cycle === 2027 && basic332A22;

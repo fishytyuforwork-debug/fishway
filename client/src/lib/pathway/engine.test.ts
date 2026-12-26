@@ -145,3 +145,13 @@ describe("Scoring safeguards", () => {
     expect(r?.detail?.parts.find((p) => p.s === "PHY")?.w).toBe(2);
   });
 });
+
+describe("SSSDP scoring safety", () => {
+  it.each(["JSSA03", "JSSU55"])("%s withholds unverified scores and eligibility", (code) => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: true };
+    const result = checkProgramme(P(code), st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("未經逐項核實");
+  });
+});

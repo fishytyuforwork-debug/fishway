@@ -230,3 +230,12 @@ describe("Repeat candidate uncertainty", () => {
     expect(result.reason).toContain("多屆");
   });
 });
+
+
+describe("Citizenship status uncertainty", () => {
+  it("does not treat unconfirmed citizenship status as a definite rejection", () => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: false };
+    expect(checkProgramme(P("JS4032"), st).verdict).toBe("nodata");
+    expect(pathways(st).find((p) => p.key === "ugc")?.status).toBe("maybe");
+  });
+});

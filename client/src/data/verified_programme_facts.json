@@ -180,5 +180,19 @@
     "fees": "2027/28 首年學費 $121,520；符合 SSSDP 資助資格並扣除資助後為 $69,640。往後年度學費及資助可能調整。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV14/",
     "verified": "2026-12-26"
+  },
+  "JSSU75": {
+    "name": "Bachelor of Applied Science with Honours in Robotics and Automation Engineering",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。生物、化學、物理、M1／M2 或資訊及通訊科技屬優先考慮科目。",
+    "fees": "2027/28 首年預計學費 $141,960；符合資格扣除 SSSDP 資助後為 $60,510，資助資格須經教育局批准。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU75/",
+    "verified": "2026-12-26"
+  },
+  "JSSY03": {
+    "name": "Bachelor of Science with Honours in Digital Solutions for Entertainment and Game Applications",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。M1／M2 或資訊及通訊科技 4 級為優先考慮條件；應用學習及其他語言有指定限制。",
+    "fees": "2027/28 首年學費 $97,967；符合資格扣除 SSSDP 資助後預計為 $16,517。其後年度資助及學費請向院校核實。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY03/",
+    "verified": "2026-12-26"
   }
 }

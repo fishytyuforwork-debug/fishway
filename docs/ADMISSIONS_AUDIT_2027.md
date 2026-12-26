@@ -12,6 +12,12 @@ On 26 December, the current JUPAS programme-code sets for all nine participating
 
 The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.edu.hk/en/programme/sssdp/) identified two omissions, JSSU75 and JSSY03, now added to the source catalogue and generated output. JSSY03 is a newly subsidised place, not necessarily a new degree. Check the remaining JUPAS institution lists separately.
 
+## Selected application dates and submission checks
+
+- [E-APP key dates](https://www.eapp.gov.hk/en/about/key-dates/): main round 3 December 2026 10:00 to 18 May 2027 23:59; second round 21 May 2027 10:00 to 6 July 2027 23:59.
+- [JUPAS post-results modification](https://www.jupas.edu.hk/en/page/detail/553/): 14 July 2027 15:00 to 16 July 2027 15:00, once free. Draft choices are not submitted automatically; students must confirm.
+- [JUPAS main-round offer](https://www.jupas.edu.hk/en/application-procedures/post-hkdse-exam-results-announcement/main-round-offer/): results 4 August 2027 09:00; acceptance fee deadline 5 August 2027 17:00. Check the official page for updates and exceptions.
+
 ## High-priority findings
 
 - Generic best-five SSSDP formulas do not establish programme-specific scoring. Draft suppresses SSSDP calculated scores until each formula is verified. Programme facts are informational only.

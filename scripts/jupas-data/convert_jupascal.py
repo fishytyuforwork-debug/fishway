@@ -182,6 +182,15 @@ for x in d:
     except: g=3
     if subs or g>3: el.append({'s':subs,'g':g})
   if el: rq['el']=el
+  # Current-cycle programme-specific corrections, sourced in programme_changes.json.
+  override=FCH.get(code, {})
+  for subject, minimum in override.get('req_override', {}).items():
+    if subject not in ('CHI','ENG','MATH') or not isinstance(minimum, int):
+      raise ValueError(f'Invalid requirement override for {code}: {subject}')
+    if minimum > {'CHI':3,'ENG':3,'MATH':2}[subject]: rq[subject]=minimum
+    else: rq.pop(subject, None)
+  if 'elective_override' in override:
+    rq['el']=override['elective_override']
   fd=fields(title)
   na=[]
   for it in x.get('non_academic') or []:

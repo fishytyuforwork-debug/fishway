@@ -242,6 +242,13 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   if (!st.csd) { verdict = "nodata"; reason = "公民科標示為未達標或未肯定；其他認可資格及入學安排請向院校核實"; }
   if (st.retake) { verdict = "nodata"; reason = "多屆成績計分及調整因院校及課程而異；魚路未能計算，請向院校核實"; }
   if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
+  // These programmes have requirements that the general degree checker cannot represent.
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS1202") {
+    verdict = "nodata"; reason = "化學及第二選修科要求視乎數學成績，請查閱城大官方入學要求";
+  }
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS8507") {
+    verdict = "nodata"; reason = "高級文憑入學要求與學士學位不同，請查閱教大官方要求";
+  }
   // 邊科升一級最有用
   let upgrade: ProgrammeCheck["upgrade"] = null;
   if (score !== null) {

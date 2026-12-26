@@ -293,3 +293,25 @@ describe("Capped subject weighting", () => {
     expect(result?.detail?.parts.find((p) => p.s === "ECON")?.w).toBe(1);
   });
 });
+
+describe("2027 programme requirements needing individual review", () => {
+  it("does not apply an outdated Mathematics level 3 requirement to JS1202", () => {
+    const p = P("JS1202");
+    expect(p.rq?.MATH).toBeUndefined();
+    expect(p.rq?.el?.[0].s).toEqual(["CHEM"]);
+    const result = checkProgramme(p, { grades: { CHI: "4", ENG: "4", MATH: "2", CHEM: "4", BIO: "4" }, csd: true });
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("第二選修科");
+  });
+  it("does not require English level 4 for JS4725", () => {
+    const p = P("JS4725");
+    expect(p.rq?.ENG).toBeUndefined();
+    const result = checkProgramme(p, { grades: { CHI: "4", ENG: "3", MATH: "4", BIO: "4", CHEM: "4" }, csd: true });
+    expect(result.verdict).not.toBe("blocked");
+  });
+  it("does not apply degree requirements to the EdUHK higher diploma", () => {
+    const result = checkProgramme(P("JS8507"), { grades: { CHI: "2", ENG: "2", MATH: "2", BIO: "2", CHEM: "2" }, csd: true });
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("高級文憑");
+  });
+});

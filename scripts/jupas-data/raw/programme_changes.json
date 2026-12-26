@@ -274,6 +274,26 @@
     "JS6274": {
       "note": "⚠ 2027 計分方法有改動（中文都會 x2），分數只作粗略參考",
       "src": "HKU JUPAS Admissions Information 2027"
+    },
+    "JS1202": {
+      "req_override": {
+        "MATH": 2
+      },
+      "elective_override": [
+        {
+          "s": [
+            "CHEM"
+          ],
+          "g": 3
+        }
+      ],
+      "src": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1202/"
+    },
+    "JS4725": {
+      "req_override": {
+        "ENG": 3
+      },
+      "src": "https://www.jupas.edu.hk/en/programme/cuhk/JS4725/"
     }
   }
 }

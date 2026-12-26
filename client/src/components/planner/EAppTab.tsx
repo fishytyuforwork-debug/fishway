@@ -8,7 +8,7 @@ export { STATUS, eappChecks, type EAppChoice, type EAppStatus };
 import { EAPP_INSTITUTIONS } from "@/lib/pathway/dates";
 import { Card, CheckMark, ExtLink, FishSays, Seg, PageTitle } from "./ui";
 
-type EP = { id: string; i: string; n: string; z?: string; lv: "HD" | "AD" | "BD"; ar: string; c?: string; fee?: string; dur?: string; loc?: string; req?: string; co?: string; u?: string; ss?: number };
+type EP = { id: string; i: string; n: string; z?: string; lv: "HD" | "AD" | "BD"; ar: string; c?: string; fee?: string; dur?: string; loc?: string; req?: string; co?: string; u?: string; ss?: number; route?: "direct" };
 const PROGS = EP.programmes as EP[];
 const AREAS: { v: string; label: string }[] = [
   { v: "all", label: "全部" }, { v: "health", label: "醫護" }, { v: "bus", label: "商業管理" }, { v: "it", label: "IT／電腦" }, { v: "soc", label: "社會科學" },
@@ -20,7 +20,7 @@ const LV_LABEL = { HD: "高級文憑", AD: "副學士", BD: "學士" } as const;
 const SHORT: [RegExp, string][] = [
   [/Gratia Christian/, "宏恩基督教學院"], [/HKBU College of International/, "浸大國際學院 CIE"], [/HKCT/, "港專 HKCT"], [/Po Leung Kuk Stanley Ho/, "HKU SPACE 保良局何鴻燊社區書院"],
   [/Adventist/, "香港復臨學院"], [/HKBU School of Continuing/, "浸大持續教育學院 SCE"], [/Chu Hai/, "珠海學院"], [/College of Technology/, "香港專業進修學校"],
-  [/Institute of Technology/, "香港科技專上書院 HKIT"], [/Li Ka Shing School|Metropolitan/, "都大李嘉誠專業進修學院"], [/Nang Yan/, "能仁專上學院"], [/Shue Yan/, "樹仁大學"],
+  [/Institute of Technology/, "香港科技專上書院 HKIT"], [/Li Ka Shing School/, "都大李嘉誠專業進修學院"], [/Metropolitan University - School of Nursing/, "都大護理及健康學院"], [/Nang Yan/, "能仁專上學院"], [/Shue Yan/, "樹仁大學"],
   [/Lingnan Institute|Lingnan University - Lingnan/, "嶺大持續進修學院 LIFE"], [/Saint Francis/, "聖方濟各大學"], [/Continuing and Professional Studies/, "中大專業進修學院 CUSCS"],
   [/Hang Seng/, "恒生大學"], [/Hong Kong Community College/, "理大 HKCC"], [/SPEED|Professional Education and Executive/, "理大 SPEED"],
   [/HKU School of Professional/, "港大 HKU SPACE"], [/HKU SPACE Community College/, "HKU SPACE 社區書院"], [/Tung Wah/, "東華學院"], [/UOW/, "UOW College"],
@@ -72,6 +72,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-bold text-[#1680B0]">{short(c.inst)}{c.sssdp ? " · SSSDP 資助" : ""}</p>
                   <p className="text-sm font-semibold leading-snug text-[#0F2D3B]">{c.title}</p>
+                  {PROGS.find((p) => p.id === c.id)?.route === "direct" && <p className="text-[11px] text-[#A24527]">請直接向院校報名；魚路狀態只供記錄。</p>}
                 </div>
                 <button type="button" onClick={() => setList(list.filter((x) => x.id !== c.id))} aria-label="移除" className="rounded-lg p-1.5 text-[#8A989D] hover:text-[#A24527]"><Trash2 className="size-4" /></button>
               </div>
@@ -136,6 +137,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                       <span className="rounded-full bg-[#EAF5FA] px-1.5 py-0.5 font-bold text-[#0E6188]">{LV_LABEL[p.lv]}</span>
                       {p.ss && <span className="rounded-full bg-[#E7F1E5] px-1.5 py-0.5 font-bold text-[#2F5B3E]">SSSDP 名單參考 {p.ss} 個（或涵蓋多分支，須核實）</span>}
                       {p.dur && <span>{p.dur}</span>}
+                      {p.route === "direct" && <span className="font-bold text-[#A24527]">直接向院校報名</span>}
                       <ChevronDown className={`ml-auto size-3.5 transition ${open === p.id ? "rotate-180" : ""}`} />
                     </p>
                   </button>
@@ -144,6 +146,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                 </div>
                 {open === p.id && (
                   <dl className="mt-2 space-y-1.5 border-t border-[#0E6188]/10 pt-2 text-[12px] leading-5 text-[#1E4A5F]">
+                    {p.route === "direct" && <p className="font-bold text-[#A24527]">院校列明直接報名，請到院校網頁核實申請程序及截止日期。</p>}
                     {p.c && <div><dt className="inline font-bold">課程編號：</dt><dd className="inline">{p.c}</dd></div>}
                     {p.loc && <div><dt className="inline font-bold">上課地點：</dt><dd className="inline">{p.loc}</dd></div>}
                     {p.fee && <div><dt className="inline font-bold">學費：</dt><dd className="inline">{p.fee}</dd></div>}

@@ -263,3 +263,13 @@ describe("EdUHK 2027 general entry requirement", () => {
     expect(checkProgramme({ ...p, rq: { ENG: 4 } }, st).verdict).toBe("blocked");
   });
 });
+
+
+describe("HKU JS6298 programme-specific requirement", () => {
+  it("checks English Level 4", () => {
+    const st: Student = { grades: { CHI: "4", ENG: "3", MATH: "4", BIO: "4", CHEM: "4" }, csd: true };
+    const result = checkProgramme(P("JS6298"), st);
+    expect(result.verdict).toBe("blocked");
+    expect(result.reason).toContain("英文要 4 級");
+  });
+});

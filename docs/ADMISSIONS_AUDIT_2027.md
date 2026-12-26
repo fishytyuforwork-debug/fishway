@@ -8,6 +8,8 @@ The JUPAS catalogue contains 432 records, of which 59 are marked SSSDP. The file
 
 The E-APP file has 448 entries, 262 with no fee field, 261 with no requirement field and 12 with no direct URL. The previous converter truncated 34 requirement, 42 fee and 10 conditional-offer fields. It now preserves full source text, restoring content in 72 records; this does not independently verify those source records. These counts reflect the checked data file; absence of a structured field is not proof that an institution has no requirement. The dataset records 2026-12-09 as its source-check date. Review against current E-APP, Concourse and institution pages.
 
+On 26 December, the current JUPAS programme-code sets for all nine participating institutions matched Fishway's 373 non-SSSDP records: [CityU](https://www.jupas.edu.hk/en/programme/cityuhk/), [HKBU](https://www.jupas.edu.hk/en/programme/hkbu/), [PolyU](https://www.jupas.edu.hk/en/programme/polyu/), [CUHK](https://www.jupas.edu.hk/en/programme/cuhk/), [HKUST](https://www.jupas.edu.hk/en/programme/hkust/), [HKU](https://www.jupas.edu.hk/en/programme/hku/), [Lingnan](https://www.jupas.edu.hk/en/programme/lingnanu/), [EdUHK](https://www.jupas.edu.hk/en/programme/eduhk/) and [HKMU](https://www.jupas.edu.hk/en/programme/hkmu/). This compares codes only, not names, requirements, scoring, historical figures or dates. Recheck after official changes.
+
 The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.edu.hk/en/programme/sssdp/) identified two omissions, JSSU75 and JSSY03, now added to the source catalogue and generated output. JSSY03 is a newly subsidised place, not necessarily a new degree. Check the remaining JUPAS institution lists separately.
 
 ## High-priority findings

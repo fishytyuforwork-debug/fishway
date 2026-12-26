@@ -217,8 +217,8 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   let reason: string | undefined;
   if (score === null) reason = "缺少課程指定科目";
   const basic332A22 = atLeast(grades.CHI, 3) && atLeast(grades.ENG, 3) && atLeast(grades.MATH, 2) && st.csd && (Object.keys(grades) as SubjectKey[]).filter((s) => !CORE.has(s) && atLeast(grades[s], 2)).length >= 2;
-  // Lingnan and HKMU publish 332A22 as their general entrance requirement for 2027.
-  const institutionBasic = (p.u === "LingU" || p.u === "HKMU" || p.pv === "HKMU") && DATA_STATUS.cycle === 2027 && basic332A22;
+  // Lingnan, EdUHK and HKMU publish 332A22 as their general entrance requirement for 2027.
+  const institutionBasic = (p.u === "LingU" || p.u === "EdUHK" || p.u === "HKMU" || p.pv === "HKMU") && DATA_STATUS.cycle === 2027 && basic332A22;
   const basic = meets332A33(st) || institutionBasic;
   if (!basic) {
     const flexOk = (p.u === "HKMU" || p.pv === "HKMU") && p.n?.includes("彈性") && atLeast(grades.CHI, 2) && atLeast(grades.ENG, 2) && st.csd &&
@@ -320,7 +320,7 @@ export function pathways(st: Student): PathResult[] {
     key: "ugc", title: "資助學士（JUPAS 八大）",
     status: !st.csd ? "maybe" : ugc ? "open" : (ugcFlex || lingnanGeneral) ? "maybe" : "closed",
     detail: !st.csd ? "公民科狀態未達標或未肯定；如有通識科等其他資格，請向院校核實，魚路未能確認資格。" : ugc ? "達到 332A33 基本門檻，下一步係睇每個課程嘅計分同 Median。"
-      : lingnanGeneral ? "嶺南大學一般要求為 332A22；部分課程有額外要求，請核對院校資料。" : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
+      : lingnanGeneral ? "嶺南大學及教大一般要求為 332A22；部分課程有額外要求，請核對院校資料。" : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
       : "未達 332A33（中3 英3 數2 公民達標 + 兩科選修 3）。唔代表冇路，睇埋下面其他選擇。",
   });
   // 2. 自資學士 / SSSDP 學士：各課程要求不同，不能用單一門檻排除整條路

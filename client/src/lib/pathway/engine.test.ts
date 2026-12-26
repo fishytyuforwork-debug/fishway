@@ -239,3 +239,17 @@ describe("Citizenship status uncertainty", () => {
     expect(pathways(st).find((p) => p.key === "ugc")?.status).toBe("maybe");
   });
 });
+
+
+describe("Lingnan 2027 general and programme requirements", () => {
+  const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", BIO: "2", CHEM: "2" }, csd: true };
+  it("does not reject 332A22 for an ordinary Lingnan programme", () => {
+    expect(checkProgramme(P("JS7101"), st).verdict).not.toBe("blocked");
+    expect(pathways(st).find((p) => p.key === "ugc")?.detail).toContain("332A22");
+  });
+  it("flags Mathematics Level 3 for Lingnan Data Science", () => {
+    const result = checkProgramme(P("JS7225"), st);
+    expect(result.verdict).toBe("blocked");
+    expect(result.reason).toContain("數學要 3 級");
+  });
+});

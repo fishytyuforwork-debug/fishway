@@ -232,6 +232,8 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   const miss = unmetReq(p, grades);
   // Lingnan Data Science specifies Mathematics Level 3 in the 2027 JUPAS catalogue.
   if (DATA_STATUS.cycle === 2027 && p.c === "JS7225" && grades.MATH && !atLeast(grades.MATH, 3) && !miss.some((x) => x.includes("數學"))) miss.push("數學要 3 級");
+  // HKU BA & BEng AI and Data Science specifies English Level 4 for 2027.
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS6298" && grades.ENG && !atLeast(grades.ENG, 4) && !miss.some((x) => x.includes("英文"))) miss.push("英文要 4 級");
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
   if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
   if (insufficientSubjects && p.u !== "SSSDP") { verdict = "nodata"; reason = "可計分科目資料不足，未能計算完整分數，請核對課程計分規則"; }

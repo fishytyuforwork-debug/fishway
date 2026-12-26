@@ -219,3 +219,14 @@ describe("JUPAS catalogue update tags", () => {
     expect(tag?.hint).toContain("不一定是計分");
   });
 });
+
+
+describe("Repeat candidate uncertainty", () => {
+  it("does not present an unadjusted score as a multi-sitting calculation", () => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: true, retake: true };
+    const result = checkProgramme(P("JS4032"), st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("多屆");
+  });
+});

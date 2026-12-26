@@ -232,6 +232,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
   if (insufficientSubjects && p.u !== "SSSDP") { verdict = "nodata"; reason = "可計分科目資料不足，未能計算完整分數，請核對課程計分規則"; }
   if (!grades.CHI || !grades.ENG || !grades.MATH) { verdict = "nodata"; reason = "中、英或數學成績未填，暫時不能判斷入學要求"; }
+  if (!st.csd) { verdict = "nodata"; reason = "公民科標示為未達標或未肯定；其他認可資格及入學安排請向院校核實"; }
   if (st.retake) { verdict = "nodata"; reason = "多屆成績計分及調整因院校及課程而異；魚路未能計算，請向院校核實"; }
   if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   // 邊科升一級最有用

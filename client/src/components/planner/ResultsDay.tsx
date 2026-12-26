@@ -142,7 +142,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
                 return (
                   <li key={r.now.p.c} className="flex items-center gap-2 py-1.5">
                     <span className="w-6 font-mono text-[11px] font-bold text-[#1680B0]">{bandLabel(i)}</span>
-                    <div className="min-w-0 flex-1"><p className="truncate text-[13px] font-semibold text-[#0F2D3B]">{r.now.p.z || r.now.p.t}</p><p className="text-[11px] text-[#6B7C88]">{uniName(r.now.p)} · {fmt(r.now.score)} vs M {fmt(r.now.p.m)}{st.retake && retakeNote(r.now.p) ? " · 🔁未計扣分" : ""}</p></div>
+                    <div className="min-w-0 flex-1"><p className="truncate text-[13px] font-semibold text-[#0F2D3B]">{r.now.p.z || r.now.p.t}</p><p className="text-[11px] text-[#6B7C88]">{uniName(r.now.p)} · {fmt(r.now.score)} vs M {fmt(r.now.p.m)}{st.retake && retakeNote(r.now.p) ? " · 🔁多屆成績未計算" : ""}</p></div>
                     {!usingMock && moved !== 0 && <span className={`text-[11px] font-bold ${moved < 0 ? "text-[#2F7A4B]" : "text-[#B4532A]"}`}>{moved < 0 ? "▲" : "▼"}</span>}
                     <VerdictPill v={r.now.verdict} label={VERDICT_LABEL[r.now.verdict].split(" ")[0]} />
                   </li>

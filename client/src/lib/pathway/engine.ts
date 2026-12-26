@@ -5,6 +5,8 @@
 import type { Level, SubjectKey } from "./subjects";
 import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
 import programmesRaw from "@/data/programmes.json";
+import OFFICIAL_UPDATES from "@/data/jupas_official_updates.json";
+import DATA_STATUS from "@/data/data_status.json";
 import RETAKE from "@/data/retake.json";
 
 export type Grades = Partial<Record<SubjectKey, Level>>;
@@ -64,6 +66,8 @@ export function dataTags(p: Programme): DataTag[] {
   if (p.n?.includes("2027 新課程")) out.push({ label: "2027 新課程", tone: "new", hint: "今年新開，未有往年收生分數" });
   else if (p.m != null && p.y < LATEST_SCORE_YEAR) out.push({ label: `${p.y} 年分數`, tone: "old", hint: `魚路目前使用 ${p.y} 年數字；請查看院校有否較新公布。` });
   if (p.n?.includes("計分方法有改動")) out.push({ label: "計分有改動", tone: "warn", hint: "2027 計分方法改咗，往年分數只作粗略參考" });
+  const markedUpdated = DATA_STATUS.cycle === OFFICIAL_UPDATES.cycle && Object.values(OFFICIAL_UPDATES.groups).some((codes: string[]) => codes.includes(p.c));
+  if (markedUpdated) out.push({ label: "JUPAS 資料已更新", tone: "warn", hint: `JUPAS 課程清單於 ${OFFICIAL_UPDATES.checked} 標示此課程資料有更新；更新項目不一定是計分，請核對官方課程網頁。` });
   return out;
 }
 

@@ -216,8 +216,10 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   let verdict: Verdict = score === null ? "blocked" : !hasData ? "nodata" : score >= p.m! ? "sunny" : score >= p.l! ? "edge" : score >= p.l! * 0.92 ? "rainy" : "danger";
   let reason: string | undefined;
   if (score === null) reason = "缺少課程指定科目";
-  const hkmuBasic = (p.u === "HKMU" || p.pv === "HKMU") && atLeast(grades.CHI, 3) && atLeast(grades.ENG, 3) && atLeast(grades.MATH, 2) && st.csd && (Object.keys(grades) as SubjectKey[]).filter((s) => !CORE.has(s) && atLeast(grades[s], 2)).length >= 2;
-  const basic = meets332A33(st) || hkmuBasic;
+  const basic332A22 = atLeast(grades.CHI, 3) && atLeast(grades.ENG, 3) && atLeast(grades.MATH, 2) && st.csd && (Object.keys(grades) as SubjectKey[]).filter((s) => !CORE.has(s) && atLeast(grades[s], 2)).length >= 2;
+  // Lingnan and HKMU publish 332A22 as their general entrance requirement for 2027.
+  const institutionBasic = (p.u === "LingU" || p.u === "HKMU" || p.pv === "HKMU") && DATA_STATUS.cycle === 2027 && basic332A22;
+  const basic = meets332A33(st) || institutionBasic;
   if (!basic) {
     const flexOk = (p.u === "HKMU" || p.pv === "HKMU") && p.n?.includes("彈性") && atLeast(grades.CHI, 2) && atLeast(grades.ENG, 2) && st.csd &&
       (Object.keys(grades) as SubjectKey[]).some((s) => levelNum(grades[s]) >= 6);
@@ -228,6 +230,8 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
     verdict = "nodata"; reason = "院校一般入學要求需要核實";
   }
   const miss = unmetReq(p, grades);
+  // Lingnan Data Science specifies Mathematics Level 3 in the 2027 JUPAS catalogue.
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS7225" && grades.MATH && !atLeast(grades.MATH, 3) && !miss.some((x) => x.includes("數學"))) miss.push("數學要 3 級");
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
   if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
   if (insufficientSubjects && p.u !== "SSSDP") { verdict = "nodata"; reason = "可計分科目資料不足，未能計算完整分數，請核對課程計分規則"; }
@@ -311,11 +315,12 @@ export function pathways(st: Student): PathResult[] {
   // 1. 資助學士
   const ugc = meets332A33(st);
   const ugcFlex = !ugc && st.csd && math >= 2 && electives[0] >= 3 && electives[1] >= 3 && ((chi === 2 && eng >= 3) || (eng === 2 && chi >= 3));
+  const lingnanGeneral = DATA_STATUS.cycle === 2027 && st.csd && chi >= 3 && eng >= 3 && math >= 2 && (electives[0] ?? 0) >= 2 && (electives[1] ?? 0) >= 2;
   res.push({
     key: "ugc", title: "資助學士（JUPAS 八大）",
-    status: !st.csd ? "maybe" : ugc ? "open" : ugcFlex ? "maybe" : "closed",
+    status: !st.csd ? "maybe" : ugc ? "open" : (ugcFlex || lingnanGeneral) ? "maybe" : "closed",
     detail: !st.csd ? "公民科狀態未達標或未肯定；如有通識科等其他資格，請向院校核實，魚路未能確認資格。" : ugc ? "達到 332A33 基本門檻，下一步係睇每個課程嘅計分同 Median。"
-      : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
+      : lingnanGeneral ? "嶺南大學一般要求為 332A22；部分課程有額外要求，請核對院校資料。" : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
       : "未達 332A33（中3 英3 數2 公民達標 + 兩科選修 3）。唔代表冇路，睇埋下面其他選擇。",
   });
   // 2. 自資學士 / SSSDP 學士：各課程要求不同，不能用單一門檻排除整條路

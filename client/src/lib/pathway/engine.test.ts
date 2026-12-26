@@ -211,3 +211,11 @@ describe("2027 SSSDP catalogue additions", () => {
     expect(p.m).toBeUndefined();
   });
 });
+
+
+describe("JUPAS catalogue update tags", () => {
+  it("flags programmes marked updated without claiming the type of change", () => {
+    const tag = dataTags(P("JS1005")).find((t) => t.label === "JUPAS 資料已更新");
+    expect(tag?.hint).toContain("不一定是計分");
+  });
+});

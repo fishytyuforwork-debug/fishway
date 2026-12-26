@@ -76,7 +76,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
           </div>
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-[#506878]">往年收生分數：{p.y} 年{p.k !== "exact" ? "（估算或成績組合，未必可直接比較）" : ""}。計算只作參考，請核對院校最新要求及計分方法。</p>
+      <p className="mt-2 text-[11px] text-[#506878]">{p.m == null ? "未有往年中位數資料" : `往年收生分數：${p.y} 年${p.k !== "exact" ? "（估算或成績組合，未必可直接比較）" : ""}`}。計算只作參考，請核對院校最新要求及計分方法。</p>
       {c.verdict === "nodata" && c.reason && <p className="mt-1 text-[12px] text-[#A24527]">{c.reason}；請到院校官網核實。</p>}
       <ScoreBar c={c} />
       {bd && (
@@ -112,7 +112,7 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
           <p key={n.label} className="rounded-xl bg-[#EAF5FA] px-3 py-2 text-[12px] leading-5 text-[#1E4A5F]"><b className="text-[#0E6188]">🎤 {n.label}</b>{n.detail && <>：{n.detail}</>}<span className="text-[#8A989D]">（上年安排）</span></p>
         ))}
         {c.upgrade && c.gapMedian > 0 && <p>📈 最抵追：<b>{SUBJECT_LABEL[c.upgrade.s]}</b> 升一級 = +{fmt(c.upgrade.gain)} 分</p>}
-        {st && c.verdict !== "sunny" && <TargetPlan p={p} st={st} />}
+        {st && (c.verdict === "edge" || c.verdict === "rainy" || c.verdict === "danger") && <TargetPlan p={p} st={st} />}
         {!verified && p.k !== "exact" && <p className="text-[12px] text-[#8A6A2A]">⚠ 估算：{p.n ?? "計分方法未完全公開"}</p>}
         {!verified && p.k === "exact" && p.n && <p className="text-[12px] text-[#6B7C88]">ℹ {p.n}</p>}
         <div className="rounded-xl border border-[#E3EAEF] bg-[#F8FBFD] px-3 py-2 text-[11px] leading-5 text-[#6B7C88]">

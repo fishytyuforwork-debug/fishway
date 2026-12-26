@@ -8,7 +8,9 @@ The JUPAS catalogue contains 432 records, of which 59 are marked SSSDP. The file
 
 The E-APP file has 448 entries, 262 with no fee field, 261 with no requirement field and 12 with no direct URL. The stored text also contains ellipses in 34 requirement, 42 fee and 10 conditional-offer fields. These counts reflect the checked data file; absence of a structured field is not proof that an institution has no requirement. The dataset records 2026-12-09 as its source-check date. Review against current E-APP, Concourse and institution pages.
 
-The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.edu.hk/en/programme/sssdp/) identified two omissions, JSSU75 and JSSY03, now added to the source catalogue and generated output. JSSY03 is a newly subsidised place, not necessarily a new degree. Check the remaining JUPAS institution lists separately.\n\n## High-priority findings
+The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.edu.hk/en/programme/sssdp/) identified two omissions, JSSU75 and JSSY03, now added to the source catalogue and generated output. JSSY03 is a newly subsidised place, not necessarily a new degree. Check the remaining JUPAS institution lists separately.
+
+## High-priority findings
 
 - Generic best-five SSSDP formulas do not establish programme-specific scoring. Draft suppresses SSSDP calculated scores until each formula is verified. Programme facts are informational only.
 - HKMU's published general entry requirement is 332A22, whereas several reviewed SSSDP programmes use 332A2; some impose specific subjects. Alternative qualifications and flexible admissions require individual review.

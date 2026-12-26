@@ -335,5 +335,82 @@
     "fees": "2027/28 首年預計學費 $99,090；符合 SSSDP 資助資格並扣除資助後預計為 $52,310。資助須獲批准，往後年度學費及資助可能調整。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU97/",
     "verified": "2026-12-26"
+  },
+  "JSSC02": {
+    "name": "Bachelor of Science (Honours) in Architecture",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。選修可包括 M1／M2 或符合指定等級的其他語言。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $75,280；符合 SSSDP 資助資格並扣除資助後為 $28,500。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSC02/",
+    "verified": "2026-12-26"
+  },
+  "JSSH01": {
+    "name": "Bachelor of Business Administration (Honours) in Supply Chain Management",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $95,480；符合 SSSDP 資助資格並扣除資助後為 $48,700。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH01/",
+    "verified": "2026-12-26"
+  },
+  "JSSH02": {
+    "name": "Bachelor of Science (Honours) in Actuarial Studies and Insurance",
+    "requirements": "中 3、英 3、數 3、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $95,480；符合 SSSDP 資助資格並扣除資助後為 $48,700。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH02/",
+    "verified": "2026-12-26"
+  },
+  "JSSH03": {
+    "name": "Bachelor of Science (Honours) in Applied Computing",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $95,480；符合 SSSDP 資助資格並扣除資助後為 $48,700。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH03/",
+    "verified": "2026-12-26"
+  },
+  "JSSH04": {
+    "name": "Bachelor of Science (Honours) in Data Science and Business Intelligence",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $95,480；符合 SSSDP 資助資格並扣除資助後為 $48,700。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH04/",
+    "verified": "2026-12-26"
+  },
+  "JSSH05": {
+    "name": "Bachelor of Science (Honours) in Business Analytics and Information Management",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $95,480；符合 SSSDP 資助資格並扣除資助後為 $48,700。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH05/",
+    "verified": "2026-12-26"
+  },
+  "JSSH06": {
+    "name": "Bachelor of Arts (Honours) in Art and Design",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $119,730；符合 SSSDP 資助資格並扣除資助後為 $38,280。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH06/",
+    "verified": "2026-12-26"
+  },
+  "JSSW01": {
+    "name": "Bachelor of Aviation (Honours) in Operations and Management",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $73,890；符合 SSSDP 資助資格並扣除資助後為 $27,110。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSW01/",
+    "verified": "2026-12-26"
+  },
+  "JSSW02": {
+    "name": "Bachelor of Maritime Services and Operations Management (Honours)",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $73,890；符合 SSSDP 資助資格並扣除資助後為 $27,110。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSW02/",
+    "verified": "2026-12-26"
+  },
+  "JSSY01": {
+    "name": "Bachelor of Commerce (Honours) in Financial Technology",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。數學或資訊及通訊科技 3 級為優先考慮條件；應用學習有指定限制。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $81,210；符合 SSSDP 資助資格並扣除資助後為 $34,430。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY01/",
+    "verified": "2026-12-26"
+  },
+  "JSSY02": {
+    "name": "Bachelor of Science with Honours in Applied Data Science",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。M1／M2 或資訊及通訊科技 4 級為優先考慮條件；應用學習有指定限制。其他資格、面試及課程特別要求請核對官方資料。",
+    "fees": "2027/28 首年學費 $97,014；符合 SSSDP 資助資格並扣除資助後為 $50,234。往後年度學費及資助可能不同，請核對院校資料。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY02/",
+    "verified": "2026-12-26"
   }
 }

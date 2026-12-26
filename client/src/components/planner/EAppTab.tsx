@@ -51,7 +51,8 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
   return (
     <div className="space-y-4">
-      <PageTitle crumb="魚路 › E-APP" title="E-APP 副學位／自資課程" sub="一個 account 報 JUPAS 以外嘅 460+ 個課程。冇數量限制，每間院校報名費約 $150–250。" />
+      <PageTitle crumb="魚路 › E-APP" title="E-APP 副學位／自資課程" sub="瀏覽 JUPAS 以外嘅課程。院校可限制課程選擇數目；報名費及安排請向院校核實。" />
+      <p className="text-[12px] leading-5 text-[#506878]">魚路只係個人計劃清單，加入課程或更改狀態都唔會代你提交申請。請到 <ExtLink href="https://www.eapp.gov.hk/tc/">E-APP 官網</ExtLink> 或院校指定途徑完成申請，並確認提交狀態。</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅選擇 ${list.length}` }, { v: "browse", label: "瀏覽課程" }]} />
       </div>

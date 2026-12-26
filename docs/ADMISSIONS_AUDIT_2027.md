@@ -15,7 +15,7 @@ The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.
 - Generic best-five SSSDP formulas do not establish programme-specific scoring. Draft suppresses SSSDP calculated scores until each formula is verified. Programme facts are informational only.
 - HKMU's published general entry requirement is 332A22, whereas several reviewed SSSDP programmes use 332A2; some impose specific subjects. Alternative qualifications and flexible admissions require individual review.
 - Other Languages and Applied Learning calculations are disabled in the draft pending programme-specific verification. Grades not entered are not evidence of failure.
-- E-APP fees and application conditions vary, source details may be missing or outdated, and a Fishway list does not submit an application.
+- E-APP fees and application conditions vary, source details may be missing or outdated, and a Fishway list does not submit an application. The converter matches SSSDP sub-degree programmes partly by title containment: SD03 and SD06 are matched to a single named stream while the official government quota covers a multi-stream programme. The UI marks quota matching as provisional. Confirm programme, accreditation, matched stream and combined quota against the [government SSSDP list](https://www.cspe.edu.hk/en/sssdp/participating-institutions/) and institution before assigning claims.
 - Historical reference scores, score years, scoring formula and admission likelihood are separate facts. Verify them independently for every programme.
 
 ## Follow-up

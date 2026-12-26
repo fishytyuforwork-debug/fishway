@@ -7,7 +7,6 @@ import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
 import programmesRaw from "@/data/programmes.json";
 import OFFICIAL_UPDATES from "@/data/jupas_official_updates.json";
 import DATA_STATUS from "@/data/data_status.json";
-import RETAKE from "@/data/retake.json";
 
 export type Grades = Partial<Record<SubjectKey, Level>>;
 /** drops：學生自己估「可能跌幾多級」嘅科目；冇填就當每科跌一級 */
@@ -207,7 +206,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // SSSDP formulas in the catalogue include generic placeholders; do not present them as verified scores.
   const scorableSubjects = (Object.keys(grades) as SubjectKey[]).filter((s) => grades[s] && SCALE[p.f.scale ?? "85"][grades[s]!] !== undefined && !(p.f.nom ?? []).includes(s)).length;
   const insufficientSubjects = !p.f.alts && scorableSubjects < (p.f.n ?? 5);
-  const r = p.u === "SSSDP" || insufficientSubjects ? null : scoreFor(p.f, grades);
+  const r = p.u === "SSSDP" || insufficientSubjects || st.retake ? null : scoreFor(p.f, grades);
   const score = r?.score ?? null;
   const used = r?.used ?? [];
   const hasData = p.m != null && p.l != null;
@@ -233,6 +232,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
   if (insufficientSubjects && p.u !== "SSSDP") { verdict = "nodata"; reason = "可計分科目資料不足，未能計算完整分數，請核對課程計分規則"; }
   if (!grades.CHI || !grades.ENG || !grades.MATH) { verdict = "nodata"; reason = "中、英或數學成績未填，暫時不能判斷入學要求"; }
+  if (st.retake) { verdict = "nodata"; reason = "多屆成績計分及調整因院校及課程而異；魚路未能計算，請向院校核實"; }
   if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   // 邊科升一級最有用
   let upgrade: ProgrammeCheck["upgrade"] = null;
@@ -280,15 +280,8 @@ export function rainyDesc(st: Student): string {
 
 /** 重考生：港大／中大用多屆成績嘅扣分安排（參考上年，見 data/retake.json） */
 export function retakeNote(p: Programme): { short: string; detail: string } | null {
-  if (p.u === "HKU") {
-    const how = (RETAKE.hku.prog as Record<string, string>)[p.c];
-    return { short: "港大：重考科扣 10%", detail: `港大重考生：${RETAKE.hku.rule}${how ? `；呢個課程${how}` : ""}。` };
-  }
-  if (p.u === "CUHK") {
-    const band = (RETAKE.cuhk.prog as Record<string, string>)[p.c];
-    if (band) return { short: `中大：夾分扣 ${band.replace(" or less", "或以下").replace(" to ", "至")}`, detail: `中大：用多過一屆成績，呢個課程嘅入學分數會調整（約 ${band.replace(" or less", "或以下").replace(" to ", "至")}）。中大會計最近三屆入面每科最好嘅成績。` };
-    return { short: "中大：夾分計最近三屆", detail: "中大會計最近三屆入面每科最好嘅成績；呢個課程上年冇列明扣分，但部分課程會調整，報之前睇清楚中大公布。" };
-  }
+  if (p.u === "HKU") return { short: "港大：多屆成績需核實", detail: "港大不同課程對多屆成績的安排可能不同，請查閱課程最新規則；魚路未計算多屆調整。" };
+  if (p.u === "CUHK") return { short: "中大：多屆成績需核實", detail: "2027 入學以最近三次應考中各科最佳成績計分；部分課程可能調整多屆成績，請核對中大最新資料。" };
   return null;
 }
 

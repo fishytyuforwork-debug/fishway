@@ -54,5 +54,68 @@
     "fees": "2027/28 首年學費 $159,170；符合 SSSDP 資助資格並扣除資助後為 $77,720，須經教育局最終批准。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST02/",
     "verified": "2026-12-25"
+  },
+  "JSSA04": {
+    "name": "Bachelor of Science (Honours) in Artificial Intelligence",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級。應用學習及其他語言有特定認可及數目限制；兩科選修成績可作額外加分考慮。",
+    "fees": "2027/28 首年學費 $87,880；符合資格扣除 SSSDP 資助後為 $41,100。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA04/",
+    "verified": "2026-12-26"
+  },
+  "JSSA05": {
+    "name": "Bachelor of Arts (Honours) in Translation Technology",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級；非華語申請人之替代中文資格及其他語言認可有指定條件。",
+    "fees": "2027/28 首年學費 $81,290；符合資格扣除 SSSDP 資助後為 $34,510。往後年度收費不同。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA05/",
+    "verified": "2026-12-26"
+  },
+  "JSSA06": {
+    "name": "Bachelor of Business Administration (Honours) in Applied Hotel and Tourism Management",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級；應用學習及其他語言有特定認可及數目限制。",
+    "fees": "2027/28 首年學費 $82,390；符合資格扣除 SSSDP 資助後為 $30,510。往後年度收費不同。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA06/",
+    "verified": "2026-12-26"
+  },
+  "JSST01": {
+    "name": "Bachelor of Health Science (Honours) in Nursing",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級；只考慮有修讀甲類選修嘅申請人，英文 4 級或以上獲優先考慮，並有中英文讀寫及英文、廣東話口語要求。",
+    "fees": "2027/28 首年學費 $132,590；符合資格扣除 SSSDP 資助後為 $51,140，須經最終批准。往後年度收費不同。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST01/",
+    "verified": "2026-12-26"
+  },
+  "JSST03": {
+    "name": "Bachelor of Science (Honours) in Radiation Therapy",
+    "requirements": "中 3、英 3、數 2、公民達標；生物、物理或化學其中一科 3 級，或指定應用學習醫療護理實務達標並表現優異（I）。其他舊制科目及優先條件請核對官網。",
+    "fees": "2027/28 首年學費 $164,460；符合資格扣除 SSSDP 資助後為 $83,010，須經最終批准。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST03/",
+    "verified": "2026-12-26"
+  },
+  "JSST04": {
+    "name": "Bachelor of Science (Honours) in Occupational Therapy",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級；英文 4 級及生物 3 級屬優先考慮條件。",
+    "fees": "2027/28 首年學費 $168,350；符合資格扣除 SSSDP 資助後為 $86,900，須經最終批准；另有每年 $20,000 臨床實習費，可按年調整。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST04/",
+    "verified": "2026-12-26"
+  },
+  "JSST06": {
+    "name": "Bachelor of Science (Honours) in Applied Gerontology",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級；其他資格及課程要求請核對院校資料。",
+    "fees": "2027/28 首年學費 $88,020；符合資格扣除 SSSDP 資助後為 $36,140，須經最終批准。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST06/",
+    "verified": "2026-12-26"
+  },
+  "JSST07": {
+    "name": "Bachelor of Health Information and Services Management (Honours)",
+    "requirements": "中 3、英 3、數 2、公民達標及一科選修 2 級；其他同等資格申請人可能需要面試或測試。",
+    "fees": "2027/28 首年學費 $66,390；符合資格扣除 SSSDP 資助後為 $14,510，須經最終批准。往後年度收費不同。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST07/",
+    "verified": "2026-12-26"
+  },
+  "JSST08": {
+    "name": "Bachelor of Science (Honours) in Medical Imaging",
+    "requirements": "中 3、英 3、數 2、公民達標；生物、物理或化學其中一科 2 級。英文 4 級及指定理科 3 級屬優先考慮條件；舊制科目請核對官網。",
+    "fees": "2027/28 首年學費 $174,770；符合資格扣除 SSSDP 資助後為 $93,320，須經最終批准。 其後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST08/",
+    "verified": "2026-12-26"
   }
 }

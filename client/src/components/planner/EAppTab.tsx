@@ -101,7 +101,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "browse" && (
         <div>
-          <p className="mb-2 text-sm text-[#506878]">魚路收錄嘅 2027/28 課程：{PROGS.length} 個（高級文憑、副學士、自資學士，包括 IVE／HKDI／HKIIT），其中 {PROGS.filter((p) => p.ss).length} 個係 SSSDP 資助高級文憑，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
+          <p className="mb-2 text-sm text-[#506878]">魚路收錄嘅 2027/28 課程：{PROGS.length} 個（高級文憑、副學士、自資學士，包括 IVE／HKDI／HKIIT），其中 {PROGS.filter((p) => p.ss).length} 個可能對應 SSSDP 資助高級文憑；對應及學額須向院校核實，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
           <div className="mb-2 grid gap-2 sm:grid-cols-[1fr_1fr]">
             <input value={kw} onChange={(e) => { setKw(e.target.value); setShown(40); }} placeholder="搵課程名，例如 Nursing、社工、AI"
               className="h-10 rounded-xl border border-[#0E6188]/15 bg-white px-3 text-[16px] text-[#0E6188] outline-none focus:border-[#1680B0] sm:text-sm" />
@@ -134,7 +134,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                     {p.z && <p className="text-[11px] leading-4 text-[#6B7C88]">{p.n}</p>}
                     <p className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7C88]">
                       <span className="rounded-full bg-[#EAF5FA] px-1.5 py-0.5 font-bold text-[#0E6188]">{LV_LABEL[p.lv]}</span>
-                      {p.ss && <span className="rounded-full bg-[#E7F1E5] px-1.5 py-0.5 font-bold text-[#2F5B3E]">SSSDP {p.ss} 個資助學額</span>}
+                      {p.ss && <span className="rounded-full bg-[#E7F1E5] px-1.5 py-0.5 font-bold text-[#2F5B3E]">SSSDP 名單參考 {p.ss} 個（或涵蓋多分支，須核實）</span>}
                       {p.dur && <span>{p.dur}</span>}
                       <ChevronDown className={`ml-auto size-3.5 transition ${open === p.id ? "rotate-180" : ""}`} />
                     </p>

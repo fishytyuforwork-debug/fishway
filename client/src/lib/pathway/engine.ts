@@ -115,7 +115,7 @@ function scoreSlotSet(f: Formula, slots: NonNullable<Formula["alts"]>[number], g
     }
     const sl = slots[i];
     const cands = subs.filter((s) => !used.includes(s) && (!sl.p || sl.p.includes(s)));
-    if (!cands.length) { rec(i + 1, used, total); return; }
+    if (!cands.length) return;
     for (const s of cands) rec(i + 1, [...used, s], total + pts[s]! * (sl.w[s] ?? 1));
   };
   rec(0, [], 0);
@@ -148,7 +148,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
     const w: Partial<Record<SubjectKey, number>> = {};
     combo.forEach((s) => (w[s] = f.w?.[s] ?? 1));
     for (const [gs, gw, gmax] of f.g ?? []) {
-      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! - pts[a]!);
+      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! * Math.max(0, gw - (w[b] ?? 1)) - pts[a]! * Math.max(0, gw - (w[a] ?? 1)));
       let used = 0;
       for (const s of mem) {
         if (used >= gmax) break;
@@ -156,7 +156,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
       }
     }
     if (f.cap !== undefined) {
-      const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * w[b]! - pts[a]! * w[a]!);
+      const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * (w[b]! - 1) - pts[a]! * (w[a]! - 1));
       el.slice(f.cap).forEach((s) => (w[s] = 1));
     }
     const parts: ScorePart[] = combo.map((s) => ({ s, pts: pts[s]!, w: w[s] ?? 1 }));
@@ -211,7 +211,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 低過 LQ 但喺 LQ 嘅 92% 以內＝風險較高；再低＝危險
   let verdict: Verdict = score === null ? "blocked" : !hasData ? "nodata" : score >= p.m! ? "sunny" : score >= p.l! ? "edge" : score >= p.l! * 0.92 ? "rainy" : "danger";
   let reason: string | undefined;
-  if (score === null) reason = "缺少課程指定科目";
+  if (score === null) { verdict = "nodata"; reason = "未能填滿計分公式所需科目，請核對已輸入成績及課程要求"; }
   const basic = meets332A33(st);
   if (!basic) {
     const flexOk = (p.u === "HKMU" || p.pv === "HKMU") && p.n?.includes("彈性") && atLeast(grades.CHI, 2) && atLeast(grades.ENG, 2) && st.csd &&

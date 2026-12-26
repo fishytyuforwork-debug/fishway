@@ -131,3 +131,17 @@ describe("資料檢查（programmes.json）", () => {
   it("等級表由高到低", () => expect(LEVELS[0]).toBe("5**"));
 });
 
+
+describe("Scoring safeguards", () => {
+  it("does not score an unfillable required slot as zero", () => {
+    const f: Programme["f"] = { scale: "85", alts: [[{ p: ["ENG"], w: {} }, { p: ["PHY"], w: {} }, { w: {} }]] };
+    expect(scoreFor(f, { ENG: "4", MATH: "4", CHEM: "4" })).toBeNull();
+    expect(scoreFor(f, { ENG: "4", PHY: "4", MATH: "4" })?.score).toBe(12);
+  });
+  it("assigns capped weighting to the greatest incremental gain", () => {
+    const f: Programme["f"] = { scale: "85", n: 2, w: { PHY: 2, ECON: 1.5 }, cap: 1 };
+    const r = scoreFor(f, { PHY: "4", ECON: "5" });
+    expect(r?.score).toBe(13.5);
+    expect(r?.detail?.parts.find((p) => p.s === "PHY")?.w).toBe(2);
+  });
+});

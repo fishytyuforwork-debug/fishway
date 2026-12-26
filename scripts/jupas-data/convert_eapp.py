@@ -29,7 +29,8 @@ LV = {"Bachelor's Degree": "BD", "Higher Diploma": "HD", "Associate Degree": "AD
 def cut(s, n):
   if not s: return None
   s = re.sub(r"\s+", " ", s).strip()
-  return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+  # Preserve complete source text; programme requirements and fees can be safety-critical.
+  return s
 def norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 def inst_key(s): return norm(re.sub(r"\(.*?\)", "", s))[:18]
 

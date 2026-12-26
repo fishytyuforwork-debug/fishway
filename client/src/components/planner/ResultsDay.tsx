@@ -150,7 +150,7 @@ export default function ResultsDay({ st, actual, setActual, onUseActual, list, s
               })}
             </ul>
             {rows.length > 6 && <button type="button" onClick={() => onGo("jupas")} className="mt-1 text-[12px] font-bold text-[#1680B0]">睇晒 {rows.length} 個 →</button>}
-            {P("ugc").status !== "open" && <p className="mt-2 rounded-lg bg-[#FFF8E6] px-3 py-2 text-[12px] leading-5 text-[#7A5A12]"><b>{P("ugc").status === "maybe" ? "要靠彈性收生：" : "未達資助學士門檻："}</b>{P("ugc").detail}{P("ugc").status === "closed" && " 呢個時候 Plan B 同 Plan C 更加重要。"}</p>}
+            {P("ugc").status !== "open" && <p className="mt-2 rounded-lg bg-[#FFF8E6] px-3 py-2 text-[12px] leading-5 text-[#7A5A12]"><b>{P("ugc").status === "maybe" ? "請核實入學要求：" : "未達資助學士門檻："}</b>{P("ugc").detail}{P("ugc").status === "closed" && " 呢個時候 Plan B 同 Plan C 更加重要。"}</p>}
             {rows.length > 0 && safeA === 0 && P("ugc").status === "open" && <p className="mt-2 rounded-lg bg-[#FBEBDD] px-3 py-2 text-[12px] leading-5 text-[#7A3E12]">Band A 冇課程達到往年中位數。可以參考其他選擇，但請按興趣、要求同個人情況排序；往年分數不保證取錄。</p>}
             {ideas.length > 0 && (
               <div className="mt-3">

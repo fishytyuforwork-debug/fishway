@@ -187,3 +187,15 @@ describe("Unverified SSSDP formula", () => {
     expect(result.reason).toContain("未經逐項核實");
   });
 });
+
+
+describe("Incomplete score calculation", () => {
+  it("does not present four supplied subjects as a best-five total", () => {
+    const p: Programme = { u: "TEST", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, m: 20, l: 15, y: 2026, k: "exact" };
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4" }, csd: true };
+    const result = checkProgramme(p, st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("科目資料不足");
+  });
+});

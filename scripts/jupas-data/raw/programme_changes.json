@@ -230,7 +230,8 @@
       "en": "Bachelor of Applied Science with Honours in Robotics and Automation Engineering",
       "zh": "機器人和自動化工程榮譽應用理學士",
       "scale": "7",
-      "catalogue_note": "2027 SSSDP 目錄新增記錄，往年分數及計分方法未核實"
+      "catalogue_note": "2027 SSSDP 目錄新增記錄，往年分數及計分方法未核實",
+      "unverified_formula": true
     },
     {
       "code": "JSSY03",
@@ -240,7 +241,8 @@
       "en": "Bachelor of Science with Honours in Digital Solutions for Entertainment and Game Applications",
       "zh": "娛樂及遊戲應用數碼方案（榮譽）理學士",
       "scale": "7",
-      "catalogue_note": "2027 SSSDP 目錄新增記錄，往年分數及計分方法未核實"
+      "catalogue_note": "2027 SSSDP 目錄新增記錄，往年分數及計分方法未核實",
+      "unverified_formula": true
     }
   ],
   "formula": {

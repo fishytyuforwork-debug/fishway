@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import verifiedFacts from "@/data/verified_programme_facts.json";
-const VERIFIED = verifiedFacts as Record<string, { name: string; requirements: string; fees: string; source: string; verified: string }>;
+const VERIFIED = verifiedFacts as Record<string, { name: string; name_zh?: string; requirements: string; fees: string; source: string; verified: string }>;
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
   applyScenario, checkProgramme, dataTags, fmt, LATEST_SCORE_YEAR, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
@@ -57,12 +57,12 @@ export function ProgrammeCard({ c, rainy, onRemove, retake, st }: { c: Programme
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-mono text-[10px] font-bold tracking-wide text-[#1680B0]">{uniName(p)} · {p.c}{p.ss ? " · SSSDP" : ""} <DataTags p={p} className="ml-1 font-sans" /></p>
-          <h3 className="mt-0.5 font-bold leading-snug text-[#0E6188]">{verified?.name || p.z || p.t}</h3>
-          {p.z && !verified && <p className="text-[12px] text-[#6B7C88]">{p.t}</p>}
+          <h3 className="mt-0.5 font-bold leading-snug text-[#0E6188]">{verified?.name_zh || p.z || verified?.name || p.t}</h3>
+          {(verified?.name_zh || p.z) && <p className="text-[12px] text-[#6B7C88]">{verified?.name || p.t}</p>}
         </div>
         {onRemove && <button type="button" onClick={onRemove} aria-label="移除" className="rounded-lg p-1.5 text-[#8A989D] hover:bg-[#FFF0E9] hover:text-[#A24527]"><Trash2 className="size-4" /></button>}
       </div>
-      {verified && <div className="mt-3 rounded-xl bg-[#F5F9FC] p-3 text-[12px] leading-5 text-[#1E4A5F]"><p className="font-bold">2027/28 官方課程資料</p><p>入學要求：{verified.requirements}</p><p>學費：{verified.fees}</p><p>核對日期：{verified.verified} · <ExtLink href={verified.source}>JUPAS 課程資料</ExtLink></p><p>資料可能更新；資格、完整要求及計分方法以院校最新公布為準。</p></div>}
+      {verified && <div className="mt-3 rounded-xl bg-[#F5F9FC] p-3 text-[12px] leading-5 text-[#1E4A5F]"><p className="font-bold">2027/28 已核對資料（一般要求及首年學費）</p><p>入學要求：{verified.requirements}</p><p>學費：{verified.fees}</p><p>核對日期：{verified.verified} · <ExtLink href={verified.source}>JUPAS 課程資料</ExtLink></p><p>資料可能更新；資格、完整要求及計分方法以院校最新公布為準。</p></div>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <VerdictPill v={c.verdict} label={c.verdict === "blocked" ? `✕ ${c.reason}` : VERDICT_LABEL[c.verdict]} />
         <span className="text-[11px] text-[#6B7C88]">Rainy Day：</span>
@@ -145,7 +145,7 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
     const kw = q.trim().toLowerCase();
     // 打咗課程名／Code 就搵晒所有範疇，唔好俾預設興趣範疇收埋課程
     const fld = kw ? "ALL" : field;
-    const ps = PROGRAMMES.filter((p) => inUnis(p.u, unis) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || (VERIFIED[p.c]?.name.toLowerCase().includes(kw) ?? false) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim())));
+    const ps = PROGRAMMES.filter((p) => inUnis(p.u, unis) && (fld === "ALL" || p.fd?.includes(fld)) && (!subj || subjectLink(p, subj)) && (!kw || p.t.toLowerCase().includes(kw) || (VERIFIED[p.c]?.name.toLowerCase().includes(kw) ?? false) || p.c.toLowerCase().includes(kw) || (p.z ?? "").includes(q.trim()) || (VERIFIED[p.c]?.name_zh ?? "").includes(q.trim())));
     return applyExtra(ps.map((p) => checkProgramme(p, st)), { latestOnly, noInterview });
   }, [q, unis, st, field, subj, latestOnly, noInterview]);
   const counts = useMemo(() => tierCounts(checked), [checked]);
@@ -227,8 +227,8 @@ export default function DreamReality({ st, list, setList, embedded, defaultField
             <li key={c.p.c} className="flex items-center gap-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="font-mono text-[10px] text-[#1680B0]">{uniName(c.p)} · {c.p.c} <DataTags p={c.p} className="ml-1 font-sans" /></p>
-                <p className="truncate text-sm font-semibold text-[#0F2D3B]">{VERIFIED[c.p.c]?.name || c.p.z || c.p.t}</p>
-                {c.p.z && !VERIFIED[c.p.c] && <p className="truncate text-[11px] text-[#506878]">{c.p.t}</p>}
+                <p className="truncate text-sm font-semibold text-[#0F2D3B]">{VERIFIED[c.p.c]?.name_zh || c.p.z || VERIFIED[c.p.c]?.name || c.p.t}</p>
+                {(VERIFIED[c.p.c]?.name_zh || c.p.z) && <p className="truncate text-[11px] text-[#506878]">{VERIFIED[c.p.c]?.name || c.p.t}</p>}
                 <p className="text-[11px] text-[#6B7C88]">你 {fmt(c.score)} · Median {fmt(c.p.m)}{c.p.k !== "exact" ? " · 估算" : ""}{subj && subjectLink(c.p, subj) ? ` · ${SUBJECT_LABEL[subj]}${subjectLink(c.p, subj) === "req" ? "：入學要求" : "：計分加重"}` : ""}{naTags(c.p).length ? ` · 🎤 ${naTags(c.p).map((n) => n.label).join("／")}` : ""}{st.retake && retakeNote(c.p) ? ` · 🔁 ${retakeNote(c.p)!.short}` : ""}</p>
               </div>
               <VerdictPill v={c.verdict} label={VERDICT_LABEL[c.verdict].split(" ")[0]} />

@@ -225,7 +225,7 @@ for a in CH.get('add',[]):
   note.append(a.get('catalogue_note', '2027 新課程，未有往年分數'))
   if a.get('note'): note.append(a['note'])
   apply_change(code,f,note)
-  rec={'u':a['u'],'c':code,'t':a['en'],'z':a.get('zh',''),'f':f,'m':m,'l':l,'y':year,'k':'est' if a.get('note') else 'exact','rq':rq or None,'fd':fields(a['en']) or None,'n':'；'.join(note)}
+  rec={'u':a['u'],'c':code,'t':a['en'],'z':a.get('zh',''),'f':f,'m':m,'l':l,'y':year,'k':'est' if a.get('note') or a.get('unverified_formula') else 'exact','rq':rq or None,'fd':fields(a['en']) or None,'n':'；'.join(note)}
   if a.get('provider'): rec['pv']=a['provider']
   if a.get('sssdp'): rec['ss']=1
   out.append({k:v for k,v in rec.items() if v not in (None,'')}); stats[a['u']]+=1; stats['added']+=1

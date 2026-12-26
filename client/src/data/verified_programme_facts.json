@@ -194,5 +194,145 @@
     "fees": "2027/28 首年學費 $97,967；符合資格扣除 SSSDP 資助後預計為 $16,517。其後年度資助及學費請向院校核實。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY03/",
     "verified": "2026-12-26"
+  },
+  "JSSU12": {
+    "name": "Bachelor of Arts with Honours in Creative Writing and Film Arts",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $87,460；符合 SSSDP 資助資格並扣除資助後預計為 $40,680。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU12/",
+    "verified": "2026-12-26"
+  },
+  "JSSU14": {
+    "name": "Bachelor of Fine Arts with Honours in Animation and Visual Effects",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $118,010；符合 SSSDP 資助資格並扣除資助後預計為 $28,390。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU14/",
+    "verified": "2026-12-26"
+  },
+  "JSSU15": {
+    "name": "Bachelor of Fine Arts with Honours in Imaging Design and Digital Art",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $94,030；符合 SSSDP 資助資格並扣除資助後預計為 $12,580。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU15/",
+    "verified": "2026-12-26"
+  },
+  "JSSU18": {
+    "name": "Bachelor of Arts with Honours in New Music and Interactive Entertainment",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $121,860；符合 SSSDP 資助資格並扣除資助後預計為 $32,240。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU18/",
+    "verified": "2026-12-26"
+  },
+  "JSSU40": {
+    "name": "Bachelor of Nursing with Honours in General Health Care",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。其中一科選修不可為應用學習或其他語言。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $146,790；符合 SSSDP 資助資格並扣除資助後預計為 $57,170。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU40/",
+    "verified": "2026-12-26"
+  },
+  "JSSU50": {
+    "name": "Bachelor of Nursing with Honours in Mental Health Care",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。其中一科選修不可為應用學習或其他語言。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $146,790；符合 SSSDP 資助資格並扣除資助後預計為 $57,170。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU50/",
+    "verified": "2026-12-26"
+  },
+  "JSSU61": {
+    "name": "Bachelor of Applied Science with Honours in Integrated Testing, Inspection and Certification",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $127,830；符合 SSSDP 資助資格並扣除資助後預計為 $38,210。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU61/",
+    "verified": "2026-12-26"
+  },
+  "JSSU66": {
+    "name": "Bachelor of Science with Honours in Diagnostic Radiography",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $170,350；符合 SSSDP 資助資格並扣除資助後預計為 $80,730。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU66/",
+    "verified": "2026-12-26"
+  },
+  "JSSU67": {
+    "name": "Bachelor of Science with Honours in Medical Laboratory Science",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $187,840；符合 SSSDP 資助資格並扣除資助後預計為 $98,220。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU67/",
+    "verified": "2026-12-26"
+  },
+  "JSSU69": {
+    "name": "Bachelor of Science with Honours in Food Testing Science",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $101,290；符合 SSSDP 資助資格並扣除資助後預計為 $11,670。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU69/",
+    "verified": "2026-12-26"
+  },
+  "JSSU70": {
+    "name": "Bachelor of Science with Honours in Data Science and Artificial Intelligence",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $85,340；符合 SSSDP 資助資格並扣除資助後預計為 $38,560。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU70/",
+    "verified": "2026-12-26"
+  },
+  "JSSU72": {
+    "name": "Bachelor of Science with Honours in Computer Science",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $85,340；符合 SSSDP 資助資格並扣除資助後預計為 $38,560。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU72/",
+    "verified": "2026-12-26"
+  },
+  "JSSU77": {
+    "name": "Bachelor of Science with Honours in Construction Management and Quantity Surveying",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $126,340；符合 SSSDP 資助資格並扣除資助後預計為 $79,560。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU77/",
+    "verified": "2026-12-26"
+  },
+  "JSSU78": {
+    "name": "Bachelor of Engineering with Honours in Building Services Engineering and Sustainable Development",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $96,090；符合 SSSDP 資助資格並扣除資助後預計為 $14,640。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU78/",
+    "verified": "2026-12-26"
+  },
+  "JSSU79": {
+    "name": "Bachelor of Engineering with Honours in Civil Engineering",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $104,200；符合 SSSDP 資助資格並扣除資助後預計為 $14,580。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU79/",
+    "verified": "2026-12-26"
+  },
+  "JSSU90": {
+    "name": "Bachelor of Business Administration with Honours in International Hospitality and Attractions Management",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $104,160；符合 SSSDP 資助資格並扣除資助後預計為 $52,280。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU90/",
+    "verified": "2026-12-26"
+  },
+  "JSSU93": {
+    "name": "Bachelor of Business Administration with Honours in Aviation Services Management",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $104,160；符合 SSSDP 資助資格並扣除資助後預計為 $52,280。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU93/",
+    "verified": "2026-12-26"
+  },
+  "JSSU95": {
+    "name": "Bachelor of Business Administration with Honours in Sports and Recreation Management",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $104,240；符合 SSSDP 資助資格並扣除資助後預計為 $52,360。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU95/",
+    "verified": "2026-12-26"
+  },
+  "JSSU96": {
+    "name": "Bachelor of Business Administration with Honours in Finance and Financial Technology",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $99,090；符合 SSSDP 資助資格並扣除資助後預計為 $52,310。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU96/",
+    "verified": "2026-12-26"
+  },
+  "JSSU97": {
+    "name": "Bachelor of Business Administration with Honours in Global Marketing and Supply Chain Management",
+    "requirements": "中 3、英 3、數 2、公民達標及兩科選修 2 級。課程可有指定科目、面試、作品集或其他要求；請核對官方完整資料。",
+    "fees": "2027/28 首年預計學費 $99,090；符合 SSSDP 資助資格並扣除資助後預計為 $52,310。資助須獲批准，往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU97/",
+    "verified": "2026-12-26"
   }
 }

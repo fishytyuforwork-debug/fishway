@@ -282,3 +282,14 @@ describe("HKUST scoring slots", () => {
     expect(scoreFor(formula, { ENG: "4", PHY: "4", MATH: "4" })?.score).toBe(12);
   });
 });
+
+
+describe("Capped subject weighting", () => {
+  it("chooses the subject that gains most from weighting, not the largest weighted total", () => {
+    const formula: Programme["f"] = { scale: "85", n: 2, w: { PHY: 2, ECON: 1.5 }, cap: 1 };
+    const result = scoreFor(formula, { PHY: "4", ECON: "5" });
+    expect(result?.score).toBe(13.5);
+    expect(result?.detail?.parts.find((p) => p.s === "PHY")?.w).toBe(2);
+    expect(result?.detail?.parts.find((p) => p.s === "ECON")?.w).toBe(1);
+  });
+});

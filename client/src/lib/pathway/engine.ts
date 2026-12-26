@@ -151,7 +151,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
     const w: Partial<Record<SubjectKey, number>> = {};
     combo.forEach((s) => (w[s] = f.w?.[s] ?? 1));
     for (const [gs, gw, gmax] of f.g ?? []) {
-      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! - pts[a]!);
+      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! * Math.max(0, gw - (w[b] ?? 1)) - pts[a]! * Math.max(0, gw - (w[a] ?? 1)));
       let used = 0;
       for (const s of mem) {
         if (used >= gmax) break;
@@ -159,7 +159,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
       }
     }
     if (f.cap !== undefined) {
-      const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * w[b]! - pts[a]! * w[a]!);
+      const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * (w[b]! - 1) - pts[a]! * (w[a]! - 1));
       el.slice(f.cap).forEach((s) => (w[s] = 1));
     }
     const parts: ScorePart[] = combo.map((s) => ({ s, pts: pts[s]!, w: w[s] ?? 1 }));

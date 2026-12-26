@@ -117,5 +117,68 @@
     "fees": "2027/28 首年學費 $174,770；符合資格扣除 SSSDP 資助後為 $93,320，須經最終批准。 其後年度學費及資助可能調整。",
     "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSST08/",
     "verified": "2026-12-26"
+  },
+  "JSSV01": {
+    "name": "Bachelor of Arts (Honours) in Fashion Design",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $113,630；符合 SSSDP 資助資格並扣除資助後為 $32,180。課程正進行重新評審，學費可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV01/",
+    "verified": "2026-12-26"
+  },
+  "JSSV02": {
+    "name": "Bachelor of Arts (Honours) in Product Design",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $113,630；符合 SSSDP 資助資格並扣除資助後為 $32,180。課程正進行重新評審，學費可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV02/",
+    "verified": "2026-12-26"
+  },
+  "JSSV03": {
+    "name": "Bachelor of Arts (Honours) in Landscape Architecture",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $109,710；符合 SSSDP 資助資格並扣除資助後為 $62,930。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV03/",
+    "verified": "2026-12-26"
+  },
+  "JSSV04": {
+    "name": "Bachelor of Arts (Honours) in Culinary Arts and Management",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $112,260；符合 SSSDP 資助資格並扣除資助後為 $65,480。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV04/",
+    "verified": "2026-12-26"
+  },
+  "JSSV07": {
+    "name": "Bachelor of Science (Honours) in Horticulture, Arboriculture and Landscape Management",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $115,590；符合 SSSDP 資助資格並扣除資助後為 $63,710。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV07/",
+    "verified": "2026-12-26"
+  },
+  "JSSV09": {
+    "name": "Bachelor of Social Sciences (Honours) in Sports and Recreation Management",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。體育科入學計分加權兩倍。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $121,520；符合 SSSDP 資助資格並扣除資助後為 $74,740。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV09/",
+    "verified": "2026-12-26"
+  },
+  "JSSV10": {
+    "name": "Bachelor of Engineering (Honours) in Building Services Engineering",
+    "requirements": "中 3、英 3、數 2、公民達標，以及生物、化學、物理或數學延伸部分其中一科 2 級。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $119,620；符合 SSSDP 資助資格並扣除資助後為 $30,000。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV10/",
+    "verified": "2026-12-26"
+  },
+  "JSSV13": {
+    "name": "Bachelor of Social Sciences (Honours) in Sports Coaching",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。體育科入學計分加權兩倍。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $121,520；符合 SSSDP 資助資格並扣除資助後為 $74,740。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV13/",
+    "verified": "2026-12-26"
+  },
+  "JSSV14": {
+    "name": "Bachelor of Social Sciences (Honours) in Sports Therapy",
+    "requirements": "中 3、英 3、數 2、公民達標，以及一科選修 2 級。體育科入學計分加權兩倍。合資格非華語申請人可查閱中文替代資格。",
+    "fees": "2027/28 首年學費 $121,520；符合 SSSDP 資助資格並扣除資助後為 $69,640。往後年度學費及資助可能調整。",
+    "source": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV14/",
+    "verified": "2026-12-26"
   }
 }

@@ -38,7 +38,7 @@ export function buildModel(st: Student, name: string, source: string, list: stri
   actions.push({ t: "同老師／屋企人傾一次，唔使一個人決定晒", go: "guide" });
   return {
     name, source,
-    gradesText: (Object.keys(st.grades) as SubjectKey[]).map((s) => `${SUBJECT_LABEL[s]} ${st.grades[s]}`).join("、") + `、公民 ${st.csd ? "達標" : "未達標"}`,
+    gradesText: (Object.keys(st.grades) as SubjectKey[]).map((s) => `${SUBJECT_LABEL[s]} ${st.grades[s]}`).join("、") + `、公民 ${st.csd ? "達標" : "未達標／未肯定"}`,
     best5: best5Raw(st.grades), rainy5: best5Raw(rainy.grades), rainyText: rainyDesc(st),
     paths: pathways(st), rpaths: pathways(rainy), checks,
     sunny: checks.filter((x) => x.c.verdict === "sunny").length,

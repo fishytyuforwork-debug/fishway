@@ -1,0 +1,51 @@
+{
+  "cycle": 2027,
+  "checked": "2026-12-26",
+  "description": "Codes marked Updated on official JUPAS institution lists; the field changed is not necessarily scoring or requirements.",
+  "groups": {
+    "CityU": [
+      "JS1005"
+    ],
+    "HKBU": [
+      "JS2910"
+    ],
+    "PolyU": [
+      "JS3000"
+    ],
+    "CUHK": [
+      "JS4136"
+    ],
+    "HKUST": [
+      "JS5102",
+      "JS5103",
+      "JS5282",
+      "JS5300",
+      "JS5313"
+    ],
+    "HKU": [
+      "JS6004",
+      "JS6016",
+      "JS6200",
+      "JS6224",
+      "JS6298",
+      "JS6705",
+      "JS6717",
+      "JS6999"
+    ],
+    "LingU": [
+      "JS7101",
+      "JS7133",
+      "JS7204",
+      "JS7211",
+      "JS7213",
+      "JS7215",
+      "JS7503",
+      "JS7606",
+      "JS7709",
+      "JS7802",
+      "JS7905"
+    ],
+    "EdUHK": [],
+    "HKMU": []
+  }
+}

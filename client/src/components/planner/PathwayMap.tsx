@@ -44,7 +44,7 @@ export default function PathwayMap({ st, onGo, embedded }: { st: Student; onGo: 
             </div>
             <p className="mt-2 text-sm leading-6 text-[#506878]">{p.detail}</p>
             {p.key === "ugc" && p.status !== "closed" && <button type="button" onClick={() => onGo("jupas")} className="mt-2 text-sm font-bold text-[#1680B0]">→ 計我嘅 Dream Programme</button>}
-            {(p.key === "subdeg" || p.key === "sssdp") && <button type="button" onClick={() => onGo("eapp")} className="mt-2 text-sm font-bold text-[#1680B0]">→ 揀 E-APP 課程</button>}
+            {(p.key === "subdeg" || p.key === "sssdp") && <button type="button" onClick={() => onGo("eapp")} className="mt-2 text-sm font-bold text-[#1680B0]">→ 瀏覽 E-APP 課程（部分課程經 JUPAS 或院校報名）</button>}
           </Card>
         ))}
       </div>

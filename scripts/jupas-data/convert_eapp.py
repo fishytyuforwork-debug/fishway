@@ -29,7 +29,8 @@ LV = {"Bachelor's Degree": "BD", "Higher Diploma": "HD", "Associate Degree": "AD
 def cut(s, n):
   if not s: return None
   s = re.sub(r"\s+", " ", s).strip()
-  return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+  # Preserve complete source text; programme requirements and fees can be safety-critical.
+  return s
 def norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 def inst_key(s): return norm(re.sub(r"\(.*?\)", "", s))[:18]
 
@@ -63,7 +64,8 @@ if GAP:
 SDA = {"health": "health", "it": "it", "sport": "serv", "tourism": "serv", "design": "art", "testing": "sci", "eng": "eng"}
 for p in sd["programmes"]:
   if p["id"] not in seen_sd:
-    out.append({"id": p["id"], "i": p["i"], "n": p["t"], "lv": "HD", "ar": SDA.get(p["area"], "bus"), "ss": p["places"]})
+    rec = {"id": p["id"], "i": p["i"], "n": p["t"], "lv": "HD", "ar": SDA.get(p["area"], "bus"), "ss": p["places"], "u": p.get("url"), "route": p.get("application_route")}
+    out.append({k: v for k, v in rec.items() if v is not None})
 # 補充：VTC／UOW 等目錄缺口
 filled = set()
 if len(sys.argv) > 4:

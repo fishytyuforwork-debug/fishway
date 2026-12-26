@@ -142,7 +142,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
           {profile.fields.length > 0 && (
             <Panel title={`按你嘅興趣：${profile.fields.map((f) => FIELD_LABEL[f]).join("、")}`} action="搵更多" onAction={() => onGo("jupas")}>
               {picks.length === 0 && <p className="text-sm text-[#6B7C88]">以而家成績，呢啲範疇未有課程夠 LQ。睇吓 E-APP 同 SSSDP，或者揀一科主攻。</p>}
-              <p className="mb-2 text-[12px] text-[#6B7C88]">{picks.length} 個課程較有把握或較為進取（未加入你嘅清單）</p>
+              <p className="mb-2 text-[12px] text-[#6B7C88]">{picks.length} 個課程達到往年下四分位或以上（未加入你嘅清單；不代表取錄機會）</p>
               <ul className="divide-y divide-[#0E6188]/8">
                 {picks.slice(0, 4).map((c) => (
                   <li key={c.p.c} className="flex items-center gap-2 py-2">
@@ -171,7 +171,7 @@ export default function Dashboard({ st, name, profile, source, list, happy, eapp
               <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#EAF6FB] p-3 text-[12px] leading-5 text-[#1E4A5F]"><Mascot size={30} /><p><b>成績以外嘅要求：</b>你有 {iv.length} 個 choice 要面試／作品集{pre.length ? `，其中 ${pre.length} 個喺放榜前（${pre.map((x) => x.c.p.c).join("、")}）` : ""}。放榜前面試表現好可以攞 Conditional Offer，記得留意 email。</p></div>
             ) : null; })()}
             {st.retake && (() => { const rc = checks.filter((x) => retakeNote(x.c.p)); return rc.length ? (
-              <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#FFF3E8] p-3 text-[12px] leading-5 text-[#7A3E12]"><Mascot size={30} /><p><b>重考生注意：</b>你揀咗 {rc.length} 個港大／中大課程（{rc.map((x) => x.c.p.c).join("、")}）。用多過一屆成績（夾分），<b>港大會扣重考科目 10%</b>，<b>中大部分課程會調整入學分數</b>。上面嘅分數未計扣分，記得預留位。</p></div>
+              <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#FFF3E8] p-3 text-[12px] leading-5 text-[#7A3E12]"><Mascot size={30} /><p><b>重考生注意：</b>你揀咗 {rc.length} 個港大／中大課程（{rc.map((x) => x.c.p.c).join("、")}）。用多過一屆成績（夾分），各院校同課程嘅計法可能唔同；魚路暫時未計算多屆成績，請向院校核實。</p></div>
             ) : null; })()}
           </Panel>
 

@@ -4,9 +4,9 @@
  */
 import type { Level, SubjectKey } from "./subjects";
 import { LEVELS, SUBJECT_LABEL as SUBJECT_SHORT } from "./subjects";
-import { olLevel } from "./extras";
 import programmesRaw from "@/data/programmes.json";
-import RETAKE from "@/data/retake.json";
+import OFFICIAL_UPDATES from "@/data/jupas_official_updates.json";
+import DATA_STATUS from "@/data/data_status.json";
 
 export type Grades = Partial<Record<SubjectKey, Level>>;
 /** drops：學生自己估「可能跌幾多級」嘅科目；冇填就當每科跌一級 */
@@ -63,8 +63,10 @@ export type DataTag = { label: string; tone: "new" | "old" | "warn"; hint: strin
 export function dataTags(p: Programme): DataTag[] {
   const out: DataTag[] = [];
   if (p.n?.includes("2027 新課程")) out.push({ label: "2027 新課程", tone: "new", hint: "今年新開，未有往年收生分數" });
-  else if (p.m != null && p.y < LATEST_SCORE_YEAR) out.push({ label: `${p.y} 年分數`, tone: "old", hint: `大學未公布 ${LATEST_SCORE_YEAR} 年分數，用緊 ${p.y} 年數字，比較時要預留空間` });
+  else if (p.m != null && p.y < LATEST_SCORE_YEAR) out.push({ label: `${p.y} 年分數`, tone: "old", hint: `魚路目前使用 ${p.y} 年數字；請查看院校有否較新公布。` });
   if (p.n?.includes("計分方法有改動")) out.push({ label: "計分有改動", tone: "warn", hint: "2027 計分方法改咗，往年分數只作粗略參考" });
+  const markedUpdated = DATA_STATUS.cycle === OFFICIAL_UPDATES.cycle && Object.values(OFFICIAL_UPDATES.groups).some((codes: string[]) => codes.includes(p.c));
+  if (markedUpdated) out.push({ label: "JUPAS 資料已更新", tone: "warn", hint: `JUPAS 課程清單於 ${OFFICIAL_UPDATES.checked} 標示此課程資料有更新；更新項目不一定是計分，請核對官方課程網頁。` });
   return out;
 }
 
@@ -115,7 +117,8 @@ function scoreSlotSet(f: Formula, slots: NonNullable<Formula["alts"]>[number], g
     }
     const sl = slots[i];
     const cands = subs.filter((s) => !used.includes(s) && (!sl.p || sl.p.includes(s)));
-    if (!cands.length) { rec(i + 1, used, total); return; }
+    // Every required slot must be filled; skipping one produces a partial total.
+    if (!cands.length) return;
     for (const s of cands) rec(i + 1, [...used, s], total + pts[s]! * (sl.w[s] ?? 1));
   };
   rec(0, [], 0);
@@ -148,7 +151,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
     const w: Partial<Record<SubjectKey, number>> = {};
     combo.forEach((s) => (w[s] = f.w?.[s] ?? 1));
     for (const [gs, gw, gmax] of f.g ?? []) {
-      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! - pts[a]!);
+      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! * Math.max(0, gw - (w[b] ?? 1)) - pts[a]! * Math.max(0, gw - (w[a] ?? 1)));
       let used = 0;
       for (const s of mem) {
         if (used >= gmax) break;
@@ -156,7 +159,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
       }
     }
     if (f.cap !== undefined) {
-      const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * w[b]! - pts[a]! * w[a]!);
+      const el = combo.filter((s) => !CORE.has(s) && w[s] !== 1).sort((a, b) => pts[b]! * (w[b]! - 1) - pts[a]! * (w[a]! - 1));
       el.slice(f.cap).forEach((s) => (w[s] = 1));
     }
     const parts: ScorePart[] = combo.map((s) => ({ s, pts: pts[s]!, w: w[s] ?? 1 }));
@@ -200,9 +203,11 @@ export function meets332A33(st: Student) {
 
 export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 其他語言：只喺有核實換算表嘅大學計分（見 extras.ts）
-  const olLv = olLevel(p.u, st.ol);
-  const grades: Grades = olLv ? { ...st.grades, OL: olLv } : st.grades;
-  const r = scoreFor(p.f, grades);
+  const grades: Grades = st.grades;
+  // SSSDP formulas in the catalogue include generic placeholders; do not present them as verified scores.
+  const scorableSubjects = (Object.keys(grades) as SubjectKey[]).filter((s) => grades[s] && SCALE[p.f.scale ?? "85"][grades[s]!] !== undefined && !(p.f.nom ?? []).includes(s)).length;
+  const insufficientSubjects = !p.f.alts && scorableSubjects < (p.f.n ?? 5);
+  const r = p.u === "SSSDP" || insufficientSubjects || st.retake ? null : scoreFor(p.f, grades);
   const score = r?.score ?? null;
   const used = r?.used ?? [];
   const hasData = p.m != null && p.l != null;
@@ -211,15 +216,39 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 低過 LQ 但喺 LQ 嘅 92% 以內＝風險較高；再低＝危險
   let verdict: Verdict = score === null ? "blocked" : !hasData ? "nodata" : score >= p.m! ? "sunny" : score >= p.l! ? "edge" : score >= p.l! * 0.92 ? "rainy" : "danger";
   let reason: string | undefined;
-  if (score === null) reason = "缺少課程指定科目";
-  const basic = meets332A33(st);
+  if (score === null) { verdict = "nodata"; reason = "未能填滿計分公式所需科目，請核對已輸入成績及課程要求"; }
+  const basic332A22 = atLeast(grades.CHI, 3) && atLeast(grades.ENG, 3) && atLeast(grades.MATH, 2) && st.csd && (Object.keys(grades) as SubjectKey[]).filter((s) => !CORE.has(s) && atLeast(grades[s], 2)).length >= 2;
+  // Lingnan, EdUHK and HKMU publish 332A22 as their general entrance requirement for 2027.
+  const institutionBasic = (p.u === "LingU" || p.u === "EdUHK" || p.u === "HKMU" || p.pv === "HKMU") && DATA_STATUS.cycle === 2027 && basic332A22;
+  const basic = meets332A33(st) || institutionBasic;
   if (!basic) {
     const flexOk = (p.u === "HKMU" || p.pv === "HKMU") && p.n?.includes("彈性") && atLeast(grades.CHI, 2) && atLeast(grades.ENG, 2) && st.csd &&
       (Object.keys(grades) as SubjectKey[]).some((s) => levelNum(grades[s]) >= 6);
-    if (!flexOk) { verdict = "blocked"; reason = "未達大學基本要求 332A33"; }
+    if (!flexOk && p.u === "SSSDP" && p.pv !== "HKMU") { verdict = "nodata"; reason = "院校一般入學要求需要核實"; }
+    else if (!flexOk) { verdict = "blocked"; reason = "未達已檢查嘅一般要求，彈性收生及其他資格請向院校核實"; }
+  }
+  if (p.u === "SSSDP" && p.pv !== "HKMU" && verdict !== "blocked") {
+    verdict = "nodata"; reason = "院校一般入學要求需要核實";
   }
   const miss = unmetReq(p, grades);
+  // Lingnan Data Science specifies Mathematics Level 3 in the 2027 JUPAS catalogue.
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS7225" && grades.MATH && !atLeast(grades.MATH, 3) && !miss.some((x) => x.includes("數學"))) miss.push("數學要 3 級");
+  // HKU BA & BEng AI and Data Science specifies English Level 4 for 2027.
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS6298" && grades.ENG && !atLeast(grades.ENG, 4) && !miss.some((x) => x.includes("英文"))) miss.push("英文要 4 級");
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
+  if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
+  if (insufficientSubjects && p.u !== "SSSDP") { verdict = "nodata"; reason = "可計分科目資料不足，未能計算完整分數，請核對課程計分規則"; }
+  if (!grades.CHI || !grades.ENG || !grades.MATH) { verdict = "nodata"; reason = "中、英或數學成績未填，暫時不能判斷入學要求"; }
+  if (!st.csd) { verdict = "nodata"; reason = "公民科標示為未達標或未肯定；其他認可資格及入學安排請向院校核實"; }
+  if (st.retake) { verdict = "nodata"; reason = "多屆成績計分及調整因院校及課程而異；魚路未能計算，請向院校核實"; }
+  if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
+  // These programmes have requirements that the general degree checker cannot represent.
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS1202") {
+    verdict = "nodata"; reason = "化學及第二選修科要求視乎數學成績，請查閱城大官方入學要求";
+  }
+  if (DATA_STATUS.cycle === 2027 && p.c === "JS8507") {
+    verdict = "nodata"; reason = "高級文憑入學要求與學士學位不同，請查閱教大官方要求";
+  }
   // 邊科升一級最有用
   let upgrade: ProgrammeCheck["upgrade"] = null;
   if (score !== null) {
@@ -266,15 +295,8 @@ export function rainyDesc(st: Student): string {
 
 /** 重考生：港大／中大用多屆成績嘅扣分安排（參考上年，見 data/retake.json） */
 export function retakeNote(p: Programme): { short: string; detail: string } | null {
-  if (p.u === "HKU") {
-    const how = (RETAKE.hku.prog as Record<string, string>)[p.c];
-    return { short: "港大：重考科扣 10%", detail: `港大重考生：${RETAKE.hku.rule}${how ? `；呢個課程${how}` : ""}。` };
-  }
-  if (p.u === "CUHK") {
-    const band = (RETAKE.cuhk.prog as Record<string, string>)[p.c];
-    if (band) return { short: `中大：夾分扣 ${band.replace(" or less", "或以下").replace(" to ", "至")}`, detail: `中大：用多過一屆成績，呢個課程嘅入學分數會調整（約 ${band.replace(" or less", "或以下").replace(" to ", "至")}）。中大會計最近三屆入面每科最好嘅成績。` };
-    return { short: "中大：夾分計最近三屆", detail: "中大會計最近三屆入面每科最好嘅成績；呢個課程上年冇列明扣分，但部分課程會調整，報之前睇清楚中大公布。" };
-  }
+  if (p.u === "HKU") return { short: "港大：多屆成績需核實", detail: "港大不同課程對多屆成績的安排可能不同，請查閱課程最新規則；魚路未計算多屆調整。" };
+  if (p.u === "CUHK") return { short: "中大：多屆成績需核實", detail: "2027 入學以最近三次應考中各科最佳成績計分；部分課程可能調整多屆成績，請核對中大最新資料。" };
   return null;
 }
 
@@ -298,36 +320,35 @@ export function pathways(st: Student): PathResult[] {
   const all = (Object.keys(g) as SubjectKey[]).map((s) => ({ s, v: levelNum(g[s]) }));
   const electives = all.filter((x) => !CORE.has(x.s)).map((x) => x.v).sort((a, b) => b - a);
   const chi = levelNum(g.CHI), eng = levelNum(g.ENG), math = levelNum(g.MATH);
-  const hasStar = all.some((x) => x.v >= 6);
   const res: PathResult[] = [];
 
   // 1. 資助學士
   const ugc = meets332A33(st);
   const ugcFlex = !ugc && st.csd && math >= 2 && electives[0] >= 3 && electives[1] >= 3 && ((chi === 2 && eng >= 3) || (eng === 2 && chi >= 3));
+  const lingnanGeneral = DATA_STATUS.cycle === 2027 && st.csd && chi >= 3 && eng >= 3 && math >= 2 && (electives[0] ?? 0) >= 2 && (electives[1] ?? 0) >= 2;
   res.push({
     key: "ugc", title: "資助學士（JUPAS 八大）",
-    status: ugc ? "open" : ugcFlex ? "maybe" : "closed",
-    detail: ugc ? "達到 332A33 基本門檻，下一步係睇每個課程嘅計分同 Median。"
-      : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
+    status: !st.csd ? "maybe" : ugc ? "open" : (ugcFlex || lingnanGeneral) ? "maybe" : "closed",
+    detail: !st.csd ? "公民科狀態未達標或未肯定；如有通識科等其他資格，請向院校核實，魚路未能確認資格。" : ugc ? "達到 332A33 基本門檻，下一步係睇每個課程嘅計分同 Median。"
+      : lingnanGeneral ? "嶺南大學及教大一般要求為 332A22；部分課程有額外要求，請核對院校資料。" : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
       : "未達 332A33（中3 英3 數2 公民達標 + 兩科選修 3）。唔代表冇路，睇埋下面其他選擇。",
   });
-  // 2. 自資學士 / SSSDP 學士
-  const sf = chi >= 3 && eng >= 3 && math >= 2 && st.csd && electives[0] >= 2 && electives[1] >= 2;
+  // 2. 自資學士 / SSSDP 學士：各課程要求不同，不能用單一門檻排除整條路
+  const sf = chi >= 3 && eng >= 3 && math >= 2 && st.csd && (electives[0] ?? 0) >= 2;
   res.push({
     key: "sssdp", title: "SSSDP／自資學士",
-    status: sf ? "open" : (chi >= 2 && eng >= 2 && hasStar) ? "maybe" : "closed",
-    detail: sf ? "一般要求約 332A22。SSSDP 課程經 JUPAS 報（Band B／C 好位），其他自資學士經 E-APP。"
-      : (chi >= 2 && eng >= 2 && hasStar) ? "HKMU 部分課程接受中／英 Level 2 + 另一科 5* 或以上（要 Band A + 面試）。"
-      : "通常要中英 3 級。可以先讀副學士／高級文憑再銜接。",
+    status: "maybe",
+    detail: sf ? "部分課程列出 332A2 作一般要求；個別課程可能要求更多選修或指定科目，請核對院校資料。"
+      : "院校及課程要求不同，部分設有彈性收生或接受其他資格；請逐個核實，唔好只靠單一門檻排除選擇。",
   });
   // 3. 副學士 / 高級文憑
   const five2 = all.filter((x) => x.v >= 2).length + (st.csd ? 1 : 0);
   const ad = chi >= 2 && eng >= 2 && five2 >= 5;
   res.push({
     key: "subdeg", title: "副學士／高級文憑（E-APP）",
-    status: ad ? "open" : "closed",
-    detail: ad ? "達到 22222（五科 2 級，包括中英）。E-APP 首輪 3/12/2026 至 18/5/2027，越早報越早有面試。"
-      : "未夠 22222。可以考慮基礎文憑（DFS）或應用教育文憑，讀完再銜接副學位。",
+    status: "maybe",
+    detail: ad ? "已輸入成績符合五科 2 級（包括中英）呢項參考；院校對公民科、其他資格及個別課程有不同規則，請向院校核實。"
+      : "未符合魚路嘅五科 2 級參考；院校可能接受其他資格，請核實要求，亦可了解基礎文憑及其他銜接路徑。",
   });
   // 4. DFS / 應用教育文憑
   res.push({
@@ -340,8 +361,8 @@ export function pathways(st: Student): PathResult[] {
   const mlArt = chi >= 2 && eng >= 2 && math >= 1 && st.csd;
   res.push({
     key: "mainland", title: "內地升學（文憑試收生計劃）",
-    status: ml ? "open" : mlArt ? "maybe" : "closed",
-    detail: ml ? "達到 332A 基本門檻。頂尖名校通常要 443A 以上；暨大、華僑對港生最友好。"
+    status: !st.csd ? "maybe" : ml ? "open" : mlArt ? "maybe" : "closed",
+    detail: !st.csd ? "公民科狀態未達標或未肯定；其他資格及個別院校要求請向官方核實。" : ml ? "達到 332A 基本門檻。頂尖名校通常要 443A 以上；暨大、華僑對港生最友好。"
       : mlArt ? "藝術／體育類專業最低 221A。校長推薦：三科核心總分 ≥ 8、每科 ≥ 2。" : "未達基本門檻（332A／藝體 221A）。",
   });
   // 6. 台灣
@@ -361,13 +382,13 @@ export function pathways(st: Student): PathResult[] {
 }
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
-  sunny: "較有把握", edge: "較為進取", rainy: "風險較高", danger: "危險", blocked: "未達要求", nodata: "未有往年分數",
+  sunny: "達往年中位數", edge: "介乎往年下四分位與中位數", rainy: "低於往年下四分位", danger: "低於往年下四分位", blocked: "未達已檢查要求", nodata: "資料不足，請核實",
 };
 
 /** 詳細解釋（滑鼠停留／卡片內用） */
 export const VERDICT_HINT: Record<Verdict, string> = {
   sunny: "你嘅分數達到或高過往年 Median", edge: "你嘅分數喺往年 LQ 至 Median 之間", rainy: "略低過往年 LQ",
-  danger: "明顯低過往年 LQ", blocked: "未達入學要求", nodata: "新課程或冇公布分數",
+  danger: "明顯低過往年 LQ", blocked: "未達入學要求", nodata: "往年分數或入學要求資料不足，請向院校核實",
 };
 
 export function fmt(n: number | null | undefined) {

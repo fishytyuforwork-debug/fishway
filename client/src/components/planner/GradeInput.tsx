@@ -106,8 +106,8 @@ export default function GradeInput({ grades, csd, source, drops, onGrades, onCsd
 
         <div className="mt-6 rounded-2xl border border-[#E3EAEF] bg-[#F5F9FC] p-4">
           <p className="text-sm font-bold text-[#0F2D3B]">其他成績（選填）</p>
-          <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">有考其他語言（Category C）或應用學習（ApL）先需要填。每間大學換算唔同（例如日文 N1，城大同中大計 7 分，港大計 8.5 分），魚路按各自官方表計；科大、理大未核對，暫時唔計入。</p>
-          <label className="mt-3 block text-[13px] font-bold text-[#0F2D3B]">其他語言（計入城大、中大、港大）
+          <p className="mt-1 text-[12px] leading-5 text-[#5B6F7C]">有考其他語言（Category C）或應用學習（ApL）先需要填。魚路暫時不將這些成績計入分數或資格判斷；各課程規則不同，請向院校核實。</p>
+          <label className="mt-3 block text-[13px] font-bold text-[#0F2D3B]">其他語言（暫不計入）
             <select value={ol ?? ""} onChange={(e) => onOl(e.target.value || undefined)} aria-label="其他語言成績" className="mt-1 block w-full rounded-xl border border-[#D7E2E9] bg-white px-3 py-2 text-sm font-normal">
               <option value="">冇</option>
               {OL_OPTIONS.map((o) => <option key={o.k} value={o.k}>{o.label}</option>)}

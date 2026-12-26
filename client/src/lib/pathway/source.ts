@@ -25,7 +25,7 @@ export function sourceInfo(p: Programme): SourceInfo {
     ? "未有往年收生分數（新課程或大學未公布）"
     : p.k === "profile"
       ? `${p.y} 年收生：大學只公布成績分佈，LQ／Median 係推算`
-      : `${p.y} 年收生分數（大學公布）`;
-  const formula = p.k === "exact" ? "計分方法按大學公布" : p.k === "est" ? "計分方法部分係估算，大學未完全公開" : "計分方法按大學公布，分數由成績分佈推算";
+      : `${p.y} 年收生分數（請向院校核實來源及計算方法）`;
+  const formula = p.k === "exact" ? "計分方法請核對院校最新公布" : p.k === "est" ? "計分方法部分係估算，大學未完全公開" : "計分方法請核對院校公布，分數由成績分佈推算";
   return { scores, formula, estimated: p.k !== "exact" };
 }

@@ -29,7 +29,7 @@ export default function TargetPlan({ p, st }: { p: Programme; st: Student }) {
       </div>
 
       {r?.status === "met" && (
-        <p className="mt-2 text-[13px] leading-6 text-[#2F5B3E]">你而家已經夠 {goalName}（{fmt(r.now)} ≥ {fmt(r.need)}）。保持住，唔好跌就得。</p>
+        <p className="mt-2 text-[13px] leading-6 text-[#2F5B3E]">你嘅估算分數達到往年 {goalName}（{fmt(r.now)} ≥ {fmt(r.need)}）；實際要求及取錄情況每年可以唔同。</p>
       )}
 
       {r?.status === "plans" && (
@@ -52,7 +52,7 @@ export default function TargetPlan({ p, st }: { p: Programme; st: Student }) {
       )}
 
       {r?.status === "far" && (
-        <p className="mt-2 text-[13px] leading-6 text-[#7A3E12]">而家 {fmt(r.now)} 分，要升超過 {r.maxSteps} 級先夠 {goalName}（{fmt(r.need)}）。可以當 Dream 擺 Band A，但記得 Band A 要有一個夠分嘅課程墊底；亦可以睇吓相近、分數低啲嘅課程。</p>
+        <p className="mt-2 text-[13px] leading-6 text-[#7A3E12]">而家 {fmt(r.now)} 分，要升超過 {r.maxSteps} 級先夠 {goalName}（{fmt(r.need)}）。可以當 Dream 擺 Band A，亦可以睇吓相近課程，並比較往年分數、入學要求同其他後備選擇。</p>
       )}
 
       {gains.length > 0 && (

@@ -182,6 +182,15 @@ for x in d:
     except: g=3
     if subs or g>3: el.append({'s':subs,'g':g})
   if el: rq['el']=el
+  # Current-cycle programme-specific corrections, sourced in programme_changes.json.
+  override=FCH.get(code, {})
+  for subject, minimum in override.get('req_override', {}).items():
+    if subject not in ('CHI','ENG','MATH') or not isinstance(minimum, int):
+      raise ValueError(f'Invalid requirement override for {code}: {subject}')
+    if minimum > {'CHI':3,'ENG':3,'MATH':2}[subject]: rq[subject]=minimum
+    else: rq.pop(subject, None)
+  if 'elective_override' in override:
+    rq['el']=override['elective_override']
   fd=fields(title)
   na=[]
   for it in x.get('non_academic') or []:
@@ -222,10 +231,12 @@ for a in CH.get('add',[]):
     if req.get(kk) and req[kk]>{'CHI':3,'ENG':3,'MATH':2}[kk]: rq[kk]=req[kk]
   if req.get('one_of'):
     names,g=req['one_of']; rq['el']=[{'s':sorted({key(z) for z in names if key(z)}),'g':g}]
-  note.append('2027 新課程，未有往年分數')
+  note.append(a.get('catalogue_note', '2027 新課程，未有往年分數'))
   if a.get('note'): note.append(a['note'])
   apply_change(code,f,note)
-  rec={'u':a['u'],'c':code,'t':a['en'],'z':a.get('zh',''),'f':f,'m':m,'l':l,'y':year,'k':'est' if a.get('note') else 'exact','rq':rq or None,'fd':fields(a['en']) or None,'n':'；'.join(note)}
+  rec={'u':a['u'],'c':code,'t':a['en'],'z':a.get('zh',''),'f':f,'m':m,'l':l,'y':year,'k':'est' if a.get('note') or a.get('unverified_formula') else 'exact','rq':rq or None,'fd':fields(a['en']) or None,'n':'；'.join(note)}
+  if a.get('provider'): rec['pv']=a['provider']
+  if a.get('sssdp'): rec['ss']=1
   out.append({k:v for k,v in rec.items() if v not in (None,'')}); stats[a['u']]+=1; stats['added']+=1
 out.sort(key=lambda r:r['c'])
 missing_drop=[c for c in DROP if c not in {x['jupas_code'] for x in d}]

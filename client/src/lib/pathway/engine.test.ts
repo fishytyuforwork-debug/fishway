@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  LATEST_SCORE_YEAR, PROGRAMMES, PROGRAMME_MAP, applyScenario, dataTags, best5Raw, checkProgramme, meets332A33, scoreFor,
+  LATEST_SCORE_YEAR, PROGRAMMES, PROGRAMME_MAP, applyScenario, dataTags, best5Raw, checkProgramme, meets332A33, pathways, scoreFor,
   type Grades, type Programme, type Student,
 } from "./engine";
 import { LEVELS, SUBJECT_LABEL } from "./subjects";
@@ -131,3 +131,187 @@ describe("資料檢查（programmes.json）", () => {
   it("等級表由高到低", () => expect(LEVELS[0]).toBe("5**"));
 });
 
+
+
+describe("HKMU general entrance requirement", () => {
+  const hkmu: Programme = { u: "HKMU", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, y: 2026, k: "exact" };
+  const student: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", PHY: "2", CHEM: "2" }, csd: true };
+  it("accepts 332A22 for the general check", () => expect(checkProgramme(hkmu, student).verdict).toBe("nodata"));
+  it("still checks programme-specific requirements", () => expect(checkProgramme({ ...hkmu, rq: { ENG: 4 } }, student).verdict).toBe("blocked"));
+  it("does not accept fewer than two level-2 electives", () => expect(checkProgramme(hkmu, { ...student, grades: { ...student.grades, CHEM: "1" } }).verdict).toBe("blocked"));
+});
+
+
+describe("Unverified SSSDP provider requirements", () => {
+  it("does not reject a student solely using the UGC general threshold", () => {
+    const p: Programme = { u: "SSSDP", pv: "SFU", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, m: 20, l: 15, y: 2026, k: "exact" };
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", PHY: "2", CHEM: "2" }, csd: true };
+    const result = checkProgramme(p, st);
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("核實");
+  });
+});
+
+
+describe("Pathway uncertainty", () => {
+  it("does not close SSSDP for a student with one level-2 elective", () => {
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", BIO: "2" }, csd: true };
+    const route = pathways(st).find((p) => p.key === "sssdp");
+    expect(route?.status).toBe("maybe");
+    expect(route?.detail).toContain("332A2");
+  });
+  it("does not claim all sub-degree requirements are verified", () => {
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "3", BIO: "3" }, csd: true };
+    expect(pathways(st).find((p) => p.key === "subdeg")?.status).toBe("maybe");
+  });
+});
+
+
+describe("Incomplete grade input", () => {
+  it("requests missing core grades instead of declaring failure", () => {
+    const p: Programme = { u: "TEST", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, m: 20, l: 15, y: 2026, k: "exact" };
+    const st: Student = { grades: { ENG: "4", MATH: "3", BIO: "3", CHEM: "3" }, csd: true };
+    const result = checkProgramme(p, st);
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("未填");
+  });
+});
+
+
+describe("Unverified SSSDP formula", () => {
+  it.each(["JSSA03", "JSSU55"])("%s does not show a placeholder score or eligibility verdict", (code) => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: true };
+    const result = checkProgramme(P(code), st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("未經逐項核實");
+  });
+});
+
+
+describe("Incomplete score calculation", () => {
+  it("does not present four supplied subjects as a best-five total", () => {
+    const p: Programme = { u: "TEST", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, m: 20, l: 15, y: 2026, k: "exact" };
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4" }, csd: true };
+    const result = checkProgramme(p, st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("科目資料不足");
+  });
+});
+
+
+describe("2027 SSSDP catalogue additions", () => {
+  it.each([["JSSU75", "HKMU"], ["JSSY03", "HKSYU"]])("%s is searchable without claiming a verified score", (code, provider) => {
+    const p = P(code);
+    expect(p.u).toBe("SSSDP");
+    expect(p.pv).toBe(provider);
+    expect(p.ss).toBe(1);
+    expect(p.k).toBe("est");
+    expect(p.m).toBeUndefined();
+  });
+});
+
+
+describe("JUPAS catalogue update tags", () => {
+  it("flags programmes marked updated without claiming the type of change", () => {
+    const tag = dataTags(P("JS1005")).find((t) => t.label === "JUPAS 資料已更新");
+    expect(tag?.hint).toContain("不一定是計分");
+  });
+});
+
+
+describe("Repeat candidate uncertainty", () => {
+  it("does not present an unadjusted score as a multi-sitting calculation", () => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: true, retake: true };
+    const result = checkProgramme(P("JS4032"), st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("多屆");
+  });
+});
+
+
+describe("Citizenship status uncertainty", () => {
+  it("does not treat unconfirmed citizenship status as a definite rejection", () => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: false };
+    expect(checkProgramme(P("JS4032"), st).verdict).toBe("nodata");
+    expect(pathways(st).find((p) => p.key === "ugc")?.status).toBe("maybe");
+  });
+});
+
+
+describe("Lingnan 2027 general and programme requirements", () => {
+  const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", BIO: "2", CHEM: "2" }, csd: true };
+  it("does not reject 332A22 for an ordinary Lingnan programme", () => {
+    expect(checkProgramme(P("JS7101"), st).verdict).not.toBe("blocked");
+    expect(pathways(st).find((p) => p.key === "ugc")?.detail).toContain("332A22");
+  });
+  it("flags Mathematics Level 3 for Lingnan Data Science", () => {
+    const result = checkProgramme(P("JS7225"), st);
+    expect(result.verdict).toBe("blocked");
+    expect(result.reason).toContain("數學要 3 級");
+  });
+});
+
+
+describe("EdUHK 2027 general entry requirement", () => {
+  it("checks the general requirement at 332A22 while retaining course-specific checks", () => {
+    const p: Programme = { u: "EdUHK", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, y: 2026, k: "exact" };
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", BIO: "2", CHEM: "2" }, csd: true };
+    expect(checkProgramme(p, st).verdict).toBe("nodata");
+    expect(checkProgramme({ ...p, rq: { ENG: 4 } }, st).verdict).toBe("blocked");
+  });
+});
+
+
+describe("HKU JS6298 programme-specific requirement", () => {
+  it("checks English Level 4", () => {
+    const st: Student = { grades: { CHI: "4", ENG: "3", MATH: "4", BIO: "4", CHEM: "4" }, csd: true };
+    const result = checkProgramme(P("JS6298"), st);
+    expect(result.verdict).toBe("blocked");
+    expect(result.reason).toContain("英文要 4 級");
+  });
+});
+
+
+describe("HKUST scoring slots", () => {
+  it("does not calculate a partial total when a required slot cannot be filled", () => {
+    const formula: Programme["f"] = { scale: "85", alts: [[{ p: ["ENG"], w: {} }, { p: ["PHY"], w: {} }, { w: {} }]] };
+    expect(scoreFor(formula, { ENG: "4", MATH: "4", CHEM: "4" })).toBeNull();
+    expect(scoreFor(formula, { ENG: "4", PHY: "4", MATH: "4" })?.score).toBe(12);
+  });
+});
+
+
+describe("Capped subject weighting", () => {
+  it("chooses the subject that gains most from weighting, not the largest weighted total", () => {
+    const formula: Programme["f"] = { scale: "85", n: 2, w: { PHY: 2, ECON: 1.5 }, cap: 1 };
+    const result = scoreFor(formula, { PHY: "4", ECON: "5" });
+    expect(result?.score).toBe(13.5);
+    expect(result?.detail?.parts.find((p) => p.s === "PHY")?.w).toBe(2);
+    expect(result?.detail?.parts.find((p) => p.s === "ECON")?.w).toBe(1);
+  });
+});
+
+describe("2027 programme requirements needing individual review", () => {
+  it("does not apply an outdated Mathematics level 3 requirement to JS1202", () => {
+    const p = P("JS1202");
+    expect(p.rq?.MATH).toBeUndefined();
+    expect(p.rq?.el?.[0].s).toEqual(["CHEM"]);
+    const result = checkProgramme(p, { grades: { CHI: "4", ENG: "4", MATH: "2", CHEM: "4", BIO: "4" }, csd: true });
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("第二選修科");
+  });
+  it("does not require English level 4 for JS4725", () => {
+    const p = P("JS4725");
+    expect(p.rq?.ENG).toBeUndefined();
+    const result = checkProgramme(p, { grades: { CHI: "4", ENG: "3", MATH: "4", BIO: "4", CHEM: "4" }, csd: true });
+    expect(result.verdict).not.toBe("blocked");
+  });
+  it("does not apply degree requirements to the EdUHK higher diploma", () => {
+    const result = checkProgramme(P("JS8507"), { grades: { CHI: "2", ENG: "2", MATH: "2", BIO: "2", CHEM: "2" }, csd: true });
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("高級文憑");
+  });
+});

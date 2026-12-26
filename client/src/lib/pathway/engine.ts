@@ -106,7 +106,7 @@ function scoreSlotSet(f: Formula, slots: NonNullable<Formula["alts"]>[number], g
   let best: ScoreResult = null;
   const rec = (i: number, used: SubjectKey[], total: number) => {
     if (i === slots.length) {
-      const rest = subs.filter((s) => !used.includes(s)).sort((a, b) => pts[b]! * Math.max(0, gw - (w[b] ?? 1)) - pts[a]! * Math.max(0, gw - (w[a] ?? 1)));
+      const rest = subs.filter((s) => !used.includes(s)).sort((a, b) => pts[b]! - pts[a]!);
       let t = total;
       if (rest.length && f.ha_w) t += (UST_PCT[pts[rest[0]]!] ?? 0) * 8.5 * f.ha_w;
       t = Math.round(t * 100) / 100;
@@ -148,7 +148,7 @@ export function scoreFor(f: Formula, grades: Grades): ScoreResult {
     const w: Partial<Record<SubjectKey, number>> = {};
     combo.forEach((s) => (w[s] = f.w?.[s] ?? 1));
     for (const [gs, gw, gmax] of f.g ?? []) {
-      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! - pts[a]!);
+      const mem = combo.filter((s) => gs.includes(s)).sort((a, b) => pts[b]! * Math.max(0, gw - (w[b] ?? 1)) - pts[a]! * Math.max(0, gw - (w[a] ?? 1)));
       let used = 0;
       for (const s of mem) {
         if (used >= gmax) break;

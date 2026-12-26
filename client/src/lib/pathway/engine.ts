@@ -202,7 +202,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 其他語言：只喺有核實換算表嘅大學計分（見 extras.ts）
   const olLv = olLevel(p.u, st.ol);
   const grades: Grades = olLv ? { ...st.grades, OL: olLv } : st.grades;
-  const r = scoreFor(p.f, grades);
+  const r = p.u === "SSSDP" ? null : scoreFor(p.f, grades);
   const score = r?.score ?? null;
   const used = r?.used ?? [];
   const hasData = p.m != null && p.l != null;
@@ -220,6 +220,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
+  if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
   // 邊科升一級最有用
   let upgrade: ProgrammeCheck["upgrade"] = null;
   if (score !== null) {
@@ -361,13 +362,13 @@ export function pathways(st: Student): PathResult[] {
 }
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
-  sunny: "較有把握", edge: "較為進取", rainy: "風險較高", danger: "危險", blocked: "未達要求", nodata: "未有往年分數",
+  sunny: "較有把握", edge: "較為進取", rainy: "風險較高", danger: "危險", blocked: "未達要求", nodata: "資料不足，請核實",
 };
 
 /** 詳細解釋（滑鼠停留／卡片內用） */
 export const VERDICT_HINT: Record<Verdict, string> = {
   sunny: "你嘅分數達到或高過往年 Median", edge: "你嘅分數喺往年 LQ 至 Median 之間", rainy: "略低過往年 LQ",
-  danger: "明顯低過往年 LQ", blocked: "未達入學要求", nodata: "新課程或冇公布分數",
+  danger: "明顯低過往年 LQ", blocked: "未達入學要求", nodata: "往年分數或入學要求資料不足，請向院校核實",
 };
 
 export function fmt(n: number | null | undefined) {

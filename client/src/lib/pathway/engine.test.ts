@@ -253,3 +253,13 @@ describe("Lingnan 2027 general and programme requirements", () => {
     expect(result.reason).toContain("數學要 3 級");
   });
 });
+
+
+describe("EdUHK 2027 general entry requirement", () => {
+  it("checks the general requirement at 332A22 while retaining course-specific checks", () => {
+    const p: Programme = { u: "EdUHK", c: "TEST", t: "Test", f: { scale: "7", n: 5 }, y: 2026, k: "exact" };
+    const st: Student = { grades: { CHI: "3", ENG: "3", MATH: "2", BIO: "2", CHEM: "2" }, csd: true };
+    expect(checkProgramme(p, st).verdict).toBe("nodata");
+    expect(checkProgramme({ ...p, rq: { ENG: 4 } }, st).verdict).toBe("blocked");
+  });
+});

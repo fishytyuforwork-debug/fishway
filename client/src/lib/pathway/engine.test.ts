@@ -273,3 +273,12 @@ describe("HKU JS6298 programme-specific requirement", () => {
     expect(result.reason).toContain("英文要 4 級");
   });
 });
+
+
+describe("HKUST scoring slots", () => {
+  it("does not calculate a partial total when a required slot cannot be filled", () => {
+    const formula: Programme["f"] = { scale: "85", alts: [[{ p: ["ENG"], w: {} }, { p: ["PHY"], w: {} }, { w: {} }]] };
+    expect(scoreFor(formula, { ENG: "4", MATH: "4", CHEM: "4" })).toBeNull();
+    expect(scoreFor(formula, { ENG: "4", PHY: "4", MATH: "4" })?.score).toBe(12);
+  });
+});

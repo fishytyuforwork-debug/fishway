@@ -101,7 +101,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
 
       {view === "browse" && (
         <div>
-          <p className="mb-2 text-sm text-[#506878]">2027/28 E-APP 課程：{PROGS.length} 個（高級文憑、副學士、自資學士，包括 IVE／HKDI／HKIIT），其中 {PROGS.filter((p) => p.ss).length} 個係 SSSDP 資助高級文憑，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
+          <p className="mb-2 text-sm text-[#506878]">魚路收錄嘅 2027/28 課程：{PROGS.length} 個（高級文憑、副學士、自資學士，包括 IVE／HKDI／HKIIT），其中 {PROGS.filter((p) => p.ss).length} 個係 SSSDP 資助高級文憑，每年資助 ${SD.subsidy.lab.toLocaleString()}（實驗類）／${SD.subsidy.nonlab.toLocaleString()}（非實驗類）。</p>
           <div className="mb-2 grid gap-2 sm:grid-cols-[1fr_1fr]">
             <input value={kw} onChange={(e) => { setKw(e.target.value); setShown(40); }} placeholder="搵課程名，例如 Nursing、社工、AI"
               className="h-10 rounded-xl border border-[#0E6188]/15 bg-white px-3 text-[16px] text-[#0E6188] outline-none focus:border-[#1680B0] sm:text-sm" />
@@ -149,7 +149,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                     {p.fee && <div><dt className="inline font-bold">學費：</dt><dd className="inline">{p.fee}</dd></div>}
                     {p.req && <div><dt className="inline font-bold">入學要求：</dt><dd className="inline">{p.req}</dd></div>}
                     {p.co && <div><dt className="inline font-bold">有條件取錄：</dt><dd className="inline">{p.co}</dd></div>}
-                    {(!p.fee || !p.req || !p.u) && <p className="text-[#8A989D]">部分資料未齊，請向院校核實學費、入學要求及報名途徑。</p>}
+                    {(!p.fee || !p.req || !p.u || [p.fee, p.req, p.co].some((v) => v && /…|\\.{3}/.test(v))) && <p className="text-[#8A989D]">部分資料未齊或被截短，請向院校核實完整學費、入學要求及報名途徑。</p>}
                     {p.u && <p><ExtLink href={p.u}>院校課程網頁</ExtLink></p>}
                   </dl>
                 )}
@@ -160,7 +160,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
             <button type="button" onClick={() => setShown(shown + 40)} className="mt-3 w-full rounded-xl border border-[#0E6188]/15 bg-white py-2.5 text-sm font-bold text-[#0E6188]">再睇多 {Math.min(40, progs.length - shown)} 個（仲有 {progs.length - shown} 個）</button>
           )}
           <div className="mt-3"><FishSays>IVE／HKDI／HKIIT 同 UOW College 嘅課程係由院校官網補返，學費同要求以院校最新公布為準。UOW 嘅自資學士未有收錄，想報可以喺「我嘅選擇」入面「自己加」。</FishSays></div>
-          <p className="mt-3 text-[11px] text-[#8A989D]">資料參考：E-APP 課程目錄（{EP.verified} 核對）、VTC 及 UOW 官網、<ExtLink href={SD.url}>教育局 SSSDP 公布</ExtLink>、各院校網頁。學費、要求以院校最新公布為準。</p>
+          <p className="mt-3 text-[11px] text-[#8A989D]">資料參考：E-APP 課程目錄（資料檔標示核對日期 {EP.verified}；個別資料可能未完整或已變更）、VTC 及 UOW 官網、<ExtLink href={SD.url}>教育局 SSSDP 公布</ExtLink>、各院校網頁。學費、要求以院校最新公布為準。</p>
         </div>
       )}
     </div>

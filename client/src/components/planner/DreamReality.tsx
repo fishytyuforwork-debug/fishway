@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import verifiedFacts from "@/data/verified_programme_facts.json";
-const VERIFIED = verifiedFacts as Record<string, { name: string; name_zh?: string; requirements: string; fees: string; source: string; verified: string }>;
+import DS from "@/data/data_status.json";
+// The overlay is cycle-specific; never display 2027/28 facts in a later cycle.
+const VERIFIED = (DS.cycle === 2027 ? verifiedFacts : {}) as Record<string, { name: string; name_zh?: string; requirements: string; fees: string; source: string; verified: string }>;
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
   applyScenario, checkProgramme, dataTags, fmt, LATEST_SCORE_YEAR, naTags, retakeNote, PROGRAMME_MAP, PROGRAMMES, subjectLink, VERDICT_LABEL,
@@ -35,7 +37,6 @@ function ScoreBar({ c }: { c: ProgrammeCheck }) {
 }
 
 import RETAKE from "@/data/retake.json";
-import DS from "@/data/data_status.json";
 import { breakdownOf } from "@/lib/pathway/breakdown";
 import { aplNote, olCounted, olNote } from "@/lib/pathway/extras";
 import { officialUrl, sourceInfo } from "@/lib/pathway/source";

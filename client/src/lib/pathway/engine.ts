@@ -313,8 +313,8 @@ export function pathways(st: Student): PathResult[] {
   const ugcFlex = !ugc && st.csd && math >= 2 && electives[0] >= 3 && electives[1] >= 3 && ((chi === 2 && eng >= 3) || (eng === 2 && chi >= 3));
   res.push({
     key: "ugc", title: "資助學士（JUPAS 八大）",
-    status: ugc ? "open" : ugcFlex ? "maybe" : "closed",
-    detail: ugc ? "達到 332A33 基本門檻，下一步係睇每個課程嘅計分同 Median。"
+    status: !st.csd ? "maybe" : ugc ? "open" : ugcFlex ? "maybe" : "closed",
+    detail: !st.csd ? "公民科狀態未達標或未肯定；如有通識科等其他資格，請向院校核實，魚路未能確認資格。" : ugc ? "達到 332A33 基本門檻，下一步係睇每個課程嘅計分同 Median。"
       : ugcFlex ? "中／英其中一科得 2：部分大學有「彈性收生」（例如 HKU、CityU、EdUHK、HKMU），通常要放 Band A + 其他科特別好。"
       : "未達 332A33（中3 英3 數2 公民達標 + 兩科選修 3）。唔代表冇路，睇埋下面其他選擇。",
   });
@@ -346,8 +346,8 @@ export function pathways(st: Student): PathResult[] {
   const mlArt = chi >= 2 && eng >= 2 && math >= 1 && st.csd;
   res.push({
     key: "mainland", title: "內地升學（文憑試收生計劃）",
-    status: ml ? "open" : mlArt ? "maybe" : "closed",
-    detail: ml ? "達到 332A 基本門檻。頂尖名校通常要 443A 以上；暨大、華僑對港生最友好。"
+    status: !st.csd ? "maybe" : ml ? "open" : mlArt ? "maybe" : "closed",
+    detail: !st.csd ? "公民科狀態未達標或未肯定；其他資格及個別院校要求請向官方核實。" : ml ? "達到 332A 基本門檻。頂尖名校通常要 443A 以上；暨大、華僑對港生最友好。"
       : mlArt ? "藝術／體育類專業最低 221A。校長推薦：三科核心總分 ≥ 8、每科 ≥ 2。" : "未達基本門檻（332A／藝體 221A）。",
   });
   // 6. 台灣

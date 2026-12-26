@@ -176,3 +176,14 @@ describe("Incomplete grade input", () => {
     expect(result.reason).toContain("未填");
   });
 });
+
+
+describe("Unverified SSSDP formula", () => {
+  it.each(["JSSA03", "JSSU55"])("%s does not show a placeholder score or eligibility verdict", (code) => {
+    const st: Student = { grades: { CHI: "4", ENG: "4", MATH: "4", BIO: "4", CHEM: "4" }, csd: true };
+    const result = checkProgramme(P(code), st);
+    expect(result.score).toBeNull();
+    expect(result.verdict).toBe("nodata");
+    expect(result.reason).toContain("未經逐項核實");
+  });
+});

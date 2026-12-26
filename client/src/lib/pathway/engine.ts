@@ -200,7 +200,8 @@ export function meets332A33(st: Student) {
 export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   // 其他語言：只喺有核實換算表嘅大學計分（見 extras.ts）
   const grades: Grades = st.grades;
-  const r = scoreFor(p.f, grades);
+  // SSSDP formulas in the catalogue include generic placeholders; do not present them as verified scores.
+  const r = p.u === "SSSDP" ? null : scoreFor(p.f, grades);
   const score = r?.score ?? null;
   const used = r?.used ?? [];
   const hasData = p.m != null && p.l != null;
@@ -223,6 +224,7 @@ export function checkProgramme(p: Programme, st: Student): ProgrammeCheck {
   }
   const miss = unmetReq(p, grades);
   if (miss.length && verdict !== "blocked") { verdict = "blocked"; reason = `課程要求：${miss.join("、")}`; }
+  if (p.u === "SSSDP") { verdict = "nodata"; reason = "課程計分方法及完整入學要求未經逐項核實，請向院校查詢"; }
   if (!grades.CHI || !grades.ENG || !grades.MATH) { verdict = "nodata"; reason = "中、英或數學成績未填，暫時不能判斷入學要求"; }
   if (st.ol || st.apl) { verdict = "nodata"; reason = "其他語言或應用學習未計入，資格及分數請向院校核實"; }
   // 邊科升一級最有用

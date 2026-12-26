@@ -199,3 +199,15 @@ describe("Incomplete score calculation", () => {
     expect(result.reason).toContain("科目資料不足");
   });
 });
+
+
+describe("2027 SSSDP catalogue additions", () => {
+  it.each([["JSSU75", "HKMU"], ["JSSY03", "HKSYU"]])("%s is searchable without claiming a verified score", (code, provider) => {
+    const p = P(code);
+    expect(p.u).toBe("SSSDP");
+    expect(p.pv).toBe(provider);
+    expect(p.ss).toBe(1);
+    expect(p.k).toBe("est");
+    expect(p.m).toBeUndefined();
+  });
+});

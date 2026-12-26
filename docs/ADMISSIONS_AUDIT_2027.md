@@ -6,7 +6,7 @@ Status: in progress, last updated 2026-12-26. This is not certification of the c
 
 The JUPAS catalogue contains 432 records, of which 59 are marked SSSDP. The file `client/src/data/verified_programme_facts.json` records individually reviewed JUPAS programme-page requirements and tuition with programme-specific links and review dates. On 26 December it contains 48 of those records, covering SFU (6), Tung Wah College (8), VTC-THEi (11), HKMU (22), and HKSYU (1). Verify source freshness, institution pages and change notices before publication. The facts cover the displayed general entrance requirements and first-year fees only, not full verification of programme-specific conditions, scoring, offer chances, fee eligibility or all admissions pathways. 
 
-The E-APP file has 448 entries, 262 with no fee field, 261 with no requirement field and 12 with no direct URL. The stored text also contains ellipses in 34 requirement, 42 fee and 10 conditional-offer fields. These counts reflect the checked data file; absence of a structured field is not proof that an institution has no requirement. The dataset records 2026-12-09 as its source-check date. Review against current E-APP, Concourse and institution pages.
+The E-APP file has 448 entries, 262 with no fee field, 261 with no requirement field and 12 with no direct URL. The previous converter truncated 34 requirement, 42 fee and 10 conditional-offer fields. It now preserves full source text, restoring content in 72 records; this does not independently verify those source records. These counts reflect the checked data file; absence of a structured field is not proof that an institution has no requirement. The dataset records 2026-12-09 as its source-check date. Review against current E-APP, Concourse and institution pages.
 
 The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.edu.hk/en/programme/sssdp/) identified two omissions, JSSU75 and JSSY03, now added to the source catalogue and generated output. JSSY03 is a newly subsidised place, not necessarily a new degree. Check the remaining JUPAS institution lists separately.
 
@@ -15,7 +15,7 @@ The 26 December comparison of the official [JUPAS SSSDP list](https://www.jupas.
 - Generic best-five SSSDP formulas do not establish programme-specific scoring. Draft suppresses SSSDP calculated scores until each formula is verified. Programme facts are informational only.
 - HKMU's published general entry requirement is 332A22, whereas several reviewed SSSDP programmes use 332A2; some impose specific subjects. Alternative qualifications and flexible admissions require individual review.
 - Other Languages and Applied Learning calculations are disabled in the draft pending programme-specific verification. Grades not entered are not evidence of failure.
-- Some E-APP fields are truncated, fees and application conditions vary, and a Fishway list does not submit an application.
+- E-APP fees and application conditions vary, source details may be missing or outdated, and a Fishway list does not submit an application.
 - Historical reference scores, score years, scoring formula and admission likelihood are separate facts. Verify them independently for every programme.
 
 ## Follow-up

@@ -150,7 +150,7 @@ export default function EAppTab({ st, list, setList }: { st: Student; list: EApp
                     {p.req && <div><dt className="inline font-bold">入學要求：</dt><dd className="inline">{p.req}</dd></div>}
                     {p.co && <div><dt className="inline font-bold">有條件取錄：</dt><dd className="inline">{p.co}</dd></div>}
                     {(!p.fee || !p.req || !p.u || [p.fee, p.req, p.co].some((v) => v && /…|\\.{3}/.test(v))) && <p className="text-[#8A989D]">部分資料未齊或被截短，請向院校核實完整學費、入學要求及報名途徑。</p>}
-                    {p.u && <p><ExtLink href={p.u}>院校課程網頁</ExtLink></p>}
+                    {p.u && <p><ExtLink href={p.u}>資料來源／院校網頁</ExtLink></p>}
                   </dl>
                 )}
               </div>

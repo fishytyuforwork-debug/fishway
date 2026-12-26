@@ -4,7 +4,7 @@ import DROPPED from "@/data/dropped_programmes.json";
 import BandPlanner, { bandChecks, bandSummary } from "./BandPlanner";
 import DreamReality from "./DreamReality";
 import Compare from "./Compare";
-import { Card, CheckMark, Notice, Seg, PageTitle } from "./ui";
+import { Card, CheckMark, ExtLink, Notice, Seg, PageTitle } from "./ui";
 import ImportPdf from "./ImportPdf";
 import { FileUp } from "lucide-react";
 
@@ -20,7 +20,8 @@ export default function JupasTab({ st, interests, list, setList, happy, setHappy
   const why = DROPPED as Record<string, string>;
   return (
     <div className="space-y-4">
-      <PageTitle crumb="魚路 › JUPAS" title="JUPAS：Dream vs Reality" sub="每個課程用佢自己嘅計分方法計，同收生 Median 比（唔好用 LQ，會俾假希望）。" />
+      <PageTitle crumb="魚路 › JUPAS" title="JUPAS：Dream vs Reality" sub="參考課程計分方法及往年收生資料；部分資料未核實，請以院校最新公布為準。" />
+      <p className="text-[12px] leading-5 text-[#506878]">魚路清單只供計劃，唔會自動提交或更改 JUPAS 選擇。請到 <ExtLink href="https://www.jupas.edu.hk/tc/">JUPAS 官網</ExtLink> 按時提交，並確認選擇已記錄喺「My CONFIRMED Programme Choices」。</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <Seg value={view} onChange={setView} options={[{ v: "mine", label: `我嘅 20 個 choice（${list.length}）` }, { v: "find", label: "搵課程" }, { v: "compare", label: "比較" }]} />
